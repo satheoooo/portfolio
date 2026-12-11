@@ -1,26 +1,115 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useGSAP } from '@gsap/react'
 import { works } from '../data/portfolio'
 import { SectionHeading } from './Primitives'
 
-function Preview({ type }: { type: typeof works[number]['preview'] }) {
-  if (type === 'dashboard') return <div className="work-preview dashboard-preview"><aside>Overview<br />Projects<br />Components</aside><main><b>Product workspace</b><div className="stat-row"><span><strong>20+</strong> Designs</span><span><strong>15+</strong> Components</span><span><strong>08</strong> Flows</span></div><div className="chart" /></main><div className="tokens"><i /><i /><i /><i /></div></div>
-  if (type === 'assistant') return <div className="work-preview assistant-preview"><div className="student-dash"><b>Student success</b><span>Design Systems</span><small>Today · 10:00</small></div><div className="phone"><b>Campus AI</b><p>Next class?</p><span>Design Systems<br /><small>Today · 10:00</small></span><p>Need directions?</p></div></div>
-  if (type === 'code') return <div className="work-preview code-preview"><div className="code-tabs">App.tsx <span>Dashboard</span></div><pre><i>01</i> import React from 'react';{`\n`}<i>02</i> export function Dashboard() {'{'}{`\n`}<i>03</i>   return &lt;Campus /&gt;;{`\n`}<i>04</i> {'}'}</pre></div>
-  return <div className="work-preview posters-preview"><article>LEVEL<br />UP.</article><article>MAKE<br />WAVES.</article><article>IDEAS<br />IN PLAY.</article></div>
+gsap.registerPlugin(ScrollTrigger, useGSAP)
+
+function Preview({ type, fig }: { type: typeof works[number]['preview']; fig: string }) {
+  const badge = (
+    <>
+      <span className="preview-fig" aria-hidden="true">{fig}</span>
+      <span className="preview-arrow" aria-hidden="true">↗</span>
+    </>
+  )
+  if (type === 'dashboard') return <div className="work-preview dashboard-preview">{badge}<aside>Overview<br />Projects<br />Components</aside><main><b>Product workspace</b><div className="stat-row"><span><strong>20+</strong> Designs</span><span><strong>15+</strong> Components</span><span><strong>08</strong> Flows</span></div><div className="chart" /></main><div className="tokens"><i /><i /><i /><i /></div></div>
+  if (type === 'assistant') return <div className="work-preview assistant-preview">{badge}<div className="student-dash"><b>Student success</b><span>Design Systems</span><small>Today · 10:00</small></div><div className="phone"><b>Campus AI</b><p>Next class?</p><span>Design Systems<br /><small>Today · 10:00</small></span><p>Need directions?</p></div></div>
+  if (type === 'code') return <div className="work-preview code-preview">{badge}<div className="code-tabs">App.tsx <span>Dashboard</span></div><pre><i>01</i> import React from 'react';{`\n`}<i>02</i> export function Dashboard() {'{'}{`\n`}<i>03</i>   return &lt;Campus /&gt;;{`\n`}<i>04</i> {'}'}</pre></div>
+  return <div className="work-preview posters-preview">{badge}<article>LEVEL<br />UP.</article><article>MAKE<br />WAVES.</article><article>IDEAS<br />IN PLAY.</article></div>
 }
 
 export function SelectedWorks() {
+  const root = useRef<HTMLElement>(null)
   const [filter, setFilter] = useState('All Works')
   const visible = filter === 'All Works' ? works : works.filter(work => work.type === filter)
   const filters = ['All Works', 'UI/UX & Design System', 'Product Management', 'Visual Design']
-  return <section id="works" className="page-section works-section">
-    <SectionHeading index="02" label="CASE STUDIES" title="Selected works." meta="04 PROJECTS / 2025–26" />
-    <div className="works-tools"><div className="filters">{filters.map(item => <button key={item} className={filter === item ? 'active' : ''} onClick={() => setFilter(item)} aria-pressed={filter === item}>{item}</button>)}</div><p>Figma · FigJam · Maze · Notion · Trello · React · TypeScript · Tailwind</p></div>
-    <div className="works-grid">{visible.map(work => <article className="work-card glass-panel" key={work.title}>
-      <Preview type={work.preview} />
-      <p className="card-kicker">{work.client} / {work.type}</p><h3>{work.title}</h3>
-      <div className="metric-row">{work.metric.map(metric => <span key={metric}>{metric}</span>)}</div>
-      <p className="work-description">{work.description}</p><footer>{work.footer}</footer>
-    </article>)}</div>
-  </section>
+
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from(['.section-heading', '.works-tools'], {
+        y: 18,
+        autoAlpha: 0,
+        duration: 0.45,
+        stagger: 0.08,
+        ease: 'power2.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: root.current,
+          start: 'top 84%',
+          once: true,
+        },
+      })
+
+      gsap.from('.work-card', {
+        y: 22,
+        autoAlpha: 0,
+        duration: 0.5,
+        stagger: 0.1,
+        ease: 'power2.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: '.works-grid',
+          start: 'top 84%',
+          once: true,
+        },
+      })
+    })
+    return () => mm.revert()
+  }, { scope: root })
+
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const cards = gsap.utils.toArray<HTMLElement>('.work-card')
+      gsap.fromTo(
+        cards,
+        { y: 12, scale: 0.98, autoAlpha: 0.4 },
+        { y: 0, scale: 1, autoAlpha: 1, duration: 0.35, stagger: 0.06, ease: 'power2.out', clearProps: 'transform' }
+      )
+      const cleanups = cards.map(card => {
+        const yTo = gsap.quickTo(card, 'y', { duration: 0.24, ease: 'power2.out' })
+        const onEnter = () => yTo(-5)
+        const onLeave = () => yTo(0)
+        card.addEventListener('pointerenter', onEnter)
+        card.addEventListener('pointerleave', onLeave)
+        return () => {
+          card.removeEventListener('pointerenter', onEnter)
+          card.removeEventListener('pointerleave', onLeave)
+        }
+      })
+      return () => cleanups.forEach(fn => fn())
+    })
+    return () => mm.revert()
+  }, { scope: root, dependencies: [filter] })
+
+  return (
+    <section ref={root} id="works" className="page-section works-section">
+      <SectionHeading index="02" label="CASE STUDIES" title="Selected works." meta="04 PROJECTS / 2025–26" />
+      <div className="works-tools">
+        <div className="filters">
+          {filters.map(item => (
+            <button key={item} className={filter === item ? 'active' : ''} onClick={() => setFilter(item)} aria-pressed={filter === item}>
+              {item}
+            </button>
+          ))}
+        </div>
+        <p>Figma · FigJam · Maze · Notion · Trello · React · TypeScript · Tailwind</p>
+      </div>
+      <div className="works-grid">
+        {visible.map((work, index) => (
+          <article className="work-card glass-panel" key={work.title}>
+            <Preview type={work.preview} fig={`FIG. 0${index + 1}`} />
+            <p className="card-kicker">{work.client} / {work.type}</p>
+            <h3>{work.title}</h3>
+            <div className="metric-row">{work.metric.map(metric => <span key={metric}>{metric}</span>)}</div>
+            <p className="work-description">{work.description}</p>
+            <footer>{work.footer}</footer>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
 }

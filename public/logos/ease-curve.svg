@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="320" height="38" viewBox="0 0 320 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Ease-in-out curve">
+<g id="Vector" opacity="0.25">
+<path d="M1 34H319ZM1 18H319ZM1 2H319Z" fill="black"/>
+<path d="M1 34H319M1 18H319M1 2H319" stroke="#6AB38A"/>
+</g>
+<path id="Vector_2" d="M2 34C87 34 105 32 148 17C191 2 244 2 318 2" stroke-width="2" stroke="#80EEA4"/>
+<path id="Vector_3" d="M2 36C3.10457 36 4 35.1046 4 34C4 32.8954 3.10457 32 2 32C0.89543 32 0 32.8954 0 34C0 35.1046 0.89543 36 2 36Z" fill="#80EEA4"/>
+<path id="Vector_4" d="M318 4C319.105 4 320 3.10457 320 2C320 0.89543 319.105 0 318 0C316.895 0 316 0.89543 316 2C316 3.10457 316.895 4 318 4Z" fill="#80EEA4"/>
+</g>
+</svg>

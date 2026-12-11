@@ -2,36 +2,28 @@ import { useRef } from 'react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
 
-/**
- * Blue glow that trails the pointer, plus a slow parallax on the auroras.
- * Pointer position is read once per rAF via quickTo, so nothing re-renders.
- */
 export function CursorGlow() {
   const glow = useRef<HTMLDivElement>(null)
+  const cursor = useRef<HTMLDivElement>(null)
 
   useGSAP(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const el = glow.current
-    if (!el || reduce) return
-
-    const xTo = gsap.quickTo(el, 'x', { duration: 0.55, ease: 'power3.out' })
-    const yTo = gsap.quickTo(el, 'y', { duration: 0.55, ease: 'power3.out' })
-
-    const move = (e: PointerEvent) => {
-      xTo(e.clientX - 220)
-      yTo(e.clientY - 220)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(pointer: coarse)').matches) return
+    const glowEl = glow.current
+    const cursorEl = cursor.current
+    if (!glowEl || !cursorEl) return
+    const glowX = gsap.quickTo(glowEl, 'x', { duration: .55, ease: 'power3.out' })
+    const glowY = gsap.quickTo(glowEl, 'y', { duration: .55, ease: 'power3.out' })
+    const cursorX = gsap.quickTo(cursorEl, 'x', { duration: .12, ease: 'power2.out' })
+    const cursorY = gsap.quickTo(cursorEl, 'y', { duration: .12, ease: 'power2.out' })
+    const move = (event: PointerEvent) => {
+      glowX(event.clientX - 180); glowY(event.clientY - 180)
+      cursorX(event.clientX - 6); cursorY(event.clientY - 6)
     }
-
+    const over = (event: PointerEvent) => gsap.to(cursorEl, { scale: (event.target as Element).closest('a,button') ? 2 : 1, duration: .18 })
     window.addEventListener('pointermove', move, { passive: true })
-    return () => window.removeEventListener('pointermove', move)
+    window.addEventListener('pointerover', over, { passive: true })
+    return () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerover', over) }
   }, [])
 
-  return (
-    <div
-      ref={glow}
-      data-glow
-      aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 -z-10 hidden size-[440px] rounded-full bg-[radial-gradient(circle,var(--color-accent)_0%,transparent_62%)] opacity-25 blur-3xl md:block"
-    />
-  )
+  return <><div ref={glow} className="cursor-glow" aria-hidden="true" /><div ref={cursor} className="custom-cursor" aria-hidden="true" /></>
 }
