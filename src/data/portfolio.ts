@@ -19,6 +19,7 @@ export interface WorkItem {
   footer: string
   preview: 'image' | 'dashboard' | 'assistant' | 'code' | 'posters'
   image?: string
+  mockupUrl?: string
   url?: string
   figmaUrl?: string
 }
@@ -49,15 +50,15 @@ export const works: readonly WorkItem[] = [
   },
   {
     slug: 'kunci-karya',
-    type: 'Product Design & Engineering',
-    client: 'Independent Product',
-    title: 'KunciKarya — Payment-Locked Delivery Portal',
-    metric: ['13 Screens · Solo Build', 'QRIS + Virtual Account', 'HD Unlocks on Settlement'],
-    description: 'A delivery portal for Indonesian creative freelancers: one private link, a watermarked preview with no client account, and HD files that unlock only when the payment gateway confirms settlement.',
-    footer: 'STACK / React · Laravel Rust · Neon Postgres · Cloudflare R2 · Midtrans',
+    type: 'Front-End Development',
+    client: 'Personal Project',
+    title: 'KunciKarya — Freelance Handoff Mockup',
+    metric: ['React · TypeScript', 'Frontend Mockup'],
+    description: 'I built the frontend for a freelance handoff concept. Sample projects show how a client could review artwork, check an invoice, and see which files are ready to download.',
+    footer: 'SCOPE / Interface development · Simulated payment states',
     preview: 'image',
-    image: '/projects/kk-portal.png',
-    url: 'https://kunci-karya.vercel.app/',
+    image: '/projects/kuncikarya-cover.webp',
+    mockupUrl: 'https://kunci-karya.vercel.app/',
     figmaUrl: 'https://www.figma.com/design/6k0LiR5pNJDu29frdynJE7',
   },
   {

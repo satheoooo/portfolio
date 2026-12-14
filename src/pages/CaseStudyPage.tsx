@@ -221,10 +221,10 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
           ← Back to Selected Works
         </button>
         <div className="cs-topbar-actions">
-          {work.url && (
-            <a className="cs-icon-btn live" href={work.url} target="_blank" rel="noreferrer">
+          {(work.mockupUrl || work.url) && (
+            <a className="cs-icon-btn live" href={work.mockupUrl ?? work.url} target="_blank" rel="noreferrer">
               <LiveIcon />
-              <span>Live Product</span>
+              <span>{work.mockupUrl ? 'Open Mockup' : 'Live Product'}</span>
               <span aria-hidden="true">↗</span>
             </a>
           )}
@@ -274,13 +274,13 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
       )}
 
       <footer className="cs-footer">
-        <p className="cs-kicker">EXPLORE THE PRODUCT</p>
-        <h3>See the shipped product or open the design file.</h3>
+        <p className="cs-kicker">{work.mockupUrl ? 'EXPLORE THE MOCKUP' : 'EXPLORE THE PRODUCT'}</p>
+        <h3>{work.mockupUrl ? 'Explore the frontend mockup or open the design file.' : 'See the shipped product or open the design file.'}</h3>
         <div className="cs-cta-row">
-          {work.url && (
-            <a className="primary-button cs-action-btn" href={work.url} target="_blank" rel="noreferrer">
+          {(work.mockupUrl || work.url) && (
+            <a className="primary-button cs-action-btn" href={work.mockupUrl ?? work.url} target="_blank" rel="noreferrer">
               <LiveIcon />
-              <span>Live Product ↗</span>
+              <span>{work.mockupUrl ? 'Open Mockup' : 'Live Product'} ↗</span>
             </a>
           )}
           {work.figmaUrl && (

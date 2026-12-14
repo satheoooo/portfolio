@@ -144,120 +144,39 @@ export const journals: Record<string, Journal> = {
     ],
   },
   'kunci-karya': {
-    title: 'KunciKarya: the file stays locked until the invoice clears.',
-    subtitle:
-      'A delivery portal for Indonesian creative freelancers. The worker uploads HD files, sets the balance due, and shares one private link. The client reviews a watermarked preview with no account at all, pays by QRIS or virtual account, and the HD files unlock the moment the gateway confirms settlement.',
-    meta: 'Solo build · 13 screens · React + Laravel Rust · 9 API groups',
-    role: 'Product Designer & Engineer',
+    title: 'KunciKarya — a frontend mockup for freelance handoffs',
+    subtitle: 'I built a React interface that explores how Indonesian freelancers could hand over creative work. The screens use sample data. The backend has yet to be built, so payments and file access are simulated.',
+    meta: 'Personal project · React · TypeScript · Tailwind CSS',
+    role: 'Frontend Developer',
     theme: { accent: '#c8f135', accentDeep: '#8fae1f', green: '#141a07', greenSoft: '#1b2309' },
     cover: {
-      src: '/projects/kk-portal.png',
-      alt: 'KunciKarya client portal: a watermarked preview, a locked file list, and a single pay CTA.',
-      caption: 'Client portal — watermarked preview, locked file list, one pay button.',
+      src: '/projects/kuncikarya-cover.webp',
+      alt: 'Blue and lime art prints inside a translucent portfolio sleeve with a silver padlock.',
     },
     chapters: [
       {
-        num: '01 / THE PROBLEM',
-        title: 'The file leaves before the money arrives.',
-        lede: 'Local freelancers deliver through Google Drive or WeTransfer and then chase payment over WhatsApp. Three things break every time: the client already holds the HD file before paying, the follow-up is manual screenshots and bank-mutation checks, and no local tool fixes it because Pixieset and Bonsai bill in USD and support neither QRIS nor virtual accounts. KunciKarya makes the file itself the lever: HD stays locked until settlement is verified by the gateway.',
-        blocks: [
-          {
-            kind: 'stats',
-            items: [
-              { label: 'HANDOVER TIME', value: '< 2 min', text: 'Target for one project, down from roughly ten minutes of manual link-and-invoice work.', bar: 85 },
-              { label: 'MANUAL STEPS', value: '0', text: 'Upload, share, pay, unlock — no screenshot, no mutation check, no manual release.', bar: 100 },
-              { label: 'LOCAL PAYMENTS', value: 'QRIS + VA', text: 'Indonesian rails first, which is exactly what the international tools omit.' },
-            ],
-          },
-        ],
+        num: '01 / FREELANCER VIEW',
+        title: 'Which projects are waiting for payment?',
+        lede: 'I used a project table to put the client, balance, and status on one line. In the project form, the artwork and watermark controls sit together so the freelancer can see how the preview would look.',
+        blocks: [{
+          kind: 'figures',
+          items: [
+            { src: '/projects/kk-dashboard.png', alt: 'Dashboard mockup with a balance summary and project table.', caption: 'Dashboard mockup with sample projects and balances.' },
+            { src: '/projects/kk-create.png', alt: 'Project form mockup with file selection and watermark controls.', caption: 'Project form mockup showing the file selection state.' },
+          ],
+        }],
       },
       {
-        num: '02 / PRD & SCOPE',
-        title: 'Two audiences, one link, zero accounts for the client.',
-        lede: 'The PRD split the product down the middle: a worker side that owns projects and money, and a client side that owns nothing but a private token. Deciding what release one would not build was the actual work — multi-vendor marketplace, large video files, and in-platform chat all landed in the Next backlog.',
-        blocks: [
-          {
-            kind: 'roles',
-            items: [
-              { badge: 'PILLAR 01 · UPLOAD', title: 'Worker workspace', text: 'Create a project, upload files, set the balance due, and see revenue, pending balance, and plan tier on one dashboard.' },
-              { badge: 'PILLAR 02 · PREVIEW', title: 'Watermarked portal', text: 'One private link, no login. Server-rendered watermark tiled across every preview so the preview can never stand in for the file.' },
-              { badge: 'PILLAR 03 · PAYMENT', title: 'QRIS & virtual account', text: 'Midtrans Snap creates the charge; the signed webhook is the only thing allowed to flip a project to paid.' },
-              { badge: 'PILLAR 04 · RELEASE', title: 'Automatic unlock', text: 'Settlement writes the status, the portal re-renders with download links, and every signed URL expires in 24 hours.' },
-            ],
-          },
-          {
-            kind: 'specs',
-            items: [
-              { label: 'NON-GOALS', value: 'Marketplace, multi-vendor, video transcoding, in-app chat (v1.2)' },
-              { label: 'SOURCE OF TRUTH', value: 'The webhook only — a UI button can never mark a project paid' },
-              { label: 'DEFINITION OF DONE', value: 'Upload → portal → pay → unlock runs end to end with no manual step' },
-            ],
-          },
-        ],
-      },
-      {
-        num: '03 / ARCHITECTURE',
-        title: 'Rust handlers, presigned uploads, and a signature nobody can fake.',
-        lede: 'The backend is a Laravel Rust API on Neon Postgres. Files never transit the app server: the client uploads straight to Cloudflare R2 with a SigV4 presigned URL that is signed in-house rather than pulled from a heavyweight SDK. Watermarks are generated server-side with the image crate, and the download link is a signed R2 URL that dies after 24 hours.',
-        blocks: [
-          {
-            kind: 'specs',
-            items: [
-              { label: 'BACKEND', value: 'Laravel Rust · session auth · owner-scoped handlers' },
-              { label: 'DATA', value: 'Neon Postgres, six migrations, projects · files · invoices · users' },
-              { label: 'STORAGE', value: 'Cloudflare R2 · SigV4 presigned upload and download' },
-              { label: 'PREVIEW', value: 'Server-side tiled watermark, 640 px thumbnails' },
-              { label: 'PAYMENTS', value: 'Midtrans Snap (QRIS + VA) · idempotent signed webhook' },
-              { label: 'FRONTEND', value: 'React 19 · TypeScript · Tailwind v4 · React Router' },
-            ],
-          },
-        ],
-      },
-      {
-        num: '04 / DESIGN SYSTEM',
-        title: 'One lime accent, two status colours, no shadows at all.',
-        lede: 'The whole interface is flat: surfaces and hairlines instead of elevation, so the single lime CTA is the only thing that can attract the eye. Status carries its own palette — amber for locked and unpaid, green for settled and open — and that pairing repeats on the dashboard, the portal, and the invoice. Tokens live in one @theme block; hex values are banned inside components.',
-        blocks: [
-          {
-            kind: 'palette',
-            items: [
-              { step: 'ACCENT', hex: '#C8F135' },
-              { step: 'INK', hex: '#111111' },
-              { step: 'MUTED', hex: '#52525B' },
-              { step: 'SURFACE', hex: '#F7F7F5' },
-              { step: 'LOCKED', hex: '#FEF3C7' },
-              { step: 'PAID', hex: '#DCFCE7' },
-            ],
-          },
-          {
-            kind: 'specs',
-            items: [
-              { label: 'TYPE', value: 'Inter · 44/40/26/22 px scale, tracking −0.03em on display sizes' },
-              { label: 'RADIUS', value: '16 px cards · 20 px panels · 999 px pills' },
-              { label: 'ELEVATION', value: 'None — border plus surface change instead of shadow' },
-            ],
-          },
-        ],
-      },
-      {
-        num: '05 / WHAT SHIPPED',
-        title: 'Thirteen screens, wired end to end.',
-        lede: 'Worker side: dashboard, create, share, edit, delete, income, invoice. Client side: portal, checkout, success, revision overlay. The frontend currently runs on mock data in localStorage while the Rust API stands at nine endpoint groups, so the screens were designed against real payload shapes rather than invented ones.',
-        blocks: [
-          {
-            kind: 'steps',
-            items: ['Upload HD Files', 'Share One Link', 'Pay by QRIS / VA', 'Unlock Automatically'],
-          },
-          {
-            kind: 'figures',
-            items: [
-              { src: '/projects/kk-dashboard.png', alt: 'Worker dashboard with revenue, pending balance, and a project table split by status.', caption: 'Dashboard — revenue, pending balance, and status-driven row actions.' },
-              { src: '/projects/kk-create.png', alt: 'Create-project screen with multi-file upload and a watermark toggle.', caption: 'Create — real file state, multi-file upload, CTA disabled until a file exists.' },
-              { src: '/projects/kk-checkout.png', alt: 'Checkout with QRIS and virtual account options and an order summary.', caption: 'Checkout — QRIS or VA, summary, one action.' },
-              { src: '/projects/kk-success.png', alt: 'Post-payment screen with unlocked downloads and a generated invoice.', caption: 'Success — unlocked downloads and a numbered invoice.' },
-            ],
-          },
-        ],
+        num: '02 / CLIENT VIEW',
+        title: 'From artwork preview to handoff',
+        lede: 'I placed the artwork next to the balance due so the client can see what the invoice covers. The checkout mockup presents QRIS and virtual account options. The confirmation screen shows how the file list could look after payment.',
+        blocks: [{
+          kind: 'figures',
+          items: [
+            { src: '/projects/kk-checkout.png', alt: 'Checkout mockup showing two payment options and an order summary.', caption: 'Checkout mockup with an example invoice.' },
+            { src: '/projects/kk-success.png', alt: 'Confirmation mockup showing the file list in its available state.', caption: 'Simulated confirmation with example download controls.' },
+          ],
+        }],
       },
     ],
   },

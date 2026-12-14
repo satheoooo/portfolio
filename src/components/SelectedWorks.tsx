@@ -10,16 +10,16 @@ gsap.registerPlugin(ScrollTrigger, useGSAP)
 const filters = ['All Works', ...new Set(works.map(work => work.type))]
 
 function Preview({ work }: { work: WorkItem }) {
-  const badge = work.url ? (
+  const badge = (work.mockupUrl || work.url) ? (
     <a
       className="preview-arrow preview-link"
-      href={work.url}
+      href={work.mockupUrl ?? work.url}
       target="_blank"
       rel="noreferrer"
-      aria-label={`Visit ${work.title} live website`}
+      aria-label={`Open ${work.title}`}
       onClick={e => e.stopPropagation()}
     >
-      Live ↗
+      {work.mockupUrl ? 'Mockup' : 'Live'} ↗
     </a>
   ) : null
   if (work.preview === 'image' && work.image) {
@@ -134,9 +134,9 @@ export function SelectedWorks({ onOpenCaseStudy }: { onOpenCaseStudy?: (slug: st
             <footer>
               <span>{work.footer}</span>
               <div className="work-footer-links" onClick={e => e.stopPropagation()}>
-                {work.url && (
-                  <a className="work-live-link" href={work.url} target="_blank" rel="noreferrer">
-                    Live ↗
+                {(work.mockupUrl || work.url) && (
+                  <a className="work-live-link" href={work.mockupUrl ?? work.url} target="_blank" rel="noreferrer">
+                    {work.mockupUrl ? 'Mockup' : 'Live'} ↗
                   </a>
                 )}
                 {work.figmaUrl && (
