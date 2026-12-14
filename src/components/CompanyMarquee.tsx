@@ -42,7 +42,7 @@ export function CompanyMarquee() {
 
   return (
     <section ref={root} className="companies-section" aria-labelledby="companies-title">
-      <h2 id="companies-title">Where I’ve worked.</h2>
+      <h2 id="companies-title">Places I’ve previously worked.</h2>
       <div className={`marquee${paused ? ' paused' : ''}`} aria-label={companyLogos.map(c => c.name).join(', ')}>
         <button
           className="marquee-toggle"
