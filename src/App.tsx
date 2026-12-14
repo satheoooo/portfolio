@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { FloatingNav } from './components/FloatingNav'
 import { HeroFrame } from './components/HeroFrame'
 import { CompanyMarquee } from './components/CompanyMarquee'
@@ -9,24 +9,61 @@ import { SkillsNotes } from './components/SkillsNotes'
 import { ContactFrame } from './components/ContactFrame'
 import { CursorGlow } from './components/CursorGlow'
 import { DotGrid } from './components/DotGrid'
+import { CaseStudyView } from './components/CaseStudyView'
+import { works } from './data/portfolio'
+
+function getSlugFromHash() {
+  const match = window.location.hash.match(/^#case-study\/([a-z0-9-]+)$/i)
+  return match ? match[1] : null
+}
 
 export default function App() {
   const page = useRef<HTMLDivElement>(null)
+  const [activeSlug, setActiveSlug] = useState<string | null>(() => getSlugFromHash())
+
+  useEffect(() => {
+    const onHashChange = () => setActiveSlug(getSlugFromHash())
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  const activeWork = activeSlug ? works.find(w => w.slug === activeSlug) : undefined
+
+  const openCaseStudy = (slug: string) => {
+    window.location.hash = `#case-study/${slug}`
+    setActiveSlug(slug)
+  }
+
+  const closeCaseStudy = () => {
+    window.location.hash = '#works'
+    setActiveSlug(null)
+    window.setTimeout(() => {
+      document.getElementById('works')?.scrollIntoView({ behavior: 'auto' })
+    }, 20)
+  }
 
   return (
     <div ref={page} className="workspace">
       <DotGrid />
       <CursorGlow />
-      <FloatingNav />
-      <main>
-        <HeroFrame />
-        <CompanyMarquee />
-        <SelectedWorks />
-        <DesignSystemLab />
-        <ExperienceGrid />
-        <SkillsNotes />
-        <ContactFrame />
-      </main>
+      {activeWork ? (
+        <main>
+          <CaseStudyView work={activeWork} onBack={closeCaseStudy} />
+        </main>
+      ) : (
+        <>
+          <FloatingNav />
+          <main>
+            <HeroFrame />
+            <CompanyMarquee />
+            <SelectedWorks onOpenCaseStudy={openCaseStudy} />
+            <DesignSystemLab />
+            <ExperienceGrid />
+            <SkillsNotes />
+            <ContactFrame />
+          </main>
+        </>
+      )}
     </div>
   )
 }

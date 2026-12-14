@@ -15,6 +15,7 @@ function Preview({ work }: { work: WorkItem }) {
       target="_blank"
       rel="noreferrer"
       aria-label={`Visit ${work.title} live website`}
+      onClick={e => e.stopPropagation()}
     >
       Live ↗
     </a>
@@ -33,7 +34,7 @@ function Preview({ work }: { work: WorkItem }) {
   return <div className="work-preview posters-preview">{badge}<article>LEVEL<br />UP.</article><article>MAKE<br />WAVES.</article><article>IDEAS<br />IN PLAY.</article></div>
 }
 
-export function SelectedWorks() {
+export function SelectedWorks({ onOpenCaseStudy }: { onOpenCaseStudy?: (slug: string) => void }) {
   const root = useRef<HTMLElement>(null)
   const isFirstFilterRender = useRef(true)
   const [filter, setFilter] = useState('All Works')
@@ -120,7 +121,11 @@ export function SelectedWorks() {
       </div>
       <div className="works-grid">
         {visible.map(work => (
-          <article className="work-card glass-panel" key={work.title}>
+          <article
+            className={`work-card glass-panel${work.slug ? ' work-card-interactive' : ''}`}
+            key={work.title}
+            onClick={work.slug && onOpenCaseStudy ? () => onOpenCaseStudy(work.slug!) : undefined}
+          >
             <Preview work={work} />
             <p className="card-kicker">{work.client} / {work.type}</p>
             <h3>{work.title}</h3>
@@ -128,11 +133,27 @@ export function SelectedWorks() {
             <p className="work-description">{work.description}</p>
             <footer>
               <span>{work.footer}</span>
-              {work.url && (
-                <a className="work-live-link" href={work.url} target="_blank" rel="noreferrer">
-                  lensahire.com ↗
-                </a>
-              )}
+              <div className="work-footer-links" onClick={e => e.stopPropagation()}>
+                {work.url && (
+                  <a className="work-live-link" href={work.url} target="_blank" rel="noreferrer">
+                    Live ↗
+                  </a>
+                )}
+                {work.figmaUrl && (
+                  <a className="work-live-link figma" href={work.figmaUrl} target="_blank" rel="noreferrer">
+                    Figma ↗
+                  </a>
+                )}
+                {work.slug && onOpenCaseStudy && (
+                  <button
+                    type="button"
+                    className="work-journal-btn"
+                    onClick={() => onOpenCaseStudy(work.slug!)}
+                  >
+                    Read Journal →
+                  </button>
+                )}
+              </div>
             </footer>
           </article>
         ))}

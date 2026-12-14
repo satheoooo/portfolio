@@ -10,6 +10,7 @@ export const profile = {
 export const companies = ['TOG Indonesia', 'Satu Cakrawala', 'Seeds Finance', 'Dibimbing', 'Cakrawala University', 'Wellen Print', 'AirAsia']
 
 export interface WorkItem {
+  slug?: string
   type: string
   client: string
   title: string
@@ -19,10 +20,12 @@ export interface WorkItem {
   preview: 'image' | 'dashboard' | 'assistant' | 'code' | 'posters'
   image?: string
   url?: string
+  figmaUrl?: string
 }
 
 export const works: readonly WorkItem[] = [
   {
+    slug: 'lensahire',
     type: 'UI/UX & Design System',
     client: 'PT TOG Indonesia',
     title: 'LensaHire — Integrated Outsourcing & Job Portal',
@@ -32,6 +35,7 @@ export const works: readonly WorkItem[] = [
     preview: 'image',
     image: '/projects/lensahire-cover.png',
     url: 'https://lensahire.com/',
+    figmaUrl: 'https://www.figma.com/files/team/1635933123338041625/recents-and-sharing/recently-viewed?fuid=1518672842592571905',
   },
   {
     type: 'Product Management',

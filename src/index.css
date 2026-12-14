@@ -1156,10 +1156,533 @@ a[href]:focus-visible {
   transition: color 0.16s ease;
 }
 
+.work-live-link.figma {
+  color: #bea4fc;
+}
+
 .work-live-link:hover {
   color: #bae3ff;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.work-card-interactive {
+  cursor: pointer;
+}
+
+.work-footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.work-journal-btn {
+  border: 1px solid #0d99ff55;
+  background: #0d99ff1f;
+  color: #78ccff;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font: 600 10px "JetBrains Mono", monospace;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.work-journal-btn:hover {
+  background: #0d99ff38;
+  border-color: #0d99ff;
+}
+
+/* Case Study Journal Page */
+.case-study-page {
+  width: min(980px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 32px 0 84px;
+}
+
+.cs-topbar {
+  position: sticky;
+  top: 16px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  margin-bottom: 40px;
+  border-radius: 999px;
+  background: #14161de6;
+  border: 1px solid #ffffff1f;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 28px #00000059;
+}
+
+.cs-back-btn {
+  border: 0;
+  background: transparent;
+  color: #f5f6f9;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 999px;
+  transition: background-color 0.16s ease;
+}
+
+.cs-back-btn:hover {
+  background: #ffffff12;
+}
+
+.cs-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cs-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid #ffffff1f;
+  background: #ffffff0f;
+  color: #f5f6f9;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.cs-icon-btn.live {
+  background: #0d99ff24;
+  border-color: #0d99ff55;
+  color: #78ccff;
+}
+
+.cs-icon-btn.live:hover {
+  background: #0d99ff38;
+}
+
+.cs-icon-btn.figma:hover {
+  background: #9747ff29;
+  border-color: #9747ff66;
+}
+
+.cs-kicker,
+.cs-chapter-num {
+  font: 600 11px "JetBrains Mono", monospace;
+  letter-spacing: 0.06em;
+  color: #e991b8;
+  margin: 0;
+}
+
+.cs-hero h1 {
+  font-size: clamp(34px, 5vw, 54px);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  margin: 14px 0 16px;
+}
+
+.cs-subtitle {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #c7cbd6;
+  max-width: 66ch;
+  margin: 0 0 28px;
+}
+
+.cs-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.cs-meta-item {
+  padding: 14px 16px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cs-meta-item span {
+  font: 10px "JetBrains Mono", monospace;
+  color: #9ba1b0;
+}
+
+.cs-meta-item strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cs-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.cs-action-btn {
+  gap: 8px;
+}
+
+.cs-cover,
+.cs-slide {
+  margin: 0;
+  padding: 10px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.cs-cover img,
+.cs-slide img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  display: block;
+}
+
+.cs-slide figcaption {
+  padding: 12px 6px 4px;
+  font: 11px/1.5 "JetBrains Mono", monospace;
+  color: #a4a9b6;
+}
+
+.cs-chapter {
+  margin-top: 72px;
+}
+
+.cs-chapter-head h2 {
+  font-size: clamp(26px, 3.6vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin: 10px 0 12px;
+}
+
+.cs-chapter-head p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #b8bdca;
+  max-width: 66ch;
+  margin: 0 0 26px;
+}
+
+.cs-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.cs-stat-card {
+  padding: 20px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cs-stat-label {
+  font: 10px "JetBrains Mono", monospace;
+  color: #a4a9b6;
+}
+
+.cs-stat-num {
+  font-size: 44px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #f5f6f9;
+}
+
+.cs-stat-num.magenta {
+  color: #e991b8;
+}
+
+.cs-stat-title {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.cs-stat-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #b6bbc8;
+}
+
+.cs-bar {
+  margin-top: auto;
+  height: 6px;
+  border-radius: 999px;
+  background: #ffffff14;
+  overflow: hidden;
+}
+
+.cs-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #cc0059, #e991b8);
+}
+
+.cs-flow-diagram {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.cs-flow-node {
+  padding: 20px;
+  border-radius: 18px;
+  height: 100%;
+}
+
+.cs-role-badge {
+  display: inline-block;
+  font: 10px "JetBrains Mono", monospace;
+  color: #e991b8;
+  background: #cc005926;
+  border: 1px solid #cc005955;
+  padding: 4px 8px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.cs-flow-node h3 {
+  font-size: 19px;
+  margin: 0 0 8px;
+}
+
+.cs-flow-node p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #b6bbc8;
+}
+
+.cs-flow-arrow {
+  font: 700 20px "JetBrains Mono", monospace;
+  color: #e991b8;
+  text-align: center;
+}
+
+.cs-ds-panel {
+  padding: 22px;
+  border-radius: 18px;
+  margin-bottom: 24px;
+}
+
+.cs-palette-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.cs-swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cs-swatch i {
+  display: block;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid #ffffff1a;
+}
+
+.cs-swatch b {
+  font-size: 12px;
+}
+
+.cs-swatch span {
+  font: 10px "JetBrains Mono", monospace;
+  color: #a4a9b6;
+}
+
+.cs-ds-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid #ffffff14;
+}
+
+.cs-ds-specs > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cs-ds-specs span {
+  font: 10px "JetBrains Mono", monospace;
+  color: #9ba1b0;
+}
+
+.cs-ds-specs strong {
+  font-size: 13px;
+}
+
+.cs-steps-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.cs-step-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+}
+
+.cs-step-pill b {
+  font: 700 13px "JetBrains Mono", monospace;
+  color: #e991b8;
+  background: #cc005926;
+  padding: 5px 9px;
+  border-radius: 8px;
+}
+
+.cs-step-pill span {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cs-two-slides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cs-impact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.cs-impact-card {
+  padding: 20px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cs-impact-card strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.cs-impact-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #b6bbc8;
+}
+
+.cs-big-metric {
+  font-size: 42px !important;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #e991b8;
+  margin-bottom: 0 !important;
+}
+
+.cs-donut {
+  position: relative;
+  width: 82px;
+  height: 82px;
+}
+
+.cs-donut svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.cs-donut circle {
+  fill: none;
+  stroke-width: 10;
+}
+
+.cs-donut .track {
+  stroke: #ffffff17;
+}
+
+.cs-donut .fill {
+  stroke: #cc0059;
+  stroke-linecap: round;
+}
+
+.cs-donut span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.cs-footer {
+  margin-top: 64px;
+  padding: 28px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.cs-footer h3 {
+  font-size: 22px;
+  margin: 8px 0 0;
+}
+
+.cs-footer .cs-cta-row {
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .cs-meta-grid,
+  .cs-stat-grid,
+  .cs-ds-specs,
+  .cs-steps-strip,
+  .cs-two-slides,
+  .cs-impact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-flow-diagram {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-flow-arrow {
+    transform: rotate(90deg);
+  }
+
+  .cs-palette-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .case-study-page {
+    width: calc(100% - 28px);
+  }
+
+  .cs-topbar {
+    border-radius: 18px;
+  }
 }
 
 /* Design System & Motion Lab */
