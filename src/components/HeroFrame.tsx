@@ -90,18 +90,17 @@ export function HeroFrame() {
         <span className="figure-label">FIG. 01 / PRODUCT DESIGNER &amp; BUILDER</span>
       </div>
       <a className="collaborator recruiter" href="#experience">
-        <svg className="cursor-arrow" width="18" height="20" viewBox="0 0 18 20" fill="none" aria-hidden="true">
+        <svg className="cursor-arrow" width="24" height="26" viewBox="0 0 18 20" fill="none" aria-hidden="true">
           <path d="M2.2 1.8L16.2 9.4L9.4 11.4L6.4 17.8L2.2 1.8Z" fill="#ac73ff" stroke="#ffffff" strokeWidth="1.5" strokeLinejoin="round" />
         </svg>
         <b>Recruiter</b>
       </a>
       <a className="collaborator stakeholder" href="#works">
-        <svg className="cursor-arrow" width="18" height="20" viewBox="0 0 18 20" fill="none" aria-hidden="true">
+        <svg className="cursor-arrow" width="24" height="26" viewBox="0 0 18 20" fill="none" aria-hidden="true">
           <path d="M2.2 1.8L16.2 9.4L9.4 11.4L6.4 17.8L2.2 1.8Z" fill="#0ae448" stroke="#ffffff" strokeWidth="1.5" strokeLinejoin="round" />
         </svg>
         <b>Stakeholder</b>
       </a>
-      <span className="figure-label">FIG. 01 / PRODUCT DESIGNER & BUILDER</span>
       <span className="frame-index">01 / HERO OVERVIEW</span><span className="frame-location">TANGERANG, ID · 2026</span><span className="frame-size">1200 × 700</span>
     </div>
   </section>

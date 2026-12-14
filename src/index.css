@@ -64,8 +64,6 @@ a[href]:focus-visible {
   z-index: 0;
   pointer-events: none;
   background-color: #0d0e11;
-  background-image: radial-gradient(#ffffff28 1px, transparent 1px);
-  background-size: 24px 24px;
 }
 
 .workspace > main {
@@ -78,30 +76,17 @@ a[href]:focus-visible {
   z-index: 60;
 }
 
-.cursor-glow {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 360px;
-  height: 360px;
-  z-index: 2;
-  pointer-events: none;
-  border-radius: 50%;
-  background: radial-gradient(circle, #0d99ff35 0%, transparent 68%);
-  filter: blur(24px);
-}
-
 .custom-cursor {
   position: fixed;
   left: 0;
   top: 0;
-  width: 12px;
-  height: 12px;
+  width: 18px;
+  height: 18px;
   z-index: 100;
   pointer-events: none;
-  border: 1px solid #f5f6f9;
+  border: 1.5px solid #f5f6f9;
   border-radius: 50%;
-  background: #0d99ff55;
+  background: #ffffff1f;
   mix-blend-mode: difference;
 }
 
@@ -561,7 +546,7 @@ a[href]:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 32px;
+  gap: 40px;
   width: 100%;
 }
 
@@ -628,7 +613,7 @@ a[href]:focus-visible {
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: #09101a;
   transition: transform 0.2s ease;
@@ -640,16 +625,16 @@ a[href]:focus-visible {
 
 .collaborator .cursor-arrow {
   display: block;
-  width: 18px;
-  height: 20px;
+  width: 24px;
+  height: 26px;
   filter: drop-shadow(0 4px 8px #00000066);
 }
 
 .collaborator b {
   display: inline-block;
-  margin-left: 12px;
-  margin-top: -2px;
-  padding: 4px 10px;
+  margin-left: 16px;
+  margin-top: -3px;
+  padding: 5px 11px;
   border-radius: 6px;
   box-shadow: 0 6px 16px #00000055;
 }

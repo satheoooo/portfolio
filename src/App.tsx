@@ -8,13 +8,14 @@ import { ExperienceGrid } from './components/ExperienceGrid'
 import { SkillsNotes } from './components/SkillsNotes'
 import { ContactFrame } from './components/ContactFrame'
 import { CursorGlow } from './components/CursorGlow'
+import { DotGrid } from './components/DotGrid'
 
 export default function App() {
   const page = useRef<HTMLDivElement>(null)
 
   return (
     <div ref={page} className="workspace">
-      <div className="dot-grid" aria-hidden="true" />
+      <DotGrid />
       <CursorGlow />
       <FloatingNav />
       <main>
