@@ -3,9 +3,12 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { experience } from '../data/portfolio'
-import { SectionHeading } from './Primitives'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
+
+const METRIC = /(\d+\+|\d+%)/g
+const boldMetrics = (text: string) =>
+  text.split(METRIC).map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part))
 
 export function ExperienceGrid() {
   const root = useRef<HTMLElement>(null)
@@ -29,7 +32,7 @@ export function ExperienceGrid() {
         },
       })
 
-      gsap.from('.education-row', {
+      gsap.from('.education-card', {
         y: 14,
         autoAlpha: 0,
         duration: 0.4,
@@ -37,7 +40,7 @@ export function ExperienceGrid() {
         ease: 'power2.out',
         clearProps: 'transform',
         scrollTrigger: {
-          trigger: '.education-row',
+          trigger: '.education-card',
           start: 'top 90%',
           once: true,
         },
@@ -69,29 +72,41 @@ export function ExperienceGrid() {
 
   return (
     <section ref={root} id="experience" className="page-section experience-section">
-      <SectionHeading
-        index="04"
-        label="EXPERIENCE LOG"
-        title="Experience."
-        description="A timeline across design, delivery, and technical operations."
-        meta="6 ROLES / 2023–26"
-      />
-      <div className="experience-grid">
-        {experience.map(([role, company, date, description, color]) => (
-          <article className="experience-card glass-panel" key={`${company}-${role}`}>
-            <header>
+      <div className="experience-layout">
+        <aside className="experience-rail">
+          <p className="section-kicker">— 04 / EXPERIENCE LOG</p>
+          <h2>Experience.</h2>
+          <p className="section-description">
+            A timeline across design, delivery, and technical operations.
+          </p>
+          <hr className="experience-divider" />
+          <p className="experience-pill">
+            <span aria-hidden="true" />
+            {experience.length} ROLES / 2023–26
+          </p>
+          <div className="education-card">
+            <span className="education-label">EDUCATION</span>
+            <b>Cakrawala University, Jakarta / Bachelor of Information System and Technology</b>
+            <time>2025 — PRESENT</time>
+          </div>
+        </aside>
+
+        <div className="experience-grid">
+          {experience.map(([role, company, date, description, color], i) => (
+            <article
+              className={`experience-card glass-panel${i === 0 ? ' is-featured' : ''}`}
+              key={`${company}-${role}`}
+            >
+              <header>
+                <span className={`role-num ${color}`}>{String(i + 1).padStart(2, '0')}</span>
+                <time>{date}</time>
+              </header>
+              <h3>{company}</h3>
               <span className={`role-color ${color}`}>{role}</span>
-              <time>{date}</time>
-            </header>
-            <h3>{company}</h3>
-            <p>{description}</p>
-          </article>
-        ))}
-      </div>
-      <div className="education-row">
-        <b>EDUCATION</b>
-        <span>Cakrawala University, Jakarta / Bachelor of Information System and Technology</span>
-        <time>2025 – PRESENT</time>
+              <p>{boldMetrics(description)}</p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   )

@@ -1359,22 +1359,111 @@ a[href]:focus-visible {
 /* Experience & Education */
 .experience-section {
   padding: 56px 0 32px;
+  scroll-margin-top: 88px;
+}
+
+.experience-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.experience-rail {
+  position: sticky;
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.experience-rail h2 {
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  margin: 0;
+}
+
+.experience-rail .section-description {
+  margin: 0;
+  font-size: 14px;
+}
+
+.experience-divider {
+  width: 100%;
+  margin: 8px 0 0;
+  border: 0;
+  border-top: 1px solid #ffffff14;
+}
+
+.experience-pill {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #ffffff1f;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font: 10px "JetBrains Mono", monospace;
+  letter-spacing: 0.06em;
+  color: #a4a9b6;
+}
+
+.experience-pill span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0d99ff;
+}
+
+.education-card {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-radius: 12px;
+  border: 1px solid #ffffff14;
+  background: #172333;
+  padding: 14px 16px;
+}
+
+.education-card .education-label {
+  font: 10px "JetBrains Mono", monospace;
+  letter-spacing: 0.1em;
+  color: #8ebfe8;
+}
+
+.education-card b {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.education-card time {
+  font: 10px "JetBrains Mono", monospace;
+  color: #8b8f98;
 }
 
 .experience-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 16px;
 }
 
 .experience-card {
   display: flex;
   flex-direction: column;
   min-height: 130px;
-  border-radius: 16px;
-  padding: 18px;
+  border-radius: 14px;
+  padding: 18px 20px;
   transition: border-color 0.24s ease, background-color 0.24s ease, box-shadow 0.24s ease;
   will-change: transform;
+}
+
+.experience-card.is-featured {
+  background: #16232fb0;
+  border-color: #2a4a6b;
 }
 
 .experience-card:hover {
@@ -1386,22 +1475,71 @@ a[href]:focus-visible {
 .experience-card header {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
-  flex-wrap: wrap;
+}
+
+.experience-card time {
+  color: #8b8f98;
+}
+
+.role-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 6px;
+  font: 10px "JetBrains Mono", monospace;
+  letter-spacing: 0.04em;
+}
+
+.role-num.blue {
+  color: #6cc7ff;
+  background: #0d99ff26;
+}
+
+.role-num.purple {
+  color: #c7a5ff;
+  background: #c7a5ff1f;
+}
+
+.role-num.yellow {
+  color: #ffcd29;
+  background: #ffcd2926;
+}
+
+.role-num.green {
+  color: #73f799;
+  background: #73f7991f;
+}
+
+.role-num.gray {
+  color: #b8bdca;
+  background: #b8bdca1f;
+}
+
+.experience-card.is-featured .role-num {
+  background: #1b6fd93d;
 }
 
 .experience-card h3 {
-  font-size: 21px;
+  font-size: 18px;
   font-weight: 700;
-  margin: 8px 0;
+  margin: 12px 0 2px;
+  letter-spacing: -0.01em;
 }
 
 .experience-card p {
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: #a4a8b3;
-  margin: 0;
+  margin: 10px 0 0;
+}
+
+.experience-card p b {
+  color: #f5f6f9;
+  font-weight: 700;
 }
 
 .role-color {
@@ -1427,26 +1565,6 @@ a[href]:focus-visible {
 
 .role-color.gray {
   color: #b8bdca;
-}
-
-.education-row {
-  min-height: 52px;
-  margin-top: 16px;
-  border-radius: 14px;
-  border: 1px solid #ffffff17;
-  background: #172333;
-  display: grid;
-  grid-template-columns: 110px 1fr auto;
-  gap: 12px;
-  align-items: center;
-  padding: 12px 18px;
-  font-size: 13px;
-}
-
-.education-row b,
-.education-row time {
-  font: 10px "JetBrains Mono", monospace;
-  color: #8ebfe8;
 }
 
 /* Skills & Working Note */
@@ -1734,6 +1852,15 @@ a[href]:focus-visible {
     padding: 44px 0 28px;
   }
 
+  .experience-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .experience-rail {
+    position: static;
+  }
+
   .section-heading,
   .works-tools {
     align-items: flex-start;
@@ -1751,9 +1878,7 @@ a[href]:focus-visible {
     padding: 14px;
   }
 
-  .education-row {
-    grid-template-columns: 1fr;
-    gap: 6px;
+  .education-card {
     padding: 14px 16px;
     line-height: 1.5;
   }
