@@ -7,25 +7,18 @@ import { SectionHeading } from './Primitives'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
-function Preview({ work, fig }: { work: WorkItem; fig: string }) {
-  const badge = (
-    <>
-      <span className="preview-fig" aria-hidden="true">{fig}</span>
-      {work.url ? (
-        <a
-          className="preview-arrow preview-link"
-          href={work.url}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={`Visit ${work.title} live website`}
-        >
-          Live ↗
-        </a>
-      ) : (
-        <span className="preview-arrow" aria-hidden="true">↗</span>
-      )}
-    </>
-  )
+function Preview({ work }: { work: WorkItem }) {
+  const badge = work.url ? (
+    <a
+      className="preview-arrow preview-link"
+      href={work.url}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`Visit ${work.title} live website`}
+    >
+      Live ↗
+    </a>
+  ) : null
   if (work.preview === 'image' && work.image) {
     return (
       <div className="work-preview image-preview">
@@ -126,9 +119,9 @@ export function SelectedWorks() {
         <p>Figma · FigJam · Maze · Notion · Trello · React · TypeScript · Tailwind</p>
       </div>
       <div className="works-grid">
-        {visible.map((work, index) => (
+        {visible.map(work => (
           <article className="work-card glass-panel" key={work.title}>
-            <Preview work={work} fig={`FIG. 0${index + 1}`} />
+            <Preview work={work} />
             <p className="card-kicker">{work.client} / {work.type}</p>
             <h3>{work.title}</h3>
             <div className="metric-row">{work.metric.map(metric => <span key={metric}>{metric}</span>)}</div>
