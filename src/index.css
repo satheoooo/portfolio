@@ -497,12 +497,22 @@ a[href]:focus-visible {
   margin: 0 0 16px;
 }
 
+.hero-copy h1 em {
+  font-style: normal;
+  color: #2ea8ff;
+}
+
 .hero-bio {
   margin: 0 0 24px;
   max-width: 54ch;
   font-size: 15px;
   line-height: 1.65;
   color: #b6bbc8;
+}
+
+.hero-bio strong {
+  color: #f5f6f9;
+  font-weight: 600;
 }
 
 .hero-actions {

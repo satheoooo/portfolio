@@ -26,6 +26,24 @@ export function HeroFrame() {
         .from('.portrait-frame', { y: 18, autoAlpha: 0, duration: .7 }, '-=.5')
         .from('.collaborator', { scale: .5, autoAlpha: 0, stagger: .12, duration: .35 }, '-=.25')
 
+      gsap.to('.collaborator.recruiter', {
+        y: -5,
+        x: -3,
+        duration: 2.6,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        delay: 1.1,
+      })
+      gsap.to('.collaborator.stakeholder', {
+        y: 4,
+        x: -4,
+        duration: 3.1,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        delay: 1.4,
+      })
     })
     return () => mm.revert()
   }, { scope: root })
@@ -49,14 +67,14 @@ export function HeroFrame() {
         ))}
       </nav>
       <div className="hero-copy">
-        <p className="availability"><i /> Available for product design &amp; PM roles</p>
+        <p className="availability"><i /> Available for Product Design &amp; PM Opportunities · Tangerang, Indonesia</p>
         <div className="role-tags">
           <span className="tag-blue">UI/UX Designer</span>
           <span className="tag-purple">Project Manager</span>
           <span className="tag-green">Front-End Developer</span>
         </div>
-        <h1>Satrio Lehandika Putra</h1>
-        <p className="hero-bio">I study Information Systems at Cakrawala University. I research user needs, build design systems, and bring them into working front ends.</p>
+        <h1>Bridging Product<br />Strategy, Scalable<br />UI/UX, and Front-End<br /><em>Execution.</em></h1>
+        <p className="hero-bio">Hi, I'm <strong>Satrio Lehandika Putra</strong>, Information Systems student at Cakrawala University crafting intuitive digital products through user research, design systems, and AI-assisted frontend development.</p>
         <div className="hero-actions">
           <a className="primary-button" href="#works">Explore Selected Works ↘</a>
           <a className="secondary-button" href={profile.cv} download="SATRIO_LEHANDIKA_PUTRA_CV_2026_NEW.pdf">Download CV (PDF) ↓</a>
