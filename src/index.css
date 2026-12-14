@@ -1198,11 +1198,14 @@ a[href]:focus-visible {
   --cs-text: #b9bec9;
   --cs-dim: #8b909b;
   --cs-accent: #e991b8;
-  --cs-space: clamp(56px, 7vw, 88px);
-  --cs-gap-s: 12px;
-  --cs-gap-m: 20px;
-  --cs-gap-l: 32px;
-  --cs-gap-xl: 40px;
+  --cs-accent-deep: #b8005c;
+  --cs-card: #14161c;
+  --cs-card-border: #ffffff1a;
+  --cs-space: clamp(48px, 6vw, 72px);
+  --cs-gap-s: 8px;
+  --cs-gap-m: 16px;
+  --cs-gap-l: 24px;
+  --cs-gap-xl: 32px;
   width: min(1200px, calc(100% - 80px));
   margin: 0 auto;
   padding: 40px 0 120px;
@@ -1213,6 +1216,23 @@ a[href]:focus-visible {
   color: var(--cs-text);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+.case-study-page.has-theme {
+  --cs-card: #0c2f36;
+  --cs-card-border: #1b6470;
+}
+
+.case-study-page.has-theme .cs-stat-card {
+  background: linear-gradient(180deg, #0e353d 0%, var(--cs-card) 100%);
+}
+
+.case-study-page.has-theme .cs-roles > li,
+.case-study-page.has-theme .cs-spec-list > div,
+.case-study-page.has-theme .cs-steps > li,
+.case-study-page.has-theme .cs-swatch {
+  background: var(--cs-card);
+  border-color: var(--cs-card-border);
 }
 
 .case-study-page p {
@@ -1365,8 +1385,12 @@ a[href]:focus-visible {
 
 /* Figures */
 .cs-figure {
-  margin: 0 auto 40px;
-  max-width: 820px;
+  margin: 0 auto 32px;
+  max-width: 1020px;
+}
+
+.cs-hero .cs-figure {
+  max-width: 1120px;
 }
 
 .cs-figure img {
@@ -1374,12 +1398,12 @@ a[href]:focus-visible {
   height: auto;
   display: block;
   border-radius: 10px;
-  border: 1px solid #ffffff1a;
+  border: 1px solid var(--cs-card-border);
   background: #14161d;
 }
 
 .cs-figure figcaption {
-  margin-top: 12px;
+  margin-top: 10px;
   font-size: 13px;
   line-height: 1.6;
   letter-spacing: 0;
@@ -1390,9 +1414,9 @@ a[href]:focus-visible {
 
 .cs-figures {
   display: grid;
-  gap: 36px;
-  margin: 0 auto 8px;
-  max-width: 820px;
+  gap: 24px;
+  margin: 0 auto var(--cs-gap-xl);
+  max-width: 1020px;
 }
 
 .cs-figures .cs-figure {
@@ -1402,7 +1426,10 @@ a[href]:focus-visible {
 .cs-figures.is-phones {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
-  max-width: 980px;
+  width: min(1400px, calc(100vw - 48px));
+  max-width: none;
+  margin-left: 50%;
+  transform: translateX(-50%);
 }
 
 .cs-figures.is-phones .cs-figure img {
@@ -1413,14 +1440,19 @@ a[href]:focus-visible {
 
 .cs-figures.is-phones .cs-figure figcaption {
   text-align: left;
-  font-size: 12.5px;
-  min-height: 2.6em;
+  font-size: 13px;
+  min-height: 2.9em;
+  color: #9aa1ab;
 }
 
 @media (max-width: 820px) {
   .cs-figures.is-phones {
     grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    margin-left: 0;
+    transform: none;
     max-width: 420px;
+    margin-inline: auto;
   }
 }
 
@@ -1503,20 +1535,16 @@ a[href]:focus-visible {
   gap: 0;
   padding: 24px;
   border-radius: 16px;
-  border: 1px solid #ffffff1a;
-  background: #14161c;
-  min-height: 210px;
+  border: 1px solid var(--cs-card-border);
+  background: var(--cs-card);
+  min-height: 264px;
 }
 
 .cs-stat-card.is-resolution {
   position: relative;
-  border-color: #e991b866;
+  border-color: var(--cs-accent)66;
   background: linear-gradient(180deg, #241626 0%, #16131b 100%);
-  box-shadow: 0 0 0 1px #e991b81f, 0 18px 40px -24px #e991b873;
-}
-
-.cs-stat-card.is-resolution p {
-  margin-top: auto;
+  box-shadow: 0 0 0 1px var(--cs-accent)1f, 0 18px 40px -24px var(--cs-accent)73;
 }
 
 .cs-stat-card.is-resolution .cs-stat-label {
@@ -1535,8 +1563,10 @@ a[href]:focus-visible {
 }
 
 .cs-stat-value {
-  display: block;
-  margin: 14px 0 10px;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100px;
+  margin: 12px 0 12px;
   font-size: 52px;
   line-height: 0.95;
   font-weight: 700;
@@ -1550,14 +1580,16 @@ a[href]:focus-visible {
 }
 
 .cs-stat-card.is-resolution .cs-stat-value {
-  font-size: 36px;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
+  font-size: 32px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
   max-width: 14ch;
+  min-height: 100px;
 }
 
 .cs-stat-card p {
   margin: 0;
+  margin-top: auto;
   font-size: 14px;
   line-height: 1.6;
   color: var(--cs-text);
@@ -1565,8 +1597,8 @@ a[href]:focus-visible {
 }
 
 .cs-meter {
-  margin-top: auto;
-  padding-top: 20px;
+  margin-top: 16px;
+  padding-top: 0;
 }
 
 .cs-meter::before {
@@ -1584,7 +1616,7 @@ a[href]:focus-visible {
   height: 6px;
   margin-top: -6px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #b8005c, #e991b8);
+  background: linear-gradient(90deg, var(--cs-accent-deep), var(--cs-accent));
 }
 
 .cs-roles {
@@ -1599,8 +1631,8 @@ a[href]:focus-visible {
 .cs-roles > li {
   padding: 22px 24px;
   border-radius: 16px;
-  border: 1px solid #ffffff1a;
-  background: #14161c;
+  border: 1px solid var(--cs-card-border);
+  background: var(--cs-card);
 }
 
 .cs-roles span {
@@ -1643,7 +1675,7 @@ a[href]:focus-visible {
   padding: 10px;
   border-radius: 12px;
   border: 1px solid #ffffff14;
-  background: #14161c;
+  background: var(--cs-card);
 }
 
 .cs-swatch i {
@@ -1676,8 +1708,8 @@ a[href]:focus-visible {
 .cs-spec-list > div {
   padding: 20px 22px;
   border-radius: 16px;
-  border: 1px solid #ffffff1a;
-  background: #14161c;
+  border: 1px solid var(--cs-card-border);
+  background: var(--cs-card);
 }
 
 .cs-spec-list dt {
@@ -1713,8 +1745,8 @@ a[href]:focus-visible {
   gap: 14px;
   padding: 20px 22px;
   border-radius: 16px;
-  border: 1px solid #ffffff1a;
-  background: #14161c;
+  border: 1px solid var(--cs-card-border);
+  background: var(--cs-card);
 }
 
 .cs-steps b {
@@ -1724,8 +1756,8 @@ a[href]:focus-visible {
   width: 30px;
   height: 30px;
   border-radius: 9px;
-  background: #e991b81f;
-  border: 1px solid #e991b84d;
+  background: var(--cs-accent)1f;
+  border: 1px solid var(--cs-accent)4d;
   font-family: "JetBrains Mono", monospace;
   font-size: 11px;
   font-weight: 600;

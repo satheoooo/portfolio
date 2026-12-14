@@ -57,16 +57,16 @@ function BlockView({ block }: { block: Block }) {
     case 'stats':
       return (
         <div className="cs-stat-grid">
-          {block.items.map((s, i) => (
+          {block.items.map(s => (
             <article
-              className={`cs-stat-card${typeof s.bar === 'number' ? ' has-bar' : ' is-resolution'}`}
+              className={`cs-stat-card${typeof s.bar === 'number' ? ' has-bar' : ''}`}
               key={s.label}
             >
               <span className="cs-stat-label">{s.label}</span>
-              <strong className={`cs-stat-value${i === 1 ? ' accent' : ''}`}>{s.value}</strong>
+              <strong className="cs-stat-value">{s.value}</strong>
               <p>{s.text}</p>
               {typeof s.bar === 'number' && (
-                <div className="cs-meter" role="img" aria-label={`${s.value} dari 100`}>
+                <div className="cs-meter" role="img" aria-label={`${s.value} out of 100`}>
                   <i style={{ width: `${s.bar}%` }} />
                 </div>
               )}
@@ -132,7 +132,7 @@ function BlockView({ block }: { block: Block }) {
               <strong className="cs-stat-value">{item.value}</strong>
               <p>{item.text}</p>
               {typeof item.bar === 'number' && (
-                <div className="cs-meter" role="img" aria-label={`${item.value} dari 100`}>
+                <div className="cs-meter" role="img" aria-label={`${item.value} out of 100`}>
                   <i style={{ width: `${item.bar}%` }} />
                 </div>
               )}
@@ -201,7 +201,21 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
   }
 
   return (
-    <article ref={root} className="case-study-page" aria-labelledby="cs-title">
+    <article
+      ref={root}
+      className={`case-study-page${journal.theme ? ' has-theme' : ''}`}
+      aria-labelledby="cs-title"
+      style={
+        journal.theme
+          ? ({
+              '--cs-accent': journal.theme.accent,
+              '--cs-accent-deep': journal.theme.accentDeep,
+              '--cs-green': journal.theme.green,
+              '--cs-green-soft': journal.theme.greenSoft,
+            } as React.CSSProperties)
+          : undefined
+      }
+    >
       <div className="cs-topbar">
         <button type="button" className="cs-back-btn" onClick={onBack}>
           ← Back to Selected Works
@@ -215,7 +229,7 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
             </a>
           )}
           {work.figmaUrl && (
-            <a className="cs-icon-btn figma" href={work.figmaUrl} target="_blank" rel="noreferrer" aria-label="Buka file Figma">
+            <a className="cs-icon-btn figma" href={work.figmaUrl} target="_blank" rel="noreferrer" aria-label="Open the Figma file">
               <FigmaIcon />
               <span>Figma</span>
               <span aria-hidden="true">↗</span>
@@ -254,7 +268,7 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
         <section className="cs-chapter">
           <span className="cs-chapter-num">06 / LIVE PRODUCT</span>
           <h2>Produknya sendiri, bukan mockup.</h2>
-          <p>Halaman live LensaHire yang bisa ditelusuri langsung di dalam jurnal ini.</p>
+          <p>The live LensaHire site, explorable directly inside this journal.</p>
           <LiveSite url={work.url} />
         </section>
       )}

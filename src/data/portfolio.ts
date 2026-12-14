@@ -41,11 +41,12 @@ export const works: readonly WorkItem[] = [
     slug: 'satu-cakrawala',
     type: 'Product Management',
     client: 'Satu Cakrawala',
-    title: 'Kampus AI Platform — Satu Cakrawala',
-    metric: ['12 Person Team · 2 Months', '4 Microservices Shipped', '100 Active Users'],
-    description: 'Product Manager for a campus AI platform: PRD, sprint planning, and delivery of a four-service Cloudflare Workers ecosystem (auth, todo, room booking, student success) in an 8-week window.',
+    title: 'Satu Cakrawala — Campus AI Platform',
+    metric: ['12-Person Team · 8 Weeks', '4 Microservices Shipped', '100 Active Users'],
+    description: 'Product Manager for a campus AI platform: PRD, sprint planning, and delivery of four Cloudflare Workers services (auth, tasks, room booking, student success) plus a WhatsApp assistant, in an eight-week window.',
     footer: 'METHODS / PRD · Agile · Sprint Planning',
-    preview: 'assistant',
+    preview: 'image',
+    image: '/projects/satu-cakrawala-cover.png',
   },
   {
     type: 'Front-End Development',
@@ -69,7 +70,7 @@ export const works: readonly WorkItem[] = [
 
 export const experience = [
   ['UI/UX Designer Intern', 'PT TOG Indonesia', 'MAR – NOV 2026', '20+ wireframes and high-fidelity mockups, user research, IA, and a 15+ component design system.', 'blue'],
-  ['Project Manager', 'Satu Cakrawala', 'JUN – AUG 2026', 'Led a 10+ member team across scheduling, student success, and a WhatsApp-based AI assistant.', 'purple'],
+  ['Project Manager', 'Satu Cakrawala', 'JUN – AUG 2026', 'Led a 12-person team shipping a 4-service campus AI platform and a WhatsApp assistant to 100 first-wave users.', 'purple'],
   ['Graphic Design Intern', 'Dibimbing', 'NOV 2025 – FEB 2026', '150+ social assets and 10+ YouTube thumbnails, improving team efficiency by 12%.', 'yellow'],
   ['Graphic Design Intern', 'Cakrawala University', 'NOV 2025 – FEB 2026', '50+ social assets and merchandise mockups, improving team efficiency by 50%.', 'yellow'],
   ['Desktop Publisher / Print Layout', 'PT Wellen Brother', 'FEB – MAY 2025', '100+ production-ready layouts and a 20% improvement in team efficiency.', 'gray'],
