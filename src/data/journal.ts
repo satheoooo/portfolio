@@ -165,7 +165,7 @@ export const journals: Record<string, Journal> = {
             kind: 'stats',
             items: [
               { label: 'CROSS-FUNCTIONAL TEAM', value: '12', text: 'Distributed and part-time across three time zones, with one academic product owner.' },
-              { label: 'DELIVERY WINDOW', value: '8 wks', text: 'Kickoff to limited release, including a two-week hardening pass before launch.' },
+              { label: 'DELIVERY WINDOW', value: '8 weeks', text: 'Kickoff to limited release, including a two-week hardening pass before launch.' },
               { label: 'FIRST-WAVE USERS', value: '100', text: 'Students and staff, onboarded faculty by faculty with no manual handholding.' },
             ],
           },
@@ -264,7 +264,7 @@ export const journals: Record<string, Journal> = {
             items: [
               { label: 'SERVICES LIVE', value: '4', text: 'Integration, todo, room management, and student success — each with its own deploy pipeline.' },
               { label: 'FIRST WAVE', value: '100', text: 'Students and staff, onboarded faculty by faculty over a single week.' },
-              { label: 'TIME TO RELEASE', value: '8 wks', text: 'Weeks from kickoff to release, with no timeline extension and no cut from the promised scope.' },
+              { label: 'TIME TO RELEASE', value: '8 weeks', text: 'Weeks from kickoff to release, with no timeline extension and no cut from the promised scope.' },
             ],
           },
         ],

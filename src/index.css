@@ -1193,7 +1193,7 @@ a[href]:focus-visible {
 
 /* Case Study Journal Page */
 .case-study-page {
-  --cs-measure: 100%;
+  --cs-measure: 68ch;
   --cs-rule: #ffffff12;
   --cs-text: #b9bec9;
   --cs-dim: #8b909b;
@@ -1255,9 +1255,10 @@ a[href]:focus-visible {
   z-index: 40;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
   padding: 8px 10px 8px 14px;
   margin-bottom: clamp(48px, 6vw, 72px);
   border-radius: 999px;
@@ -1499,7 +1500,7 @@ a[href]:focus-visible {
 /* Chapters */
 .cs-chapter {
   margin-top: var(--cs-space);
-  scroll-margin-top: 96px;
+  scroll-margin-top: 120px;
   padding-top: clamp(32px, 4vw, 44px);
   border-top: 1px solid var(--cs-rule);
 }
@@ -1628,8 +1629,17 @@ a[href]:focus-visible {
   padding: 0;
 }
 
+/* Four epics read better as 2x2 than 3+1; mobile fallbacks live further down. */
+@media (min-width: 721px) {
+  .cs-roles[data-count="4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .cs-roles > li {
-  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 26px;
   border-radius: 16px;
   border: 1px solid var(--cs-card-border);
   background: var(--cs-card);
@@ -1638,9 +1648,9 @@ a[href]:focus-visible {
 .cs-roles span {
   display: block;
   font-family: "JetBrains Mono", monospace;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   color: var(--cs-accent);
 }
 
@@ -1655,9 +1665,9 @@ a[href]:focus-visible {
 .cs-roles p {
   margin: 0;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--cs-text);
-  max-width: none;
+  max-width: 46ch;
 }
 
 /* Palette + specs */
@@ -1706,7 +1716,9 @@ a[href]:focus-visible {
 }
 
 .cs-spec-list > div {
-  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 26px;
   border-radius: 16px;
   border: 1px solid var(--cs-card-border);
   background: var(--cs-card);
@@ -1714,17 +1726,17 @@ a[href]:focus-visible {
 
 .cs-spec-list dt {
   font-family: "JetBrains Mono", monospace;
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 10.5px;
+  font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--cs-dim);
 }
 
 .cs-spec-list dd {
-  margin: 10px 0 0;
-  font-size: 15px;
-  line-height: 1.5;
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
   color: #e3e5ea;
 }
 

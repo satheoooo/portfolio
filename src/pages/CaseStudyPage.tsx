@@ -76,7 +76,7 @@ function BlockView({ block }: { block: Block }) {
       )
     case 'roles':
       return (
-        <ol className="cs-roles">
+        <ol className="cs-roles" data-count={block.items.length}>
           {block.items.map(r => (
             <li key={r.title}>
               <span>{r.badge}</span>
@@ -267,7 +267,7 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
       {work.url && (
         <section className="cs-chapter">
           <span className="cs-chapter-num">06 / LIVE PRODUCT</span>
-          <h2>Produknya sendiri, bukan mockup.</h2>
+          <h2>The product itself, not a mockup.</h2>
           <p>The live LensaHire site, explorable directly inside this journal.</p>
           <LiveSite url={work.url} />
         </section>
@@ -275,7 +275,7 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
 
       <footer className="cs-footer">
         <p className="cs-kicker">EXPLORE THE PRODUCT</p>
-        <h3>Lihat hasil jadi atau telusuri file desainnya.</h3>
+        <h3>See the shipped product or open the design file.</h3>
         <div className="cs-cta-row">
           {work.url && (
             <a className="primary-button cs-action-btn" href={work.url} target="_blank" rel="noreferrer">
