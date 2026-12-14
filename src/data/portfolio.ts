@@ -38,12 +38,13 @@ export const works: readonly WorkItem[] = [
     figmaUrl: 'https://www.figma.com/files/team/1635933123338041625/recents-and-sharing/recently-viewed?fuid=1518672842592571905',
   },
   {
+    slug: 'satu-cakrawala',
     type: 'Product Management',
     client: 'Satu Cakrawala',
-    title: 'Digital Ecosystem & AI Assistant',
-    metric: ['Led 10+ Team Members', '3 Core Features'],
-    description: 'Cross-functional roadmap and requirement validation with 5+ stakeholders for Scheduling, Student Success, and a WhatsApp AI assistant.',
-    footer: 'CHANNEL / WhatsApp',
+    title: 'Kampus AI Platform — Satu Cakrawala',
+    metric: ['12 Person Team · 2 Months', '4 Microservices Shipped', '100 Active Users'],
+    description: 'Product Manager for a campus AI platform: PRD, sprint planning, and delivery of a four-service Cloudflare Workers ecosystem (auth, todo, room booking, student success) in an 8-week window.',
+    footer: 'METHODS / PRD · Agile · Sprint Planning',
     preview: 'assistant',
   },
   {

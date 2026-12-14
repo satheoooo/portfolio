@@ -9,7 +9,7 @@ import { SkillsNotes } from './components/SkillsNotes'
 import { ContactFrame } from './components/ContactFrame'
 import { CursorGlow } from './components/CursorGlow'
 import { DotGrid } from './components/DotGrid'
-import { CaseStudyView } from './components/CaseStudyView'
+import { CaseStudyPage } from './pages/CaseStudyPage'
 import { works } from './data/portfolio'
 
 function getSlugFromHash() {
@@ -48,7 +48,7 @@ export default function App() {
       <CursorGlow />
       {activeWork ? (
         <main>
-          <CaseStudyView work={activeWork} onBack={closeCaseStudy} />
+          <CaseStudyPage work={activeWork} onBack={closeCaseStudy} />
         </main>
       ) : (
         <>

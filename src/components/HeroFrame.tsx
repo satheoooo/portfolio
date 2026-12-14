@@ -85,9 +85,9 @@ export function HeroFrame() {
           <span className="component-label">❖ Portrait_Avatar</span>
           <img src="/Foto Satrio Lehandika Putra.svg" width="302" height="382" alt="Satrio Lehandika Putra" />
           <span className="fill-label" aria-hidden="true">4:5 · Fill</span>
-          <span className="product-trio glass-panel" aria-hidden="true">Product Trio: Design · PM · Code</span>
+          <span className="product-trio glass-panel" aria-hidden="true">Product Trio : Design · PM · Code</span>
         </a>
-        <span className="figure-label">FIG. 01 / PRODUCT DESIGNER &amp; BUILDER</span>
+        <span className="figure-label"> PRODUCT DESIGNER &amp; BUILDER</span>
       </div>
       <a className="collaborator recruiter" href="#experience">
         <svg className="cursor-arrow" width="24" height="26" viewBox="0 0 18 20" fill="none" aria-hidden="true">
