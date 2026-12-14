@@ -111,7 +111,7 @@ function BlockView({ block }: { block: Block }) {
       )
     case 'steps':
       return (
-        <ol className="cs-steps">
+        <ol className="cs-steps" data-count={block.items.length}>
           {block.items.map((step, i) => (
             <li key={step}>
               <b>{String(i + 1).padStart(2, '0')}</b>

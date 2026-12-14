@@ -1751,6 +1751,12 @@ a[href]:focus-visible {
   counter-reset: step;
 }
 
+@media (min-width: 721px) {
+  .cs-steps[data-count="4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .cs-steps > li {
   display: flex;
   align-items: center;
