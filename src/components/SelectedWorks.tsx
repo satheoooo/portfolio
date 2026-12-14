@@ -2,21 +2,41 @@ import { useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { works } from '../data/portfolio'
+import { works, type WorkItem } from '../data/portfolio'
 import { SectionHeading } from './Primitives'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
-function Preview({ type, fig }: { type: typeof works[number]['preview']; fig: string }) {
+function Preview({ work, fig }: { work: WorkItem; fig: string }) {
   const badge = (
     <>
       <span className="preview-fig" aria-hidden="true">{fig}</span>
-      <span className="preview-arrow" aria-hidden="true">↗</span>
+      {work.url ? (
+        <a
+          className="preview-arrow preview-link"
+          href={work.url}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`Visit ${work.title} live website`}
+        >
+          Live ↗
+        </a>
+      ) : (
+        <span className="preview-arrow" aria-hidden="true">↗</span>
+      )}
     </>
   )
-  if (type === 'dashboard') return <div className="work-preview dashboard-preview">{badge}<aside>Overview<br />Projects<br />Components</aside><main><b>Product workspace</b><div className="stat-row"><span><strong>20+</strong> Designs</span><span><strong>15+</strong> Components</span><span><strong>08</strong> Flows</span></div><div className="chart" /></main><div className="tokens"><i /><i /><i /><i /></div></div>
-  if (type === 'assistant') return <div className="work-preview assistant-preview">{badge}<div className="student-dash"><b>Student success</b><span>Design Systems</span><small>Today · 10:00</small></div><div className="phone"><b>Campus AI</b><p>Next class?</p><span>Design Systems<br /><small>Today · 10:00</small></span><p>Need directions?</p></div></div>
-  if (type === 'code') return <div className="work-preview code-preview">{badge}<div className="code-tabs">App.tsx <span>Dashboard</span></div><pre><i>01</i> import React from 'react';{`\n`}<i>02</i> export function Dashboard() {'{'}{`\n`}<i>03</i>   return &lt;Campus /&gt;;{`\n`}<i>04</i> {'}'}</pre></div>
+  if (work.preview === 'image' && work.image) {
+    return (
+      <div className="work-preview image-preview">
+        {badge}
+        <img className="work-cover-img" src={work.image} alt={`${work.title} preview`} loading="lazy" />
+      </div>
+    )
+  }
+  if (work.preview === 'dashboard') return <div className="work-preview dashboard-preview">{badge}<aside>Overview<br />Projects<br />Components</aside><main><b>Product workspace</b><div className="stat-row"><span><strong>20+</strong> Designs</span><span><strong>15+</strong> Components</span><span><strong>08</strong> Flows</span></div><div className="chart" /></main><div className="tokens"><i /><i /><i /><i /></div></div>
+  if (work.preview === 'assistant') return <div className="work-preview assistant-preview">{badge}<div className="student-dash"><b>Student success</b><span>Design Systems</span><small>Today · 10:00</small></div><div className="phone"><b>Campus AI</b><p>Next class?</p><span>Design Systems<br /><small>Today · 10:00</small></span><p>Need directions?</p></div></div>
+  if (work.preview === 'code') return <div className="work-preview code-preview">{badge}<div className="code-tabs">App.tsx <span>Dashboard</span></div><pre><i>01</i> import React from 'react';{`\n`}<i>02</i> export function Dashboard() {'{'}{`\n`}<i>03</i>   return &lt;Campus /&gt;;{`\n`}<i>04</i> {'}'}</pre></div>
   return <div className="work-preview posters-preview">{badge}<article>LEVEL<br />UP.</article><article>MAKE<br />WAVES.</article><article>IDEAS<br />IN PLAY.</article></div>
 }
 
@@ -108,12 +128,19 @@ export function SelectedWorks() {
       <div className="works-grid">
         {visible.map((work, index) => (
           <article className="work-card glass-panel" key={work.title}>
-            <Preview type={work.preview} fig={`FIG. 0${index + 1}`} />
+            <Preview work={work} fig={`FIG. 0${index + 1}`} />
             <p className="card-kicker">{work.client} / {work.type}</p>
             <h3>{work.title}</h3>
             <div className="metric-row">{work.metric.map(metric => <span key={metric}>{metric}</span>)}</div>
             <p className="work-description">{work.description}</p>
-            <footer>{work.footer}</footer>
+            <footer>
+              <span>{work.footer}</span>
+              {work.url && (
+                <a className="work-live-link" href={work.url} target="_blank" rel="noreferrer">
+                  lensahire.com ↗
+                </a>
+              )}
+            </footer>
           </article>
         ))}
       </div>

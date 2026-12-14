@@ -9,15 +9,29 @@ export const profile = {
 
 export const companies = ['TOG Indonesia', 'Satu Cakrawala', 'Seeds Finance', 'Dibimbing', 'Cakrawala University', 'Wellen Print', 'AirAsia']
 
-export const works = [
+export interface WorkItem {
+  type: string
+  client: string
+  title: string
+  metric: readonly string[]
+  description: string
+  footer: string
+  preview: 'image' | 'dashboard' | 'assistant' | 'code' | 'posters'
+  image?: string
+  url?: string
+}
+
+export const works: readonly WorkItem[] = [
   {
     type: 'UI/UX & Design System',
     client: 'PT TOG Indonesia',
-    title: 'Scalable Product Design & Design System',
-    metric: ['20+ Wireframes & Hi-Fi Screens', '15+ UI Components'],
-    description: 'User research, information architecture, user flows, and a scalable component system built with product and engineering teams.',
-    footer: 'METHODS / Research · Prototyping',
-    preview: 'dashboard',
+    title: 'LensaHire — Integrated Outsourcing & Job Portal',
+    metric: ['3 User Roles · Web & Mobile', 'Design System & Admin Center', '80% Screening Time Target'],
+    description: 'End-to-end recruitment & outsourcing ecosystem replacing fragmented manual screening with a unified Company Portal, Admin Control Center, and magenta-based design system.',
+    footer: 'METHODS / Research · Design System · Prototyping',
+    preview: 'image',
+    image: '/projects/lensahire-cover.png',
+    url: 'https://lensahire.com/',
   },
   {
     type: 'Product Management',
@@ -46,7 +60,7 @@ export const works = [
     footer: 'CHANNELS / Instagram · YouTube',
     preview: 'posters',
   },
-] as const
+]
 
 export const experience = [
   ['UI/UX Designer Intern', 'PT TOG Indonesia', 'MAR – NOV 2026', '20+ wireframes and high-fidelity mockups, user research, IA, and a 15+ component design system.', 'blue'],

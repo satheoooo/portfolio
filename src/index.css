@@ -902,6 +902,28 @@ a[href]:focus-visible {
   color: #78ccff;
 }
 
+.image-preview {
+  background: #2b0618;
+}
+
+.work-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.work-card:hover .work-cover-img {
+  transform: scale(1.03);
+}
+
+.preview-link:hover {
+  border-color: #0d99ff80;
+  color: #78ccff;
+}
+
 .dashboard-preview {
   background: linear-gradient(135deg, #142442, #0e1728);
   display: flex;
@@ -1134,8 +1156,25 @@ a[href]:focus-visible {
   margin-top: auto;
   border-top: 1px solid #ffffff12;
   padding-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
   font: 10px "JetBrains Mono", monospace;
   color: #a4a9b6;
+}
+
+.work-live-link {
+  color: #78ccff;
+  font-weight: 600;
+  transition: color 0.16s ease;
+}
+
+.work-live-link:hover {
+  color: #bae3ff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Design System & Motion Lab */
