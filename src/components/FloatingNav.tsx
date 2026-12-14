@@ -15,7 +15,7 @@ const links = [
 
 export function FloatingNav() {
   const navRef = useRef<HTMLElement>(null)
-  const [activeHref, setActiveHref] = useState<string>('#works')
+  const [activeHref, setActiveHref] = useState<string>('#top')
 
   useGSAP(() => {
     const mm = gsap.matchMedia()
@@ -32,7 +32,7 @@ export function FloatingNav() {
   }, { scope: navRef })
 
   useEffect(() => {
-    const ids = links.map(([, href]) => href.slice(1))
+    const ids = ['top', ...links.map(([, href]) => href.slice(1))]
     const elements = ids.map(id => document.getElementById(id)).filter((el): el is HTMLElement => Boolean(el))
     if (!elements.length) return
 
@@ -45,7 +45,7 @@ export function FloatingNav() {
           setActiveHref(`#${visible.target.id}`)
         }
       },
-      { rootMargin: '-30% 0px -55% 0px', threshold: [0.1, 0.3, 0.6] }
+      { rootMargin: '-30% 0px -55% 0px', threshold: 0 }
     )
 
     elements.forEach(el => observer.observe(el))
@@ -60,7 +60,7 @@ export function FloatingNav() {
         </a>
         <div className="nav-links">
           {links.map(([label, href]) => (
-            <a key={href} className={activeHref === href ? 'active' : ''} href={href}>
+            <a key={href} className={activeHref === href ? 'active' : ''} href={href} aria-current={activeHref === href ? 'location' : undefined}>
               {label}
             </a>
           ))}

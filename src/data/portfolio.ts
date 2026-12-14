@@ -35,7 +35,6 @@ export const works: readonly WorkItem[] = [
     preview: 'image',
     image: '/projects/lensahire-cover.png',
     url: 'https://lensahire.com/',
-    figmaUrl: 'https://www.figma.com/files/team/1635933123338041625/recents-and-sharing/recently-viewed?fuid=1518672842592571905',
   },
   {
     slug: 'satu-cakrawala',

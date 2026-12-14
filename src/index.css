@@ -497,22 +497,12 @@ a[href]:focus-visible {
   margin: 0 0 16px;
 }
 
-.hero-copy h1 em {
-  font-style: normal;
-  color: #2ea8ff;
-}
-
 .hero-bio {
   margin: 0 0 24px;
   max-width: 54ch;
   font-size: 15px;
   line-height: 1.65;
   color: #b6bbc8;
-}
-
-.hero-bio strong {
-  color: #f5f6f9;
-  font-weight: 600;
 }
 
 .hero-actions {
@@ -819,12 +809,6 @@ a[href]:focus-visible {
   background: #0d99ff;
   color: #071322;
   border-color: #0d99ff;
-}
-
-.works-tools > p {
-  font: 10px "JetBrains Mono", monospace;
-  color: #a4a9b6;
-  margin: 0;
 }
 
 .works-grid {
@@ -2503,14 +2487,22 @@ a[href]:focus-visible {
 
 /* Mobile & Tablet (<= 900px) */
 @media (max-width: 900px) {
-  .nav-links,
+  .nav-cta,
   .canvas-pill,
   .cursor-glow,
   .custom-cursor {
     display: none;
   }
 
+  .nav-links {
+    overflow-x: auto;
+    flex: 1;
+    scrollbar-width: thin;
+    padding: 4px;
+  }
+
   .floating-nav {
+    gap: 2px;
     left: 16px;
     right: 16px;
     transform: none;
@@ -2602,8 +2594,7 @@ a[href]:focus-visible {
     margin-bottom: 22px;
   }
 
-  .section-meta,
-  .works-tools > p {
+  .section-meta {
     white-space: normal;
   }
 
@@ -2651,10 +2642,6 @@ a[href]:focus-visible {
   .nav-cta {
     font-size: 12px;
     padding-inline: 12px;
-  }
-
-  .works-tools > p {
-    display: none;
   }
 
   .work-card {

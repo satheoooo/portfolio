@@ -7,6 +7,8 @@ import { SectionHeading } from './Primitives'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
+const filters = ['All Works', ...new Set(works.map(work => work.type))]
+
 function Preview({ work }: { work: WorkItem }) {
   const badge = work.url ? (
     <a
@@ -39,7 +41,6 @@ export function SelectedWorks({ onOpenCaseStudy }: { onOpenCaseStudy?: (slug: st
   const isFirstFilterRender = useRef(true)
   const [filter, setFilter] = useState('All Works')
   const visible = filter === 'All Works' ? works : works.filter(work => work.type === filter)
-  const filters = ['All Works', 'UI/UX & Design System', 'Product Management', 'Visual Design']
 
   useGSAP(() => {
     const mm = gsap.matchMedia()
@@ -104,11 +105,11 @@ export function SelectedWorks({ onOpenCaseStudy }: { onOpenCaseStudy?: (slug: st
       return () => cleanups.forEach(fn => fn())
     })
     return () => mm.revert()
-  }, { scope: root, dependencies: [filter] })
+  }, { scope: root, dependencies: [filter], revertOnUpdate: true })
 
   return (
     <section ref={root} id="works" className="page-section works-section">
-      <SectionHeading index="02" label="CASE STUDIES" title="Selected works." meta="04 PROJECTS / 2025–26" />
+      <SectionHeading index="02" label="CASE STUDIES" title="Selected works." meta={`${works.length} PROJECTS / 2025–26`} />
       <div className="works-tools">
         <div className="filters">
           {filters.map(item => (
@@ -117,7 +118,6 @@ export function SelectedWorks({ onOpenCaseStudy }: { onOpenCaseStudy?: (slug: st
             </button>
           ))}
         </div>
-        <p>Figma · FigJam · Maze · Notion · Trello · React · TypeScript · Tailwind</p>
       </div>
       <div className="works-grid">
         {visible.map(work => (
