@@ -12,19 +12,7 @@ Portofolio pribadi (Theoo) untuk **menampilkan project dan pengalaman kerja**, g
 | Deploy | Cloudflare Pages / Vercel | Gratis, HTTPS otomatis |
 
 ## Struktur
-```
-src/
-  App.tsx            rakit halaman + backdrop canvas
-  index.css          token @theme, .glass, .sticky, .canvas-grid
-  components/
-    Nav.tsx          pill nav glass
-    Hero.tsx         pitch + metrik
-    ProjectGrid.tsx  sticky note pastel per proyek
-    Experience.tsx   riwayat kerja + workshop
-    Reveal.tsx       motion masuk section
-    Contact.tsx      email + WhatsApp
-  lib/projects.ts    data proyek (dipakai Experience senada)
-```
+Struktur aktual: lihat `specs/architecture.md`.
 
 ## Status
 - [x] Setup Vite + React + TS + Tailwind v4
