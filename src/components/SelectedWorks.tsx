@@ -22,6 +22,7 @@ function Preview({ type, fig }: { type: typeof works[number]['preview']; fig: st
 
 export function SelectedWorks() {
   const root = useRef<HTMLElement>(null)
+  const isFirstFilterRender = useRef(true)
   const [filter, setFilter] = useState('All Works')
   const visible = filter === 'All Works' ? works : works.filter(work => work.type === filter)
   const filters = ['All Works', 'UI/UX & Design System', 'Product Management', 'Visual Design']
@@ -35,24 +36,24 @@ export function SelectedWorks() {
         duration: 0.45,
         stagger: 0.08,
         ease: 'power2.out',
-        clearProps: 'transform',
+        clearProps: 'all',
         scrollTrigger: {
           trigger: root.current,
-          start: 'top 84%',
+          start: 'top 92%',
           once: true,
         },
       })
 
       gsap.from('.work-card', {
-        y: 22,
+        y: 20,
         autoAlpha: 0,
-        duration: 0.5,
-        stagger: 0.1,
+        duration: 0.45,
+        stagger: 0.08,
         ease: 'power2.out',
-        clearProps: 'transform',
+        clearProps: 'all',
         scrollTrigger: {
           trigger: '.works-grid',
-          start: 'top 84%',
+          start: 'top 92%',
           once: true,
         },
       })
@@ -64,11 +65,17 @@ export function SelectedWorks() {
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const cards = gsap.utils.toArray<HTMLElement>('.work-card')
-      gsap.fromTo(
-        cards,
-        { y: 12, scale: 0.98, autoAlpha: 0.4 },
-        { y: 0, scale: 1, autoAlpha: 1, duration: 0.35, stagger: 0.06, ease: 'power2.out', clearProps: 'transform' }
-      )
+
+      if (isFirstFilterRender.current) {
+        isFirstFilterRender.current = false
+      } else {
+        gsap.fromTo(
+          cards,
+          { y: 12, scale: 0.98, autoAlpha: 0.4 },
+          { y: 0, scale: 1, autoAlpha: 1, duration: 0.32, stagger: 0.05, ease: 'power2.out', clearProps: 'all' }
+        )
+      }
+
       const cleanups = cards.map(card => {
         const yTo = gsap.quickTo(card, 'y', { duration: 0.24, ease: 'power2.out' })
         const onEnter = () => yTo(-5)
