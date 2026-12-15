@@ -94,7 +94,7 @@ export function ExperienceGrid() {
         <div className="experience-grid">
           {experience.map(([role, company, date, description, color], i) => (
             <article
-              className={`experience-card glass-panel${i === 0 ? ' is-featured' : ''}`}
+              className={`experience-card glass-panel${role === 'UI/UX Designer Intern' ? ' is-featured' : ''}`}
               key={`${company}-${role}`}
             >
               <header>
