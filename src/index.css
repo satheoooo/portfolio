@@ -234,6 +234,10 @@ a[href]:focus-visible {
   display: block;
 }
 
+.nav-menu-button {
+  display: none;
+}
+
 .nav-links {
   display: flex;
   align-items: center;
@@ -2258,6 +2262,7 @@ a[href]:focus-visible {
 }
 
 .experience-card p {
+  white-space: pre-line;
   font-size: 13px;
   line-height: 1.55;
   color: #a4a8b3;
@@ -2504,11 +2509,42 @@ a[href]:focus-visible {
     display: none;
   }
 
+  .nav-menu-button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #f5f6f9;
+    cursor: pointer;
+  }
+
   .nav-links {
-    overflow-x: auto;
-    flex: 1;
-    scrollbar-width: thin;
-    padding: 4px;
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    padding: 8px;
+    border: 1px solid #ffffff1f;
+    border-radius: 20px;
+    background: #1c1e24;
+    box-shadow: 0 12px 24px #0000005c;
+  }
+
+  .nav-links.is-open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nav-links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 16px;
   }
 
   .floating-nav {
@@ -2567,7 +2603,18 @@ a[href]:focus-visible {
 
   .frame-index,
   .frame-location {
-    bottom: 14px;
+    display: none;
+  }
+
+  .product-trio {
+    position: static;
+    display: block;
+    transform: none;
+    margin-top: 12px;
+    padding: 8px;
+    font-size: 10px;
+    text-align: center;
+    white-space: normal;
   }
 
   .works-grid,
