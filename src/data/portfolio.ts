@@ -61,24 +61,6 @@ export const works: readonly WorkItem[] = [
     mockupUrl: 'https://kunci-karya.vercel.app/',
     figmaUrl: 'https://www.figma.com/design/6k0LiR5pNJDu29frdynJE7',
   },
-  {
-    type: 'Front-End Development',
-    client: 'Cakrawala University',
-    title: 'Academic & Org Digital Solutions',
-    metric: ['4 Tech Projects', 'React + TypeScript + Tailwind'],
-    description: 'Web applications shaped from user requirements through AI-assisted prototyping and modern front-end architecture.',
-    footer: 'TECH STACK / React · TypeScript · Tailwind',
-    preview: 'code',
-  },
-  {
-    type: 'Visual Design',
-    client: 'Dibimbing & Campus Branding',
-    title: 'High-Velocity Visual Archive',
-    metric: ['200+ Social Assets', 'Up to 50% Efficiency Boost'],
-    description: 'Social campaigns, YouTube thumbnails, and merchandise mockups delivered through a faster visual production workflow.',
-    footer: 'CHANNELS / Instagram · YouTube',
-    preview: 'posters',
-  },
 ]
 
 export const experience = [

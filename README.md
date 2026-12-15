@@ -33,7 +33,7 @@ src/
     FloatingNav.tsx             navigasi jangkar
     HeroFrame.tsx               hero, foto profil, tombol CV
     CompanyMarquee.tsx          daftar organisasi dengan kontrol pause
-    SelectedWorks.tsx           empat kartu studi kasus dan filter kategori
+    SelectedWorks.tsx           kartu studi kasus dan filter kategori
     DesignSystemLab.tsx         eksplorasi state, warna, kurva motion
     ExperienceGrid.tsx          pengalaman dan pendidikan
     SkillsNotes.tsx              kelompok kemampuan dan catatan
