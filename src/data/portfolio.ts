@@ -67,7 +67,7 @@ export const works: readonly WorkItem[] = [
 export const experience = [
   ['UI/UX Designer Intern', 'PT TOG Indonesia', 'MAR – NOV 2026', '20+ wireframes and high-fidelity mockups, user research, IA, and a 15+ component design system.', 'blue'],
   ['Project Manager', 'Satu Cakrawala', 'JUN – AUG 2026', 'Led a 12-person team shipping a 4-service campus AI platform and a WhatsApp assistant to 100 first-wave users.', 'purple'],
-  ['UI/UX Designer Intern', 'Seeds Finance', 'APR – MAY 2026', '30+ Figma screens.\nAuto Layout & reusable components.', 'blue'],
+  ['UI/UX Designer Intern', 'Seeds Finance', 'APR – MAY 2026', 'Designed 30+ mobile screens in Figma with reusable components.', 'blue'],
   ['Graphic Design Intern', 'Dibimbing', 'NOV 2025 – FEB 2026', '150+ social assets and 10+ YouTube thumbnails, improving team efficiency by 12%.', 'yellow'],
   ['Graphic Design Intern', 'Cakrawala University', 'NOV 2025 – FEB 2026', '50+ social assets and merchandise mockups, improving team efficiency by 50%.', 'yellow'],
   ['Desktop Publisher / Print Layout', 'PT Wellen Brother', 'FEB – MAY 2025', '100+ production-ready layouts and a 20% improvement in team efficiency.', 'gray'],

@@ -2262,7 +2262,6 @@ a[href]:focus-visible {
 }
 
 .experience-card p {
-  white-space: pre-line;
   font-size: 13px;
   line-height: 1.55;
   color: #a4a8b3;
