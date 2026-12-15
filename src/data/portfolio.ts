@@ -36,6 +36,7 @@ export const works: readonly WorkItem[] = [
     preview: 'image',
     image: '/projects/lensahire-cover.png',
     url: 'https://lensahire.com/',
+    figmaUrl: 'https://www.figma.com/design/J9rEHj8WSqmpnBRsLOrHXT/Lens-a-hire?node-id=0-1&t=Yv9nzyCbSXviEr98-1',
   },
   {
     slug: 'satu-cakrawala',
@@ -66,6 +67,7 @@ export const works: readonly WorkItem[] = [
 export const experience = [
   ['UI/UX Designer Intern', 'PT TOG Indonesia', 'MAR – NOV 2026', '20+ wireframes and high-fidelity mockups, user research, IA, and a 15+ component design system.', 'blue'],
   ['Project Manager', 'Satu Cakrawala', 'JUN – AUG 2026', 'Led a 12-person team shipping a 4-service campus AI platform and a WhatsApp assistant to 100 first-wave users.', 'purple'],
+  ['UI/UX Designer Intern', 'Seeds Finance', '1 MONTH', 'Worked on interface and user experience design for Seeds Finance.', 'blue'],
   ['Graphic Design Intern', 'Dibimbing', 'NOV 2025 – FEB 2026', '150+ social assets and 10+ YouTube thumbnails, improving team efficiency by 12%.', 'yellow'],
   ['Graphic Design Intern', 'Cakrawala University', 'NOV 2025 – FEB 2026', '50+ social assets and merchandise mockups, improving team efficiency by 50%.', 'yellow'],
   ['Desktop Publisher / Print Layout', 'PT Wellen Brother', 'FEB – MAY 2025', '100+ production-ready layouts and a 20% improvement in team efficiency.', 'gray'],
