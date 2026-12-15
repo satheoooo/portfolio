@@ -151,7 +151,7 @@ export const journals: Record<string, Journal> = {
     theme: { accent: '#c8f135', accentDeep: '#8fae1f', green: '#141a07', greenSoft: '#1b2309' },
     cover: {
       src: '/projects/kuncikarya-cover.webp',
-      alt: 'Blue and lime art prints inside a translucent portfolio sleeve with a silver padlock.',
+      alt: 'KunciKarya Freelance Handoff title slide with frontend mockups of the project dashboard and client preview.',
     },
     chapters: [
       {
