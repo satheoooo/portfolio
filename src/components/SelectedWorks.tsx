@@ -78,7 +78,7 @@ export function SelectedWorks({ onOpenCaseStudy }: { onOpenCaseStudy?: (slug: st
 
   useGSAP(() => {
     const mm = gsap.matchMedia()
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    mm.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
       const cards = gsap.utils.toArray<HTMLElement>('.work-card')
 
       if (isFirstFilterRender.current) {
@@ -92,14 +92,38 @@ export function SelectedWorks({ onOpenCaseStudy }: { onOpenCaseStudy?: (slug: st
       }
 
       const cleanups = cards.map(card => {
-        const yTo = gsap.quickTo(card, 'y', { duration: 0.24, ease: 'power2.out' })
-        const onEnter = () => yTo(-5)
-        const onLeave = () => yTo(0)
+        const rotateXTo = gsap.quickTo(card, 'rotationX', { duration: 0.32, ease: 'power2.out' })
+        const rotateYTo = gsap.quickTo(card, 'rotationY', { duration: 0.32, ease: 'power2.out' })
+        let bounds: DOMRect | null = null
+
+        const onMove = (event: PointerEvent) => {
+          if (event.pointerType !== 'mouse' || !bounds) return
+          const x = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width))
+          const y = Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height))
+          rotateXTo((0.5 - y) * 4)
+          rotateYTo((x - 0.5) * 4)
+        }
+        const onEnter = (event: PointerEvent) => {
+          if (event.pointerType !== 'mouse') return
+          bounds = card.getBoundingClientRect()
+          card.classList.add('is-tilting')
+          onMove(event)
+        }
+        const onLeave = () => {
+          bounds = null
+          card.classList.remove('is-tilting')
+          rotateXTo(0)
+          rotateYTo(0)
+        }
         card.addEventListener('pointerenter', onEnter)
+        card.addEventListener('pointermove', onMove)
         card.addEventListener('pointerleave', onLeave)
         return () => {
           card.removeEventListener('pointerenter', onEnter)
+          card.removeEventListener('pointermove', onMove)
           card.removeEventListener('pointerleave', onLeave)
+          card.classList.remove('is-tilting')
+          gsap.set(card, { rotationX: 0, rotationY: 0 })
         }
       })
       return () => cleanups.forEach(fn => fn())

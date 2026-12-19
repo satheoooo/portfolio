@@ -1,6 +1,6 @@
 # Portfolio · Satrio Lehandika Putra
 
-Portfolio satu halaman React 19 + TypeScript, dibangun dengan Vite 7 dan Tailwind CSS v4. Implementasi mengikuti frame Figma `Satrio Lehandika Putra · Portfolio 2026` (node `2:2`): floating navigation, hero editor-frame, company marquee, four case studies, design-system lab, experience, skills, contact.
+Portfolio satu halaman React 19 + TypeScript, dibangun dengan Vite 7 dan Tailwind CSS v4. Implementasi mengikuti frame Figma `Satrio Lehandika Putra · Portfolio 2026` (node `2:2`): floating navigation, hero editor-frame, company marquee, tiga studi kasus, design-system lab, experience, skills, contact.
 
 ## Jalankan lokal
 
@@ -29,6 +29,8 @@ src/
   App.tsx                      komposisi halaman dan GSAP scroll reveals
   index.css                    token visual, layout responsif, reduced motion
   data/portfolio.ts            konten portofolio, pengalaman, skills, URL sosial
+  data/journal.ts              konten detail studi kasus
+  pages/CaseStudyPage.tsx      halaman detail studi kasus
   components/
     FloatingNav.tsx             navigasi jangkar
     HeroFrame.tsx               hero, foto profil, tombol CV
@@ -38,7 +40,8 @@ src/
     ExperienceGrid.tsx          pengalaman dan pendidikan
     SkillsNotes.tsx              kelompok kemampuan dan catatan
     ContactFrame.tsx             email, LinkedIn, Behance, GitHub
-    CursorGlow.tsx               efek pointer yang sudah ada
+    CursorGlow.tsx               efek pointer
+    DotGrid.tsx                  latar titik interaktif
 public/
   Foto Satrio Lehandika Putra.svg
   Logo Satrio · Vektor.svg
@@ -47,7 +50,7 @@ public/
 
 ## Konten & aset
 
-Perbarui tautan profil dan isi studi kasus di `src/data/portfolio.ts`. Foto/logo adalah SVG lokal di `public/`; CV lokal tersedia untuk unduhan. Case-study visuals dibuat sebagai preview antarmuka dalam CSS, bukan tangkapan layar produk.
+Perbarui tautan profil dan ringkasan studi kasus di `src/data/portfolio.ts`; detail studi kasus ada di `src/data/journal.ts`. Foto/logo adalah SVG lokal di `public/`; CV lokal tersedia untuk unduhan. Gambar proyek tersimpan di `public/projects/`.
 
 ## Aksesibilitas
 
@@ -58,4 +61,4 @@ Perbarui tautan profil dan isi studi kasus di `src/data/portfolio.ts`. Foto/logo
 
 ## Catatan implementasi
 
-Ukuran Figma 1440px menjadi acuan komposisi desktop; CSS mengubah tata letak pada breakpoint 900px dan 560px. Konten tetap mengalir, tinggi halaman tidak dikunci. Logo organisasi pada Figma direpresentasikan dengan wordmark teks karena aset logo organisasi tidak tersedia di direktori `public/`.
+Ukuran Figma 1440px menjadi acuan komposisi desktop; CSS mengubah tata letak pada breakpoint 900px dan 560px. Konten tetap mengalir, tinggi halaman tidak dikunci. Logo organisasi sebagian besar memakai aset di `public/logos/`; Satu Cakrawala ditampilkan sebagai teks.

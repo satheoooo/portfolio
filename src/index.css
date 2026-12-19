@@ -473,18 +473,21 @@ a[href]:focus-visible {
   border: 1px solid #ffffff17;
   color: #d0d4e0;
   font: 11px "JetBrains Mono", monospace;
+  box-shadow: inset 0 1px 0 #ffffff14, 0 1px 3px #00000026;
 }
 
 .role-tags .tag-blue {
   background: #0d99ff1f;
   border-color: #0d99ff44;
   color: #78ccff;
+  box-shadow: inset 0 1px 0 #ffffff1c, 0 4px 10px #00000030;
 }
 
 .role-tags .tag-purple {
   background: #9747ff1f;
   border-color: #9747ff44;
   color: #bea4fc;
+  box-shadow: inset 0 1px 0 #ffffff18, 0 3px 7px #0000002b;
 }
 
 .role-tags .tag-green {
@@ -564,22 +567,112 @@ a[href]:focus-visible {
   border: 1.5px solid #9747ff;
   border-radius: 16px;
   background: #171326;
+  color: inherit;
+  font: inherit;
+  text-align: left;
   cursor: pointer;
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  perspective: 1100px;
+  touch-action: manipulation;
+  transition: border-color 0.25s ease;
 }
 
 .portrait-frame:hover {
-  transform: translateY(-4px);
   border-color: #6cc7ff;
 }
 
-.portrait-frame > img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 302 / 382;
-  object-fit: cover;
-  border-radius: 12px;
+.portrait-card {
+  position: relative;
   display: block;
+  width: 100%;
+  aspect-ratio: 302 / 382;
+}
+
+.portrait-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.portrait-face-front > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.portrait-face-back {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 13px;
+  padding: 24px 22px 52px;
+  background: #211b34;
+  border: 1px solid #9747ff66;
+}
+
+.portrait-face-back strong {
+  font-size: 24px;
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+}
+
+.portrait-face-back > span:not(.portrait-flip-hint) {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #d7d1e7;
+}
+
+.portrait-flip-hint {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid #ffffff36;
+  border-radius: 999px;
+  background: #191422e8;
+  color: #f5f6f9;
+  font: 10px "JetBrains Mono", monospace;
+}
+
+.portrait-flip-hint svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+.portrait-frame.is-flipped .portrait-face-front {
+  display: none;
+}
+
+.portrait-frame.is-flipped .portrait-face-back {
+  display: flex;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-card {
+    transform-style: preserve-3d;
+    transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .portrait-face-back,
+  .portrait-frame.is-flipped .portrait-face-back {
+    display: flex;
+    transform: rotateY(180deg);
+  }
+
+  .portrait-frame.is-flipped .portrait-face-front {
+    display: block;
+  }
+
+  .portrait-frame.is-flipped .portrait-card {
+    transform: rotateY(180deg);
+  }
 }
 
 .component-label {
@@ -673,10 +766,17 @@ a[href]:focus-visible {
 
 .figure-label {
   position: static;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   text-align: center;
   font: 10px "JetBrains Mono", monospace;
   color: #a4a9b6;
+}
+
+.figure-label:hover {
+  color: #f5f6f9;
 }
 
 .frame-index {
@@ -829,6 +929,7 @@ a[href]:focus-visible {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
+  perspective: 1400px;
 }
 
 .work-card {
@@ -839,6 +940,10 @@ a[href]:focus-visible {
   border-radius: 24px;
   padding: 18px;
   transition: border-color 0.24s ease, background-color 0.24s ease, box-shadow 0.24s ease;
+  transform-origin: center center;
+}
+
+.work-card.is-tilting {
   will-change: transform;
 }
 
@@ -2598,6 +2703,11 @@ a[href]:focus-visible {
   .portrait-frame {
     width: min(322px, 100%);
     margin: 0 auto 12px;
+  }
+
+  .portrait-column .figure-label {
+    display: flex;
+    margin-top: -24px;
   }
 
   .frame-index,

@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { profile } from '../data/portfolio'
@@ -15,8 +15,19 @@ const layers = [
   { icon: '⚙', label: '06_Contact_Panel', href: '#contact', child: false },
 ] as const
 
+function FlipIcon() {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M13 8a5 5 0 1 1-1.5-3.6" />
+      <path d="M11.5 1.8v2.9H8.6" />
+    </svg>
+  )
+}
+
 export function HeroFrame() {
   const root = useRef<HTMLElement>(null)
+  const [portraitFlipped, setPortraitFlipped] = useState(false)
+  const shortBio = 'Information Systems student at Cakrawala University crafting intuitive digital products through user research, design systems, and AI-assisted frontend development.'
   useGSAP(() => {
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
@@ -74,20 +85,38 @@ export function HeroFrame() {
           <span className="tag-green">Front-End Developer</span>
         </div>
         <h1>Bridging Product<br />Strategy, Scalable<br />UI/UX, and Front-End<br /><em>Execution.</em></h1>
-        <p className="hero-bio">Hi, I'm <strong>Satrio Lehandika Putra</strong>, Information Systems student at Cakrawala University crafting intuitive digital products through user research, design systems, and AI-assisted frontend development.</p>
+        <p className="hero-bio">Hi, I'm <strong>Satrio Lehandika Putra</strong>, {shortBio}</p>
         <div className="hero-actions">
           <a className="primary-button" href="#works">Explore Selected Works ↘</a>
           <a className="secondary-button" href={profile.cv} download="SATRIO_LEHANDIKA_PUTRA_CV_2026_NEW.pdf">Download CV (PDF) ↓</a>
         </div>
       </div>
       <div className="portrait-column">
-        <a id="portrait" className="portrait-frame" href="#contact" aria-label="Contact Satrio Lehandika Putra">
+        <button
+          id="portrait"
+          type="button"
+          className={`portrait-frame${portraitFlipped ? ' is-flipped' : ''}`}
+          aria-label="Show Satrio Lehandika Putra profile details"
+          aria-pressed={portraitFlipped}
+          aria-describedby={portraitFlipped ? 'portrait-back-description' : undefined}
+          onClick={() => setPortraitFlipped(value => !value)}
+        >
           <span className="component-label">❖ Portrait_Avatar</span>
-          <img src="/Foto Satrio Lehandika Putra.svg" width="302" height="382" alt="Satrio Lehandika Putra" />
-          <span className="fill-label" aria-hidden="true">4:5 · Fill</span>
+          <span className="portrait-card">
+            <span className="portrait-face portrait-face-front">
+              <img src="/Foto Satrio Lehandika Putra.svg" width="302" height="382" alt="Satrio Lehandika Putra" />
+              <span className="fill-label" aria-hidden="true">4:5 · Fill</span>
+              <span className="portrait-flip-hint" aria-hidden="true">Flip card <FlipIcon /></span>
+            </span>
+            <span className="portrait-face portrait-face-back">
+              <strong>Satrio Lehandika Putra</strong>
+              <span id="portrait-back-description">{shortBio}</span>
+              <span className="portrait-flip-hint" aria-hidden="true">Show photo <FlipIcon /></span>
+            </span>
+          </span>
           <span className="product-trio glass-panel" aria-hidden="true">Product Trio : Design · PM · Code</span>
-        </a>
-        <span className="figure-label"> PRODUCT DESIGNER &amp; BUILDER</span>
+        </button>
+        <a className="figure-label" href="#contact" aria-label="Contact Satrio Lehandika Putra"> PRODUCT DESIGNER &amp; BUILDER</a>
       </div>
       <a className="collaborator recruiter" href="#experience">
         <svg className="cursor-arrow" width="24" height="26" viewBox="0 0 18 20" fill="none" aria-hidden="true">
