@@ -35,26 +35,8 @@ export function HeroFrame() {
         .from('.selection-frame', { scale: .985, autoAlpha: 0, duration: .7 })
         .from('.hero-copy > *', { y: 20, autoAlpha: 0, stagger: .07, duration: .6 }, '-=.35')
         .from('.portrait-frame', { y: 18, autoAlpha: 0, duration: .7 }, '-=.5')
-        .from('.collaborator', { scale: .5, autoAlpha: 0, stagger: .12, duration: .35 }, '-=.25')
-
-      gsap.to('.collaborator.recruiter', {
-        y: -5,
-        x: -3,
-        duration: 2.6,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-        delay: 1.1,
-      })
-      gsap.to('.collaborator.stakeholder', {
-        y: 4,
-        x: -4,
-        duration: 3.1,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-        delay: 1.4,
-      })
+        // CSS owns cursor transforms, including their starting offsets.
+        .from('.collaborator', { autoAlpha: 0, stagger: .12, duration: .35 }, '-=.25')
     })
     return () => mm.revert()
   }, { scope: root })
@@ -89,6 +71,12 @@ export function HeroFrame() {
         <div className="hero-actions">
           <a className="primary-button" href="#works">Explore Selected Works ↘</a>
           <a className="secondary-button" href={profile.cv} download="SATRIO_LEHANDIKA_PUTRA_CV_2026_NEW.pdf">Download CV (PDF) ↓</a>
+          <a className="collaborator stakeholder" href="#works">
+            <svg className="cursor-arrow" width="17" height="19" viewBox="0 0 18 20" fill="none" aria-hidden="true">
+              <path d="M2.2 1.8L16.2 9.4L9.4 11.4L6.4 17.8L2.2 1.8Z" fill="#0ae448" stroke="#ffffff" strokeWidth="1.5" strokeLinejoin="round" />
+            </svg>
+            <b>Stakeholder</b>
+          </a>
         </div>
       </div>
       <div className="portrait-column">
@@ -96,7 +84,7 @@ export function HeroFrame() {
           id="portrait"
           type="button"
           className={`portrait-frame${portraitFlipped ? ' is-flipped' : ''}`}
-          aria-label="Show Satrio Lehandika Putra profile details"
+          aria-label={portraitFlipped ? 'Show Satrio Lehandika Putra photo' : 'Show Satrio Lehandika Putra profile details'}
           aria-pressed={portraitFlipped}
           aria-describedby={portraitFlipped ? 'portrait-back-description' : undefined}
           onClick={() => setPortraitFlipped(value => !value)}
@@ -114,22 +102,16 @@ export function HeroFrame() {
               <span className="portrait-flip-hint" aria-hidden="true">Show photo <FlipIcon /></span>
             </span>
           </span>
+          <span className="collaborator recruiter" aria-hidden="true">
+            <svg className="cursor-arrow" width="17" height="19" viewBox="0 0 18 20" fill="none">
+              <path d="M2.2 1.8L16.2 9.4L9.4 11.4L6.4 17.8L2.2 1.8Z" fill="#ac73ff" stroke="#ffffff" strokeWidth="1.5" strokeLinejoin="round" />
+            </svg>
+            <b>Recruiter</b>
+          </span>
           <span className="product-trio glass-panel" aria-hidden="true">Product Trio : Design · PM · Code</span>
         </button>
         <a className="figure-label" href="#contact" aria-label="Contact Satrio Lehandika Putra"> PRODUCT DESIGNER &amp; BUILDER</a>
       </div>
-      <a className="collaborator recruiter" href="#experience">
-        <svg className="cursor-arrow" width="24" height="26" viewBox="0 0 18 20" fill="none" aria-hidden="true">
-          <path d="M2.2 1.8L16.2 9.4L9.4 11.4L6.4 17.8L2.2 1.8Z" fill="#ac73ff" stroke="#ffffff" strokeWidth="1.5" strokeLinejoin="round" />
-        </svg>
-        <b>Recruiter</b>
-      </a>
-      <a className="collaborator stakeholder" href="#works">
-        <svg className="cursor-arrow" width="24" height="26" viewBox="0 0 18 20" fill="none" aria-hidden="true">
-          <path d="M2.2 1.8L16.2 9.4L9.4 11.4L6.4 17.8L2.2 1.8Z" fill="#0ae448" stroke="#ffffff" strokeWidth="1.5" strokeLinejoin="round" />
-        </svg>
-        <b>Stakeholder</b>
-      </a>
       <span className="frame-index">01 / HERO OVERVIEW</span><span className="frame-location">TANGERANG, ID · 2026</span><span className="frame-size">1200 × 700</span>
     </div>
   </section>

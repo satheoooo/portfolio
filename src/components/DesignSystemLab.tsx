@@ -17,7 +17,7 @@ export function DesignSystemLab() {
   const root = useRef<HTMLElement>(null)
   const [state, setState] = useState<'default' | 'hover' | 'disabled'>('default')
   const [copied, setCopied] = useState<string | null>(null)
-  const curve = useRef<HTMLButtonElement>(null)
+  const [exploded, setExploded] = useState(false)
 
   useGSAP(() => {
     const mm = gsap.matchMedia()
@@ -65,13 +65,6 @@ export function DesignSystemLab() {
     })
     return () => mm.revert()
   }, { scope: root })
-
-  const replay = () => {
-    if (!curve.current) return
-    const img = curve.current.querySelector('img')
-    if (!img) return
-    gsap.fromTo(img, { opacity: 0.25, scaleX: 0.85, transformOrigin: 'left center' }, { opacity: 1, scaleX: 1, duration: 0.24, ease: 'power2.inOut', overwrite: true })
-  }
 
   const copyToken = (hex: string) => {
     navigator.clipboard?.writeText(hex)
@@ -156,14 +149,35 @@ export function DesignSystemLab() {
             <small className="lab-pill blue">{copied ? `COPIED / ${copied}` : 'COLLECTION / WORKSPACE'}</small>
           </article>
 
-          <article className="lab-card">
-            <p className="lab-kicker green">❖  03 / EASING PREVIEW</p>
-            <h3>Motion curve</h3>
-            <span>A timing study for short, responsive UI transitions.</span>
-            <button ref={curve} type="button" className="curve" aria-label="Replay easing preview" onClick={replay}>
-              <img src="/logos/ease-curve.svg" alt="Ease in out curve" />
-            </button>
-            <small className="lab-pill green">EASE IN OUT  /  240 MS</small>
+          <article className="lab-card depth-card">
+            <div className="depth-controls">
+              <p className="lab-kicker green">❖  03 / SPATIAL DESIGN</p>
+              <h3>Behind the interface.</h3>
+              <span>See how three layers fit together to form a single component.</span>
+              <button type="button" className="depth-toggle" aria-controls="depth-demo" onClick={() => setExploded(value => !value)}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" /></svg>
+                {exploded ? 'Assemble component' : 'Explore layers'}
+                <span aria-hidden="true">{exploded ? '↙' : '↗'}</span>
+              </button>
+            </div>
+            <div id="depth-demo" className={`depth-stage${exploded ? ' is-exploded' : ''}`}>
+              <div className="depth-stage-grid" />
+              <span className="depth-coordinate" aria-live="polite">{exploded ? 'LAYERS / SEPARATED' : 'COMPONENT / ASSEMBLED'}</span>
+              <div className="depth-stack" aria-hidden="true">
+                <div className="depth-layer depth-foundation"><span>01 / FOUNDATION</span></div>
+                <div className="depth-layer depth-surface"><span>02 / SURFACE</span></div>
+                <div className="depth-layer depth-content">
+                  <div className="depth-mini-header"><i /> Workspace <span>↗</span></div>
+                  <div className="depth-mini-body"><i /><div><b /><b /><b /></div></div>
+                  <div className="depth-mini-footer"><span>Ready to build</span><i>→</i></div>
+                </div>
+              </div>
+              <dl className="depth-legend">
+                <div><dt>Content</dt><dd>Text and icons</dd></div>
+                <div><dt>Surface</dt><dd>Fill and border</dd></div>
+                <div><dt>Foundation</dt><dd>Shape and shadow</dd></div>
+              </dl>
+            </div>
           </article>
         </div>
       </div>

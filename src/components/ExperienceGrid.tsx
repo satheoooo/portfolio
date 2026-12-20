@@ -84,11 +84,36 @@ export function ExperienceGrid() {
             <span aria-hidden="true" />
             {experience.length} ROLES / 2023–26
           </p>
-          <div className="education-card">
-            <span className="education-label">EDUCATION</span>
-            <b>Cakrawala University, Jakarta / Bachelor of Information System and Technology</b>
-            <time>2025 — PRESENT</time>
-          </div>
+          <section className="education-card" aria-labelledby="education-title">
+            <header>
+              <h3 id="education-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+                  <path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6q6 5 12 0v-6m4-2v7" />
+                </svg>
+                Education
+              </h3>
+              <a
+                className="education-link"
+                href="https://www.cakrawala.ac.id/program/sistem-dan-teknologi-informasi"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Explore Cakrawala University’s Information System and Technology program (opens in a new tab)"
+                title="Explore program at Cakrawala University"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M14 4h6v6M20 4 10 14M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4" />
+                </svg>
+              </a>
+            </header>
+            <div>
+              <strong>Cakrawala University</strong>
+              <p>Bachelor of Information System and Technology</p>
+            </div>
+            <footer>
+              <span>Jakarta</span>
+              <span><time dateTime="2025">2025</time> — Present</span>
+            </footer>
+          </section>
         </aside>
 
         <div className="experience-grid">
