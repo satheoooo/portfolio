@@ -55,7 +55,7 @@ export const works: readonly WorkItem[] = [
     client: 'University Project',
     title: 'KunciKarya',
     metric: ['SaaS prototype', 'React', 'TypeScript'],
-    description: 'I built a SaaS prototype to help Indonesian freelancers get paid before handing over original files. Clients review a watermarked preview and unlock the originals once payment clears.',
+    description: 'I built a client portal prototype for creative professionals in Indonesia. They can share a watermarked preview and release the original files after the client pays.',
     footer: 'Frontend prototype · Simulated payments',
     preview: 'image',
     image: '/projects/kuncikarya-cover.webp',

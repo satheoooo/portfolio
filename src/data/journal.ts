@@ -145,7 +145,7 @@ export const journals: Record<string, Journal> = {
   },
   'kunci-karya': {
     title: 'KunciKarya lets clients review the work before they pay',
-    subtitle: 'KunciKarya is a SaaS concept for Indonesian photographers, designers, and video editors. A single link lets clients review the work, request changes, and pay the remaining balance. The original files stay private until payment clears.',
+    subtitle: 'KunciKarya helps creative professionals in Indonesia share work with clients. Clients can review a watermarked preview, request changes, and pay through one link. They get the original files once payment clears.',
     meta: 'Information Systems midterm · Group 2 · November 2026',
     role: 'Frontend Developer',
     theme: { accent: '#c8f135', accentDeep: '#8fae1f', green: '#141a07', greenSoft: '#1b2309' },
@@ -156,8 +156,8 @@ export const journals: Record<string, Journal> = {
     chapters: [
       {
         num: '01 / THE PROBLEM',
-        title: 'Should the photographer send the photos first?',
-        lede: 'A photographer who sends a Drive folder too early risks having to chase the final payment. But clients want to see the photos before they pay. Even after a transfer, the photographer still has to match a WhatsApp screenshot to a bank deposit and send the download link.',
+        title: 'Clients need to review the work before they pay',
+        lede: 'A client might need to check the lettering on a poster or the colours in an illustration before signing off. Sharing the original file at that point gives the client the finished work while the invoice is still open. The freelancer then has to chase payment and check the transfer against their bank statement.',
       },
       {
         num: '02 / FREELANCER VIEW',
@@ -167,7 +167,7 @@ export const journals: Record<string, Journal> = {
           kind: 'figures',
           items: [
             { src: '/projects/kk-dashboard.png', alt: 'Dashboard with a balance summary and project table.', caption: 'The dashboard separates money received from payments still due.' },
-            { src: '/projects/kk-create.png', alt: 'Project form with file selection and watermark controls.', caption: 'The freelancer chooses the files and checks the watermark before sharing.' },
+            { src: '/projects/kk-create.png', alt: 'Project form with file selection and watermark controls.', caption: 'The current workflow creates watermarked previews for images such as JPG and PNG files. The MP4 option shown in this mockup is planned for a future release.' },
           ],
         }],
       },
