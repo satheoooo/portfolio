@@ -1006,7 +1006,8 @@ a[href]:focus-visible {
 .dark .marquee-logo[data-company="AirAsia"]:not([aria-pressed="true"]) img {
   filter: grayscale(1) contrast(2) invert(1);
 }
-.light .marquee-logo[data-company="AirAsia"] img { filter: grayscale(1) contrast(2); }
+.light .marquee-logo[data-company="AirAsia"]:not([aria-pressed="true"]) img { filter: grayscale(1) contrast(2); }
+.light .marquee-logo[aria-pressed="true"] img { filter: none; }
 
 .dark .marquee-logo[aria-pressed="true"] {
   color: white;

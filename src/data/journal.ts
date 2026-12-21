@@ -146,7 +146,7 @@ export const journals: Record<string, Journal> = {
   'kunci-karya': {
     title: 'KunciKarya lets clients review the work before they pay',
     subtitle: 'KunciKarya is a SaaS concept for Indonesian photographers, designers, and video editors. A single link lets clients review the work, request changes, and pay the remaining balance. The original files stay private until payment clears.',
-    meta: 'University project · React · TypeScript · Tailwind CSS',
+    meta: 'Information Systems midterm · Group 2 · November 2026',
     role: 'Frontend Developer',
     theme: { accent: '#c8f135', accentDeep: '#8fae1f', green: '#141a07', greenSoft: '#1b2309' },
     cover: {
@@ -162,7 +162,7 @@ export const journals: Record<string, Journal> = {
       {
         num: '02 / FREELANCER VIEW',
         title: 'Share a preview and keep the originals private',
-        lede: 'The freelancer uploads the originals, sets the balance due, and shares a link through WhatsApp or email. The portal creates a watermarked preview. In the React prototype, I put the client, project status, and balance on one line so freelancers can see which payments need attention.',
+        lede: 'The freelancer uploads the originals, sets the balance due, and shares a link through WhatsApp or email. The proposed portal stores the originals privately and generates a watermarked preview. From the dashboard, freelancers can track project status, see incoming payments, and request a withdrawal.',
         blocks: [{
           kind: 'figures',
           items: [
@@ -179,7 +179,33 @@ export const journals: Record<string, Journal> = {
           kind: 'figures',
           items: [
             { src: '/projects/kk-checkout.png', alt: 'Checkout showing two payment options and an order summary.', caption: 'The order summary shows the work and the remaining balance together.' },
-            { src: '/projects/kk-success.png', alt: 'Payment confirmation with a list of available files.', caption: 'I built the React prototype to simulate payment confirmation and file access. It does not process real transactions.' },
+            { src: '/projects/kk-success.png', alt: 'Payment confirmation with a list of available files.', caption: 'The React prototype simulates the confirmation a client sees when the original files become available.' },
+          ],
+        }],
+      },
+      {
+        num: '04 / SYSTEM DESIGN',
+        title: 'What happens between approval and download?',
+        lede: 'Our BPMN model follows the handoff from upload to delivery. The use case and activity diagrams divide responsibility among the freelancer, client, portal, and payment gateway. The sequence diagram shows where the process can repeat or fail.',
+        blocks: [{
+          kind: 'steps',
+          items: [
+            'The system stores the original in Cloudflare R2. Each time the client requests a revision, the freelancer uploads an updated file and the portal generates a new watermarked preview.',
+            'After approval, the client chooses QRIS or a virtual account. The portal creates an invoice and initiates payment through the gateway.',
+            'The gateway sends a webhook. The system validates the payment status before releasing the HD download and paid invoice, then notifies the freelancer and credits their balance. If payment fails, the file stays locked and the client can retry.',
+          ],
+        }],
+      },
+      {
+        num: '05 / BUSINESS MODEL',
+        title: 'When does the Pro plan pay for itself?',
+        lede: 'At about Rp2.6 million in monthly transactions, the Starter fee reaches the price of Pro. The group used that crossover to price a plan for freelancers who deliver work regularly.',
+        blocks: [{
+          kind: 'specs',
+          items: [
+            { label: 'Starter', value: 'Free · 5 GB · 5% per transaction, including QRIS or virtual account fees' },
+            { label: 'Pro', value: 'Rp129,000 per month · 100 GB · no platform fee, with payment processing fees paid by the client' },
+            { label: 'Monthly simulation', value: 'With 150 Pro and 200 Starter users, the report projects Rp31.35 million in revenue. After Rp2.5 million for servers, R2 storage, and the WhatsApp API, the projected profit is Rp28.85 million.' },
           ],
         }],
       },
