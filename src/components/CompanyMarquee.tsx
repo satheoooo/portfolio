@@ -6,18 +6,18 @@ import { useGSAP } from '@gsap/react'
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 const companyLogos = [
-  { name: 'PT TOG Indonesia', src: '/logos/togi.png', width: 139, height: 50 },
+  { name: 'PT TOG Indonesia', src: '/logos/togi.webp', width: 139, height: 50 },
   { name: 'Satu Cakrawala', text: 'Satu Cakrawala' },
-  { name: 'Seeds Finance', src: '/logos/seeds.png', width: 103, height: 40 },
-  { name: 'Dibimbing', src: '/logos/dibimbing.png', width: 138, height: 42 },
-  { name: 'Cakrawala University', src: '/logos/cakrawala.png', width: 154, height: 42 },
+  { name: 'Seeds Finance', src: '/logos/seeds.svg', width: 103, height: 40 },
+  { name: 'Dibimbing', src: '/logos/dibimbing.webp', width: 174, height: 40 },
+  { name: 'Cakrawala University', src: '/logos/cakrawala.webp', width: 154, height: 42 },
   { name: 'Wellen Print', src: '/logos/wellen.png', width: 118, height: 50 },
-  { name: 'AirAsia', src: '/logos/airasia.png', width: 127, height: 44 },
+  { name: 'AirAsia', src: '/logos/airasia.webp', width: 72, height: 69 },
 ] as const
 
 export function CompanyMarquee() {
   const root = useRef<HTMLElement>(null)
-  const [paused, setPaused] = useState(false)
+  const [active, setActive] = useState<number | null>(null)
   const items = [...companyLogos, ...companyLogos]
 
   useGSAP(() => {
@@ -43,29 +43,35 @@ export function CompanyMarquee() {
   return (
     <section ref={root} className="companies-section" aria-labelledby="companies-title">
       <h2 id="companies-title">Places I’ve previously worked.</h2>
-      <div className={`marquee${paused ? ' paused' : ''}`} aria-label={companyLogos.map(c => c.name).join(', ')}>
-        <button
-          className="marquee-toggle"
-          type="button"
-          aria-label={paused ? 'Play company marquee' : 'Pause company marquee'}
-          aria-pressed={paused}
-          onClick={() => setPaused(value => !value)}
-        >
-          {paused ? '▶' : 'Ⅱ'}
-        </button>
+      <div className="marquee" role="group" aria-label="Company logos">
         <div className="marquee-track">
-          {items.map((item, i) => {
-            const duplicate = i >= companyLogos.length
-            return 'src' in item ? (
-              <div className="marquee-logo" key={`${item.name}-${i}`} aria-hidden={duplicate}>
-                <img src={item.src} width={item.width} height={item.height} alt={duplicate ? '' : item.name} />
-              </div>
-            ) : (
-              <span className="marquee-text" key={`${item.name}-${i}`} aria-hidden={duplicate}>
-                {item.text}
-              </span>
-            )
-          })}
+          {items.map((item, i) => (
+            <button
+              type="button"
+              className="marquee-logo"
+              key={i}
+              data-company={item.name}
+              tabIndex={i < companyLogos.length ? 0 : -1}
+              aria-pressed={active === i}
+              onPointerEnter={event => { if (event.pointerType === 'mouse') setActive(i) }}
+              onPointerLeave={event => { if (event.pointerType === 'mouse') setActive(null) }}
+              onFocus={event => {
+                if (!event.currentTarget.matches(':focus-visible')) return
+                event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' })
+                setActive(i)
+              }}
+              onBlur={() => setActive(null)}
+              onClick={event => {
+                if (event.nativeEvent instanceof PointerEvent && event.nativeEvent.pointerType === 'mouse') return
+                event.currentTarget.focus({ preventScroll: true })
+                setActive(active === i ? null : i)
+              }}
+            >
+              {'src' in item ? (
+                <img src={item.src} width={item.width} height={item.height} alt={item.name} />
+              ) : item.text}
+            </button>
+          ))}
         </div>
       </div>
     </section>

@@ -12,12 +12,12 @@ export function DotGrid() {
 
   useEffect(() => {
     const canvas = canvasRef.current
-    if (!canvas) return
+    if (!canvas?.parentElement) return
+    const intro = canvas.parentElement
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const coarsePointer = window.matchMedia('(pointer: coarse)').matches
+    const interactive = window.matchMedia('(prefers-reduced-motion: no-preference) and (pointer: fine)')
     const spacing = 24
     const radius = 115
     const maxPush = 20
@@ -31,8 +31,8 @@ export function DotGrid() {
 
     const buildGrid = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      width = window.innerWidth
-      height = window.innerHeight
+      width = intro.clientWidth
+      height = intro.clientHeight
       canvas.width = width * dpr
       canvas.height = height * dpr
       canvas.style.width = `${width}px`
@@ -47,31 +47,9 @@ export function DotGrid() {
       }
     }
 
-    const drawStatic = () => {
-      ctx.clearRect(0, 0, width, height)
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.16)'
-      for (let i = 0; i < dots.length; i++) {
-        const d = dots[i]
-        ctx.beginPath()
-        ctx.arc(d.bx, d.by, 1.1, 0, Math.PI * 2)
-        ctx.fill()
-      }
-    }
-
-    buildGrid()
-
-    if (reduceMotion || coarsePointer) {
-      drawStatic()
-      const onResize = () => {
-        buildGrid()
-        drawStatic()
-      }
-      window.addEventListener('resize', onResize, { passive: true })
-      return () => window.removeEventListener('resize', onResize)
-    }
-
     const render = () => {
       ctx.clearRect(0, 0, width, height)
+      let moving = false
       const rSq = radius * radius
 
       for (let i = 0; i < dots.length; i++) {
@@ -93,6 +71,7 @@ export function DotGrid() {
           alpha = 0.16 + strength * 0.28
         }
 
+        if (Math.abs(tx - d.dx) + Math.abs(ty - d.dy) > 0.05) moving = true
         d.dx += (tx - d.dx) * 0.18
         d.dy += (ty - d.dy) * 0.18
 
@@ -102,29 +81,37 @@ export function DotGrid() {
         ctx.fill()
       }
 
-      rafId = window.requestAnimationFrame(render)
+      rafId = moving ? requestAnimationFrame(render) : 0
     }
 
-    const onMove = (e: PointerEvent) => {
-      mouseX = e.clientX
-      mouseY = e.clientY
+    const onMove = (event: PointerEvent) => {
+      if (!interactive.matches) return
+      const bounds = intro.getBoundingClientRect()
+      mouseX = event.clientX - bounds.left
+      mouseY = event.clientY - bounds.top
+      if (!rafId) rafId = requestAnimationFrame(render)
     }
 
     const onLeave = () => {
-      mouseX = -9999
-      mouseY = -9999
+      if (mouseX === -9999) return
+      mouseX = mouseY = -9999
+      if (!rafId) rafId = requestAnimationFrame(render)
     }
 
-    window.addEventListener('resize', buildGrid, { passive: true })
-    window.addEventListener('pointermove', onMove, { passive: true })
-    window.addEventListener('pointerleave', onLeave, { passive: true })
-    rafId = window.requestAnimationFrame(render)
-
+    const observer = new ResizeObserver(() => {
+      buildGrid()
+      if (!rafId) rafId = requestAnimationFrame(render)
+    })
+    observer.observe(intro)
+    intro.addEventListener('pointermove', onMove)
+    intro.addEventListener('pointerleave', onLeave)
+    window.addEventListener('scroll', onLeave, { passive: true })
     return () => {
-      window.cancelAnimationFrame(rafId)
-      window.removeEventListener('resize', buildGrid)
-      window.removeEventListener('pointermove', onMove)
-      window.removeEventListener('pointerleave', onLeave)
+      observer.disconnect()
+      cancelAnimationFrame(rafId)
+      intro.removeEventListener('pointermove', onMove)
+      intro.removeEventListener('pointerleave', onLeave)
+      window.removeEventListener('scroll', onLeave)
     }
   }, [])
 

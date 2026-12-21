@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
+import { ThemeToggle } from './Primitives'
 import { profile } from '../data/portfolio'
 
 gsap.registerPlugin(useGSAP)
@@ -99,7 +100,7 @@ export function FloatingNav() {
             </a>
           ))}
         </div>
-        <span className="canvas-pill">◉ Canvas</span>
+        <ThemeToggle />
         <a className="primary-button nav-cta" href={`mailto:${profile.email}`}>
           Get in Touch ↗
         </a>

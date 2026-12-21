@@ -38,13 +38,12 @@ export default function App() {
     window.location.hash = '#works'
     setActiveSlug(null)
     window.setTimeout(() => {
-      document.getElementById('works')?.scrollIntoView({ behavior: 'auto' })
+      document.getElementById('works')?.scrollIntoView({ behavior: 'instant' })
     }, 20)
   }
 
   return (
     <div ref={page} className="workspace">
-      <DotGrid />
       <CursorGlow />
       {activeWork ? (
         <main>
@@ -54,8 +53,11 @@ export default function App() {
         <>
           <FloatingNav />
           <main>
-            <HeroFrame />
-            <CompanyMarquee />
+            <div className="intro-canvas">
+              <DotGrid />
+              <HeroFrame />
+              <CompanyMarquee />
+            </div>
             <SelectedWorks onOpenCaseStudy={openCaseStudy} />
             <DesignSystemLab />
             <ExperienceGrid />

@@ -3,6 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d0e11" />
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.className = 'light'
+          document.querySelector('meta[name="theme-color"]').content = '#ffffff'
+        }
+      } catch {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/Logo Satrio · Vektor.svg" />
     <meta name="description" content="Satrio Lehandika Putra, Product Designer, Project Manager, and Front-End Developer." />
     <title>Satrio Lehandika Putra · Portfolio 2026</title>

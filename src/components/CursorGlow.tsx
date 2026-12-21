@@ -12,12 +12,13 @@ export function CursorGlow() {
     const cursorX = gsap.quickTo(cursorEl, 'x', { duration: 0.12, ease: 'power2.out' })
     const cursorY = gsap.quickTo(cursorEl, 'y', { duration: 0.12, ease: 'power2.out' })
     const move = (event: PointerEvent) => {
+      if (!cursorEl.style.opacity) gsap.set(cursorEl, { x: event.clientX, y: event.clientY, opacity: 1 })
       cursorX(event.clientX)
       cursorY(event.clientY)
     }
     const over = (event: PointerEvent) => {
       const target = event.target as Element | null
-      gsap.to(cursorEl, { scale: target?.closest('a,button') ? 1.4 : 1, duration: 0.18 })
+      gsap.to(cursorEl, { scale: target?.closest('a,button') ? 1.4 : 1, duration: 0.18, overwrite: 'auto' })
     }
     window.addEventListener('pointermove', move, { passive: true })
     window.addEventListener('pointerover', over, { passive: true })

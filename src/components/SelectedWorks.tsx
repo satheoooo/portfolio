@@ -17,7 +17,6 @@ function Preview({ work }: { work: WorkItem }) {
       target="_blank"
       rel="noreferrer"
       aria-label={`Open ${work.title}`}
-      onClick={e => e.stopPropagation()}
     >
       {work.mockupUrl ? 'Mockup' : 'Live'} ↗
     </a>
@@ -26,7 +25,7 @@ function Preview({ work }: { work: WorkItem }) {
     return (
       <div className="work-preview image-preview">
         {badge}
-        <img className="work-cover-img" src={work.image} alt={`${work.title} preview`} loading="lazy" />
+        <img className="work-cover-img" width="1600" height="900" src={work.image} alt={`${work.title} preview`} loading="lazy" />
       </div>
     )
   }
@@ -38,7 +37,6 @@ function Preview({ work }: { work: WorkItem }) {
 
 export function SelectedWorks({ onOpenCaseStudy }: { onOpenCaseStudy?: (slug: string) => void }) {
   const root = useRef<HTMLElement>(null)
-  const isFirstFilterRender = useRef(true)
   const [filter, setFilter] = useState('All Works')
   const visible = filter === 'All Works' ? works : works.filter(work => work.type === filter)
 
@@ -58,50 +56,31 @@ export function SelectedWorks({ onOpenCaseStudy }: { onOpenCaseStudy?: (slug: st
           once: true,
         },
       })
-
-      gsap.from('.work-card', {
-        y: 20,
-        autoAlpha: 0,
-        duration: 0.45,
-        stagger: 0.08,
-        ease: 'power2.out',
-        clearProps: 'all',
-        scrollTrigger: {
-          trigger: '.works-grid',
-          start: 'top 92%',
-          once: true,
-        },
-      })
     })
     return () => mm.revert()
   }, { scope: root })
 
   useGSAP(() => {
+    ScrollTrigger.refresh()
     const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from('.works-grid', {
+        y: 10, opacity: 0.5, duration: 0.28, ease: 'power2.out', clearProps: 'transform,opacity',
+      })
+    })
     mm.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
       const cards = gsap.utils.toArray<HTMLElement>('.work-card')
-
-      if (isFirstFilterRender.current) {
-        isFirstFilterRender.current = false
-      } else {
-        gsap.fromTo(
-          cards,
-          { y: 12, scale: 0.98, autoAlpha: 0.4 },
-          { y: 0, scale: 1, autoAlpha: 1, duration: 0.32, stagger: 0.05, ease: 'power2.out', clearProps: 'all' }
-        )
-      }
-
       const cleanups = cards.map(card => {
-        const rotateXTo = gsap.quickTo(card, 'rotationX', { duration: 0.32, ease: 'power2.out' })
-        const rotateYTo = gsap.quickTo(card, 'rotationY', { duration: 0.32, ease: 'power2.out' })
+        const rotateXTo = gsap.quickTo(card, 'rotationX', { duration: 0.22, ease: 'power2.out' })
+        const rotateYTo = gsap.quickTo(card, 'rotationY', { duration: 0.22, ease: 'power2.out' })
         let bounds: DOMRect | null = null
 
         const onMove = (event: PointerEvent) => {
           if (event.pointerType !== 'mouse' || !bounds) return
           const x = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width))
           const y = Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height))
-          rotateXTo((0.5 - y) * 4)
-          rotateYTo((x - 0.5) * 4)
+          rotateXTo((0.5 - y) * 2.5)
+          rotateYTo((x - 0.5) * 2.5)
         }
         const onEnter = (event: PointerEvent) => {
           if (event.pointerType !== 'mouse') return
@@ -133,7 +112,7 @@ export function SelectedWorks({ onOpenCaseStudy }: { onOpenCaseStudy?: (slug: st
 
   return (
     <section ref={root} id="works" className="page-section works-section">
-      <SectionHeading index="02" label="CASE STUDIES" title="Selected works." meta={`${works.length} PROJECTS / 2025–26`} />
+      <SectionHeading index="02" label="CASE STUDIES" title="Selected works." meta={`${works.length} PROJECTS / 2025 & 2026`} />
       <div className="works-tools">
         <div className="filters">
           {filters.map(item => (
@@ -146,9 +125,8 @@ export function SelectedWorks({ onOpenCaseStudy }: { onOpenCaseStudy?: (slug: st
       <div className="works-grid">
         {visible.map(work => (
           <article
-            className={`work-card glass-panel${work.slug ? ' work-card-interactive' : ''}`}
+            className={`work-card panel${work.slug ? ' work-card-interactive' : ''}`}
             key={work.title}
-            onClick={work.slug && onOpenCaseStudy ? () => onOpenCaseStudy(work.slug!) : undefined}
           >
             <Preview work={work} />
             <p className="card-kicker">{work.client} / {work.type}</p>
@@ -157,7 +135,7 @@ export function SelectedWorks({ onOpenCaseStudy }: { onOpenCaseStudy?: (slug: st
             <p className="work-description">{work.description}</p>
             <footer>
               <span>{work.footer}</span>
-              <div className="work-footer-links" onClick={e => e.stopPropagation()}>
+              <div className="work-footer-links">
                 {(work.mockupUrl || work.url) && (
                   <a className="work-live-link" href={work.mockupUrl ?? work.url} target="_blank" rel="noreferrer">
                     {work.mockupUrl ? 'Mockup' : 'Live'} ↗
@@ -172,6 +150,7 @@ export function SelectedWorks({ onOpenCaseStudy }: { onOpenCaseStudy?: (slug: st
                   <button
                     type="button"
                     className="work-journal-btn"
+                    aria-label={`Read journal for ${work.title}`}
                     onClick={() => onOpenCaseStudy(work.slug!)}
                   >
                     Read Journal →

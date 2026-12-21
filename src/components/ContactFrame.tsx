@@ -24,28 +24,13 @@ export function ContactFrame() {
           once: true,
         },
       })
-
-      gsap.from('.contact-actions > a', {
-        y: 12,
-        autoAlpha: 0,
-        duration: 0.4,
-        stagger: 0.06,
-        delay: 0.12,
-        ease: 'power2.out',
-        clearProps: 'transform',
-        scrollTrigger: {
-          trigger: '.contact-panel',
-          start: 'top 86%',
-          once: true,
-        },
-      })
     })
     return () => mm.revert()
   }, { scope: root })
 
   return (
     <section ref={root} id="contact" className="contact-section">
-      <div className="contact-panel glass-panel">
+      <div className="contact-panel panel">
         <p className="section-kicker">06 / CONTACT PANEL</p>
         <h2>Let’s work together.</h2>
         <p>Open to product design and project management opportunities.</p>

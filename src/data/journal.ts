@@ -144,9 +144,9 @@ export const journals: Record<string, Journal> = {
     ],
   },
   'kunci-karya': {
-    title: 'KunciKarya — a frontend mockup for freelance handoffs',
-    subtitle: 'I built a React interface that explores how Indonesian freelancers could hand over creative work. The screens use sample data. The backend has yet to be built, so payments and file access are simulated.',
-    meta: 'Personal project · React · TypeScript · Tailwind CSS',
+    title: 'KunciKarya helps freelancers get paid before file delivery',
+    subtitle: 'Indonesian photographers, designers, and editors risk chasing payment after sending their work. Our SaaS concept lets clients review a watermarked preview and request revisions before paying. I built the React prototype, which simulates payment verification and access to the original files.',
+    meta: 'University project · React · TypeScript · Tailwind CSS',
     role: 'Frontend Developer',
     theme: { accent: '#c8f135', accentDeep: '#8fae1f', green: '#141a07', greenSoft: '#1b2309' },
     cover: {

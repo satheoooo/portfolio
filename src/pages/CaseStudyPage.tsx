@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
+import { ThemeToggle } from '../components/Primitives'
 import type { WorkItem } from '../data/portfolio'
 import { journals, type Block, type FigureBlock } from '../data/journal'
 
@@ -156,7 +157,7 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
   const journal = journals[work.slug ?? '']
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' })
+    window.scrollTo({ top: 0, behavior: 'instant' })
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onBack()
     }
@@ -189,6 +190,7 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
           <button type="button" className="cs-back-btn" onClick={onBack}>
             ← Back to Selected Works
           </button>
+          <ThemeToggle />
         </div>
         <header className="cs-hero">
           <p className="cs-kicker">CASE STUDY JOURNAL / {work.client.toUpperCase()}</p>
@@ -208,7 +210,7 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
       style={
         journal.theme
           ? ({
-              '--cs-accent': journal.theme.accent,
+              '--project-accent': journal.theme.accent,
               '--cs-accent-deep': journal.theme.accentDeep,
               '--cs-green': journal.theme.green,
               '--cs-green-soft': journal.theme.greenSoft,
@@ -220,6 +222,7 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
         <button type="button" className="cs-back-btn" onClick={onBack}>
           ← Back to Selected Works
         </button>
+        <ThemeToggle />
         <div className="cs-topbar-actions">
           {(work.mockupUrl || work.url) && (
             <a className="cs-icon-btn live" href={work.mockupUrl ?? work.url} target="_blank" rel="noreferrer">

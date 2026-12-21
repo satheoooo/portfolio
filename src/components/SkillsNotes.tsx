@@ -7,6 +7,12 @@ import { SectionHeading } from './Primitives'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
+const skillIcons = {
+  purple: 'M4 5h16v14H4z M9 5v14 M13 10h4 M13 14h2',
+  blue: 'M12 3 2 8l10 5 10-5-10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5',
+  green: 'm7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+}
+
 export function SkillsNotes() {
   const root = useRef<HTMLElement>(null)
 
@@ -16,10 +22,10 @@ export function SkillsNotes() {
       const cards = gsap.utils.toArray<HTMLElement>('.skill-card')
 
       gsap.from(cards, {
-        y: 18,
+        y: 12,
         autoAlpha: 0,
         duration: 0.45,
-        stagger: 0.08,
+        stagger: 0.06,
         ease: 'power2.out',
         clearProps: 'transform',
         scrollTrigger: {
@@ -31,7 +37,7 @@ export function SkillsNotes() {
 
       gsap.from('.working-note', {
         y: 22,
-        rotation: 8,
+        clearProps: 'transform',
         autoAlpha: 0,
         duration: 0.55,
         ease: 'power2.out',
@@ -41,20 +47,6 @@ export function SkillsNotes() {
           once: true,
         },
       })
-
-      const cleanups = cards.map(card => {
-        const yTo = gsap.quickTo(card, 'y', { duration: 0.22, ease: 'power2.out' })
-        const onEnter = () => yTo(-4)
-        const onLeave = () => yTo(0)
-        card.addEventListener('pointerenter', onEnter)
-        card.addEventListener('pointerleave', onLeave)
-        return () => {
-          card.removeEventListener('pointerenter', onEnter)
-          card.removeEventListener('pointerleave', onLeave)
-        }
-      })
-
-      return () => cleanups.forEach(fn => fn())
     })
     return () => mm.revert()
   }, { scope: root })
@@ -71,8 +63,10 @@ export function SkillsNotes() {
       <div className="skills-layout">
         <div className="skills-grid">
           {skillCards.map(([title, text, color]) => (
-            <article className="skill-card glass-panel" key={title}>
-              <i className={color} />
+            <article className="skill-card panel" key={title}>
+              <svg className={color} width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d={skillIcons[color]} />
+              </svg>
               <h3>{title}</h3>
               <p>{text}</p>
             </article>

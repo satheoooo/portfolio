@@ -19,10 +19,10 @@ export function ExperienceGrid() {
       const cards = gsap.utils.toArray<HTMLElement>('.experience-card')
 
       gsap.from(cards, {
-        y: 18,
+        y: 12,
         autoAlpha: 0,
         duration: 0.45,
-        stagger: 0.08,
+        stagger: 0.06,
         ease: 'power2.out',
         clearProps: 'transform',
         scrollTrigger: {
@@ -45,27 +45,6 @@ export function ExperienceGrid() {
           once: true,
         },
       })
-
-      const cleanups = cards.map(card => {
-        const yTo = gsap.quickTo(card, 'y', { duration: 0.24, ease: 'power2.out' })
-        const scaleTo = gsap.quickTo(card, 'scale', { duration: 0.24, ease: 'power2.out' })
-        const onEnter = () => {
-          yTo(-4)
-          scaleTo(1.01)
-        }
-        const onLeave = () => {
-          yTo(0)
-          scaleTo(1)
-        }
-        card.addEventListener('pointerenter', onEnter)
-        card.addEventListener('pointerleave', onLeave)
-        return () => {
-          card.removeEventListener('pointerenter', onEnter)
-          card.removeEventListener('pointerleave', onLeave)
-        }
-      })
-
-      return () => cleanups.forEach(fn => fn())
     })
     return () => mm.revert()
   }, { scope: root })
@@ -119,7 +98,7 @@ export function ExperienceGrid() {
         <div className="experience-grid">
           {experience.map(([role, company, date, description, color], i) => (
             <article
-              className={`experience-card glass-panel${role === 'UI/UX Designer Intern' ? ' is-featured' : ''}`}
+              className={`experience-card panel${role === 'UI/UX Designer Intern' ? ' is-featured' : ''}`}
               key={`${company}-${role}`}
             >
               <header>
