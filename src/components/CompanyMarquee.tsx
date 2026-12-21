@@ -43,6 +43,18 @@ export function CompanyMarquee() {
   return (
     <section ref={root} className="companies-section" aria-labelledby="companies-title">
       <h2 id="companies-title">Places I’ve previously worked.</h2>
+      <svg width="0" height="0" aria-hidden="true">
+        <filter id="logo-dark-ink" colorInterpolationFilters="sRGB">
+          {/* Only replace ink where all three channels are dark. Keep the original alpha and brand accents. */}
+          <feComponentTransfer>
+            <feFuncR type="discrete" tableValues="1 1 0 0 0" />
+            <feFuncG type="discrete" tableValues="1 1 0 0 0" />
+            <feFuncB type="discrete" tableValues="1 1 0 0 0" />
+          </feComponentTransfer>
+          <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 1 1 0 -2" />
+          <feComposite in2="SourceGraphic" operator="atop" />
+        </filter>
+      </svg>
       <div className="marquee" role="group" aria-label="Company logos">
         <div className="marquee-track">
           {items.map((item, i) => (

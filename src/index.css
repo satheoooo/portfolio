@@ -29,7 +29,7 @@
   font-synthesis: none;
 }
 
-.light {
+.light, .portrait-frame {
   color-scheme: light;
   --canvas: #fff;
   --surface: #fff;
@@ -113,7 +113,7 @@ a[href]:focus-visible {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  mask-image: linear-gradient(black 90%, transparent);
+  mask-image: linear-gradient(black calc(100% - 24px), transparent);
 }
 
 .light .dot-grid { filter: invert(1); }
@@ -365,6 +365,21 @@ a[href]:focus-visible {
 .drag-mask { overflow: hidden; }
 .drag-edge, .drag-pointer { visibility: hidden; }
 .drag-edge { border: 2px solid var(--selection); }
+.drag-press {
+  position: absolute;
+  right: -13px;
+  bottom: -13px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--selection);
+  opacity: 0;
+}
+.drag-size {
+  right: 10px;
+  bottom: 10px;
+  pointer-events: none;
+}
 .drag-handle {
   position: absolute;
   bottom: -5px;
@@ -406,6 +421,7 @@ a[href]:focus-visible {
 
 .frame-name,
 .component-label,
+.drag-size,
 .frame-size {
   position: absolute;
   z-index: 3;
@@ -595,8 +611,8 @@ a[href]:focus-visible {
   padding: 9px;
   border: 1.5px solid #9747ff;
   border-radius: 16px;
-  background: #171326;
-  color: #fff;
+  background: #f3efff;
+  color: var(--text);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -613,7 +629,7 @@ a[href]:focus-visible {
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 302 / 382;
+  aspect-ratio: 4 / 5;
 }
 
 .portrait-face {
@@ -638,7 +654,7 @@ a[href]:focus-visible {
   justify-content: center;
   gap: 13px;
   padding: 24px 22px 52px;
-  background: #211b34;
+  background: linear-gradient(145deg, var(--surface), #eee6ff);
   border: 1px solid #9747ff66;
 }
 
@@ -651,7 +667,7 @@ a[href]:focus-visible {
 .portrait-face-back > span:not(.portrait-flip-hint) {
   font-size: 13px;
   line-height: 1.5;
-  color: #d7d1e7;
+  color: var(--body);
 }
 
 .portrait-flip-hint {
@@ -664,8 +680,8 @@ a[href]:focus-visible {
   padding: 7px 10px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: #191422e8;
-  color: white;
+  background: #fffffff2;
+  color: var(--text);
   font: 10px "JetBrains Mono", monospace;
 }
 
@@ -718,7 +734,8 @@ a[href]:focus-visible {
   top: 18px;
   padding: 6px 9px;
   border-radius: 999px;
-  background: #191422ed;
+  background: #fffffff2;
+  border: 1px solid var(--line);
   font: 10px "JetBrains Mono", monospace;
 }
 
@@ -957,23 +974,17 @@ a[href]:focus-visible {
   height: 68px;
   clip-path: circle(38% at center);
 }
-.marquee-logo[data-company="AirAsia"]:not([aria-pressed="true"]) img {
+.dark .marquee-logo[data-company="AirAsia"]:not([aria-pressed="true"]) img {
   filter: grayscale(1) contrast(2) invert(1);
 }
-.light .marquee-logo[data-company="AirAsia"]:not([aria-pressed="true"]) img { filter: grayscale(1) contrast(2); }
+.light .marquee-logo[data-company="AirAsia"] img { filter: grayscale(1) contrast(2); }
 
-.marquee-logo[aria-pressed="true"] {
-  color: #0b4049;
+.dark .marquee-logo[aria-pressed="true"] {
+  color: white;
 }
 
-.dark .marquee-logo[aria-pressed="true"]:not([data-company="AirAsia"]) {
-  background: #fff;
-  transition: background-color 160ms ease;
-}
-
-.marquee-logo[aria-pressed="true"] img {
-  filter: none;
-  transition: filter 160ms ease;
+.dark .marquee-logo[aria-pressed="true"] img {
+  filter: url(#logo-dark-ink);
 }
 
 .marquee:has([aria-pressed="true"], :focus-visible) { mask-image: none; }

@@ -144,8 +144,8 @@ export const journals: Record<string, Journal> = {
     ],
   },
   'kunci-karya': {
-    title: 'KunciKarya helps freelancers get paid before file delivery',
-    subtitle: 'Indonesian photographers, designers, and editors risk chasing payment after sending their work. Our SaaS concept lets clients review a watermarked preview and request revisions before paying. I built the React prototype, which simulates payment verification and access to the original files.',
+    title: 'KunciKarya lets clients review the work before they pay',
+    subtitle: 'KunciKarya is a SaaS concept for Indonesian photographers, designers, and video editors. A single link lets clients review the work, request changes, and pay the remaining balance. The original files stay private until payment clears.',
     meta: 'University project · React · TypeScript · Tailwind CSS',
     role: 'Frontend Developer',
     theme: { accent: '#c8f135', accentDeep: '#8fae1f', green: '#141a07', greenSoft: '#1b2309' },
@@ -155,26 +155,31 @@ export const journals: Record<string, Journal> = {
     },
     chapters: [
       {
-        num: '01 / FREELANCER VIEW',
-        title: 'Which projects are waiting for payment?',
-        lede: 'I used a project table to put the client, balance, and status on one line. In the project form, the artwork and watermark controls sit together so the freelancer can see how the preview would look.',
+        num: '01 / THE PROBLEM',
+        title: 'Should the photographer send the photos first?',
+        lede: 'A photographer who sends a Drive folder too early risks having to chase the final payment. But clients want to see the photos before they pay. Even after a transfer, the photographer still has to match a WhatsApp screenshot to a bank deposit and send the download link.',
+      },
+      {
+        num: '02 / FREELANCER VIEW',
+        title: 'Share a preview and keep the originals private',
+        lede: 'The freelancer uploads the originals, sets the balance due, and shares a link through WhatsApp or email. The portal creates a watermarked preview. In the React prototype, I put the client, project status, and balance on one line so freelancers can see which payments need attention.',
         blocks: [{
           kind: 'figures',
           items: [
-            { src: '/projects/kk-dashboard.png', alt: 'Dashboard mockup with a balance summary and project table.', caption: 'Dashboard mockup with sample projects and balances.' },
-            { src: '/projects/kk-create.png', alt: 'Project form mockup with file selection and watermark controls.', caption: 'Project form mockup showing the file selection state.' },
+            { src: '/projects/kk-dashboard.png', alt: 'Dashboard with a balance summary and project table.', caption: 'The dashboard separates money received from payments still due.' },
+            { src: '/projects/kk-create.png', alt: 'Project form with file selection and watermark controls.', caption: 'The freelancer chooses the files and checks the watermark before sharing.' },
           ],
         }],
       },
       {
-        num: '02 / CLIENT VIEW',
-        title: 'From artwork preview to handoff',
-        lede: 'I placed the artwork next to the balance due so the client can see what the invoice covers. The checkout mockup presents QRIS and virtual account options. The confirmation screen shows how the file list could look after payment.',
+        num: '03 / CLIENT VIEW',
+        title: 'The same link becomes the download page',
+        lede: 'Clients open the link without an account. They can leave revision notes or approve the preview and pay by QRIS or virtual account. Once the payment provider confirms the transfer, the portal unlocks the originals and the paid invoice. A failed payment leaves the files locked and lets the client try again.',
         blocks: [{
           kind: 'figures',
           items: [
-            { src: '/projects/kk-checkout.png', alt: 'Checkout mockup showing two payment options and an order summary.', caption: 'Checkout mockup with an example invoice.' },
-            { src: '/projects/kk-success.png', alt: 'Confirmation mockup showing the file list in its available state.', caption: 'Simulated confirmation with example download controls.' },
+            { src: '/projects/kk-checkout.png', alt: 'Checkout showing two payment options and an order summary.', caption: 'The order summary shows the work and the remaining balance together.' },
+            { src: '/projects/kk-success.png', alt: 'Payment confirmation with a list of available files.', caption: 'I built the React prototype to simulate payment confirmation and file access. It does not process real transactions.' },
           ],
         }],
       },
