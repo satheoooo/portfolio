@@ -146,6 +146,7 @@ export function playIntro(root: HTMLElement, done: () => void) {
     elements.headline.replaceChildren(...original)
     styled.forEach((el, i) => { el.style.cssText = initial[i] })
     companies?.style.removeProperty('opacity')
+    companies?.style.removeProperty('pointer-events')
   }
 
   function measure() {
@@ -193,6 +194,10 @@ export function playIntro(root: HTMLElement, done: () => void) {
     if (size.textContent !== dimensions) size.textContent = dimensions
     for (const corner of corners) corner.style.opacity = String(fade(frame.cornerLabels))
 
+    if (companies) {
+      companies.style.opacity = '0'
+      companies.style.pointerEvents = 'none'
+    }
     for (const [key, at, duration, offset, startScale] of motion.pops) {
       const p = clamp((time - at) / duration)
       const { opacity, scale, y } = popAt(p, offset, startScale)
@@ -200,7 +205,6 @@ export function playIntro(root: HTMLElement, done: () => void) {
       style.opacity = String(opacity)
       style.scale = p === 1 ? '' : String(scale)
       style.translate = p === 1 ? '' : `0 ${y}px`
-      if (companies && key === 'downloadCV') companies.style.opacity = String(opacity)
     }
     lines.forEach((line, i) => {
       const z = cubic(clamp((time - headline.start - i * headline.stagger) / headline.duration))

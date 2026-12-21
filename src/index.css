@@ -939,6 +939,7 @@ a[href]:focus-visible {
 .companies-section {
   text-align: center;
   padding: 36px 0 28px;
+  transition: opacity 0.4s ease;
 }
 
 .companies-section h2 {
