@@ -355,45 +355,78 @@ a[href]:focus-visible {
   margin-inline: auto;
 }
 
-.drag-mask, .drag-edge, .drag-pointer {
+.frame-chrome,
+.intro-layer {
   position: absolute;
   inset: 0;
   z-index: 5;
   pointer-events: none;
 }
 
-.drag-mask { overflow: hidden; }
-.drag-edge, .drag-pointer { visibility: hidden; }
-.drag-edge { border: 2px solid var(--selection); }
-.drag-press {
+.frame-chrome {
+  color: var(--selection);
+  border: 1px solid transparent;
+}
+
+.intro-layer { z-index: 6; }
+
+.drag-mask,
+.drag-edge {
   position: absolute;
-  right: -13px;
-  bottom: -13px;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  border: 2px solid var(--selection);
+  inset: 0;
+}
+
+.drag-mask { overflow: clip; }
+.drag-edge {
+  border-right: 1px solid var(--selection);
+  border-bottom: 1px solid var(--selection);
+}
+
+.intro-outline,
+.intro-pointer,
+.intro-ripple,
+.intro-pointer b {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.intro-outline {
+  border: 1px solid currentColor;
   opacity: 0;
 }
-.drag-size {
-  right: 10px;
-  bottom: 10px;
-  pointer-events: none;
+
+.intro-pointer {
+  transform-origin: 0 0;
+  will-change: transform;
 }
-.drag-handle {
-  position: absolute;
-  bottom: -5px;
-  right: -5px;
-  width: 10px;
-  height: 10px;
-  background: white;
-  border: 2px solid var(--selection);
-}
-.drag-pointer svg {
-  position: absolute;
-  left: calc(100% - 2px);
-  top: calc(100% - 2px);
+.intro-pointer svg {
+  overflow: visible;
+  transform-origin: 0 0;
   filter: drop-shadow(0 2px 4px #0004);
+}
+
+.intro-pointer b {
+  display: flex;
+  align-items: center;
+  padding-inline: 10px;
+  box-shadow: 0 3px 8px #0003;
+}
+
+.intro-ripple {
+  width: 64px;
+  height: 64px;
+  margin: -32px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.hero-line-mask,
+.hero-line-mask > span { display: block; }
+.hero-line-mask {
+  overflow: clip;
+  overflow-clip-margin: .11em;
 }
 
 .selection-frame {
@@ -421,7 +454,6 @@ a[href]:focus-visible {
 
 .frame-name,
 .component-label,
-.drag-size,
 .frame-size {
   position: absolute;
   z-index: 3;
@@ -447,32 +479,17 @@ a[href]:focus-visible {
 
 .resize-handle {
   position: absolute;
-  width: 8px;
-  height: 8px;
-  background: #ffffff;
-  border: 1px solid var(--selection);
+  width: 1em;
+  height: 1em;
+  background: white;
+  border: 1px solid currentColor;
   z-index: 4;
 }
 
-.tl {
-  left: -5px;
-  top: -5px;
-}
-
-.tr {
-  right: -5px;
-  top: -5px;
-}
-
-.bl {
-  left: -5px;
-  bottom: -5px;
-}
-
-.br {
-  right: -5px;
-  bottom: -5px;
-}
+.tl, .bl { left: calc(-.5em - 1px); }
+.tr, .br { right: calc(-.5em - 1px); }
+.tl, .tr { top: calc(-.5em - 1px); }
+.bl, .br { bottom: calc(-.5em - 1px); }
 
 /* Hero Copy */
 .hero-copy {
@@ -806,7 +823,8 @@ a[href]:focus-visible {
   --cursor-color: #ac73ff;
   --route: point-at-flip;
   --cycle: 8s;
-  --start: 2s;
+  /* Begin the existing loops at the two resting points of the intro. */
+  --start: -1.92s;
 }
 
 .recruiter b {
@@ -819,7 +837,7 @@ a[href]:focus-visible {
   --cursor-color: #0ae448;
   --route: point-at-actions;
   --cycle: 10s;
-  --start: 2.6s;
+  --start: -2.6s;
   translate: 128px 0;
 }
 
@@ -847,10 +865,6 @@ a[href]:focus-visible {
     opacity: 0;
     pointer-events: none;
     animation: cursor-click var(--cycle) ease-out var(--start) infinite;
-  }
-
-  .recruiter {
-    animation-fill-mode: backwards;
   }
 
   .portrait-frame:is(:hover, :focus-visible) .recruiter,
@@ -3065,6 +3079,11 @@ a[href]:focus-visible {
   .resize-handle,
   .frame-name {
     display: none;
+  }
+
+  .intro-layer .resize-handle,
+  .intro-layer + .frame-chrome :is(.frame-size, .resize-handle, .frame-name) {
+    display: block;
   }
 
   .hero-copy {

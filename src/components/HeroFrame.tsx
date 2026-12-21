@@ -1,9 +1,33 @@
-import { useRef, useState } from 'react'
-import { gsap } from 'gsap'
-import { useGSAP } from '@gsap/react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { profile } from '../data/portfolio'
+import { motion } from '../data/heroMotion'
+import { playIntro } from './heroIntro'
 
-gsap.registerPlugin(useGSAP)
+const { actors, pointer } = motion
+let firstLoad = !location.hash || location.hash === '#top'
+
+function Handles() {
+  return <><span className="resize-handle tl" /><span className="resize-handle tr" /><span className="resize-handle bl" /><span className="resize-handle br" /></>
+}
+
+function IntroLayer() {
+  return <div className="intro-layer" aria-hidden="true">
+    <span className="drag-mask"><span className="drag-edge" /></span>
+    {motion.outlines.map(outline =>
+      <span key={outline[0]} className="intro-outline" style={{ color: actors.find(a => a.name === outline[1])!.color, fontSize: outline[10] }}>
+        <Handles />
+      </span>)}
+    {actors.map(actor => <div key={actor.name} className="intro-actor" style={{ color: actor.color }}>
+      {actor.press.map(time => <span key={time} className="intro-ripple" />)}
+      <span className="intro-pointer">
+        <svg width="21" height="22">
+          <path d={pointer.svgPath} fill="currentColor" stroke={pointer.stroke} strokeWidth={pointer.strokeWidth} strokeLinejoin="round" />
+        </svg>
+        <b style={{ background: actor.color, color: pointer.tagColor, font: pointer.tagFont + ', sans-serif', height: pointer.tagHeight, borderRadius: pointer.tagRadius }}>{actor.name}</b>
+      </span>
+    </div>)}
+  </div>
+}
 
 function FlipIcon() {
   return (
@@ -15,73 +39,33 @@ function FlipIcon() {
 }
 
 export function HeroFrame() {
-  const root = useRef<HTMLElement>(null)
+  const root = useRef<HTMLDivElement>(null)
   const [portraitFlipped, setPortraitFlipped] = useState(false)
   const shortBio = 'Information Systems student at Cakrawala University crafting intuitive digital products through user research, design systems, and AI-assisted frontend development.'
-  useGSAP(() => {
-    const section = root.current!
-    const frame = section.querySelector<HTMLElement>('.frame-bounds')!
-    const label = section.querySelector<HTMLElement>('.frame-size')!
-    let { width, height } = frame.getBoundingClientRect()
-    const dimensions = (ratio: number) => `${Math.round(width * ratio)} × ${Math.round(height * ratio)}`
-    const observer = new ResizeObserver(([entry]) => {
-      width = entry.contentRect.width
-      height = entry.contentRect.height
-      label.textContent = dimensions(1)
+  const [playing, setPlaying] = useState(() => firstLoad && !scrollY && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+
+  useLayoutEffect(() => {
+    firstLoad = false
+    if (playing) return playIntro(root.current!, () => setPlaying(false))
+    const bounds = root.current!
+    const label = bounds.querySelector<HTMLElement>('.frame-size')!
+    const observer = new ResizeObserver(([{ contentRect }]) => {
+      label.textContent = `${Math.round(contentRect.width)} × ${Math.round(contentRect.height)}`
     })
-    observer.observe(frame)
-    const mm = gsap.matchMedia()
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      if (location.hash && location.hash !== '#top') return
+    observer.observe(bounds)
+    return () => observer.disconnect()
+  }, [playing])
 
-      const size = section.querySelector<HTMLElement>('.drag-size')!
-      const pull = { duration: 1.32, ease: 'sine.inOut' }
-
-      // The reveal, outline and pointer travel together from the same anchor.
-      const intro = gsap.timeline()
-        .set('.selection-frame', { clipPath: 'inset(0% 100% 100% 0%)' })
-        .set('.drag-edge, .drag-pointer', { xPercent: -100, yPercent: -100, autoAlpha: 1 })
-        .from('.drag-pointer svg', { x: 132, y: 76, autoAlpha: 0, duration: .38, ease: 'power2.out' })
-        .to('.drag-pointer svg', { scale: .85, transformOrigin: '2px 2px', duration: .12 })
-        .fromTo('.drag-press', { scale: .6, opacity: 1 }, { scale: 2, opacity: 0, duration: .32, ease: 'power2.out', immediateRender: false }, '<')
-        .from('.drag-handle', { opacity: 0, duration: .1 }, '<')
-        .addLabel('pull', .5)
-        .to('.selection-frame', { clipPath: 'inset(0% 0% 0% 0%)', clearProps: 'clipPath', ...pull }, 'pull')
-        .to('.drag-edge, .drag-pointer', {
-          xPercent: 0, yPercent: 0, ...pull,
-          onUpdate(this: gsap.core.Tween) {
-            size.textContent = dimensions(this.ratio)
-          },
-        }, 'pull')
-        .from('.drag-size', { opacity: 0, duration: .12 }, width < 680 ? 'pull+=.48' : 'pull+=.28')
-        .set('.drag-edge, .drag-handle, .drag-size', { autoAlpha: 0 })
-        .to('.drag-pointer svg', { scale: 1, duration: .12 })
-        .to('.drag-pointer', { autoAlpha: 0, x: 24, y: 10, duration: .24, ease: 'power2.out' })
-      const finish = () => intro.progress(1)
-      section.addEventListener('focusin', finish, { once: true })
-      return () => section.removeEventListener('focusin', finish)
-    })
-    return () => {
-      observer.disconnect()
-      mm.revert()
-    }
-  }, { scope: root })
-
-  return <section ref={root} id="top" className="hero-section">
-    <div className="frame-bounds">
-      <div className="drag-mask" aria-hidden="true"><div className="drag-edge" /></div>
-      <div className="drag-pointer" aria-hidden="true">
-        <span className="drag-press" />
-        <span className="drag-handle" />
-        <span className="drag-size" />
-        <svg viewBox="0 0 24 26" width="34" height="37">
-          <path d="M2 2 22 13 13 16 9 24Z" fill="var(--selection)" stroke="white" strokeWidth="1.8" strokeLinejoin="round" />
-        </svg>
+  return <section id="top" className="hero-section">
+    <div ref={root} className="frame-bounds">
+      {playing && <IntroLayer />}
+      <div className="frame-chrome" style={{ fontSize: motion.frame.handles }}>
+        <span className="frame-name">Frame 1 · Satrio_Portfolio_2026</span>
+        <Handles />
+        <span className="frame-size" aria-hidden="true" />
       </div>
       <div className="selection-frame">
         <div className="hero-backlight" aria-hidden="true" />
-        <span className="frame-name">Frame 1 · Satrio_Portfolio_2026</span>
-        <span className="resize-handle tl" /><span className="resize-handle tr" /><span className="resize-handle bl" /><span className="resize-handle br" />
         <div className="hero-copy">
           <p className="availability"><i /> Available for Product Design &amp; PM Opportunities · Tangerang, Indonesia</p>
           <div className="role-tags">
@@ -94,12 +78,12 @@ export function HeroFrame() {
           <div className="hero-actions">
             <a className="primary-button" href="#works">Explore Selected Works ↘</a>
             <a className="secondary-button" href={profile.cv} download="SATRIO_LEHANDIKA_PUTRA_CV_2026_NEW.pdf">Download CV (PDF) ↓</a>
-            <a className="collaborator stakeholder" href="#works">
+            {!playing && <a className="collaborator stakeholder" href="#works">
               <svg className="cursor-arrow" width="17" height="19" viewBox="0 0 18 20" fill="none" aria-hidden="true">
                 <path d="M2.2 1.8L16.2 9.4L9.4 11.4L6.4 17.8L2.2 1.8Z" fill="#0ae448" stroke="#ffffff" strokeWidth="1.5" strokeLinejoin="round" />
               </svg>
               <b>Stakeholder</b>
-            </a>
+            </a>}
           </div>
         </div>
         <div className="portrait-column">
@@ -126,17 +110,17 @@ export function HeroFrame() {
                 <span className="portrait-flip-hint" aria-hidden="true">Show photo <FlipIcon /></span>
               </span>
             </span>
-            <span className="collaborator recruiter" aria-hidden="true">
+            {!playing && <span className="collaborator recruiter" aria-hidden="true">
               <svg className="cursor-arrow" width="17" height="19" viewBox="0 0 18 20" fill="none">
                 <path d="M2.2 1.8L16.2 9.4L9.4 11.4L6.4 17.8L2.2 1.8Z" fill="#ac73ff" stroke="#ffffff" strokeWidth="1.5" strokeLinejoin="round" />
               </svg>
               <b>Recruiter</b>
-            </span>
+            </span>}
             <span className="product-trio glass-panel" aria-hidden="true">Product Trio : Design · PM · Code</span>
           </button>
           <a className="figure-label" href="#contact" aria-label="Contact Satrio Lehandika Putra"> PRODUCT DESIGNER &amp; BUILDER</a>
         </div>
-        <span className="frame-index">01 / HERO OVERVIEW</span><span className="frame-location">TANGERANG, ID · 2026</span><span className="frame-size" aria-hidden="true" />
+        <span className="frame-index">01 / HERO OVERVIEW</span><span className="frame-location">TANGERANG, ID · 2026</span>
       </div>
     </div>
   </section>

@@ -21,6 +21,7 @@ export function FloatingNav() {
   const [activeHref, setActiveHref] = useState<string>('#top')
 
   useGSAP(() => {
+    if (!location.hash || location.hash === '#top') return
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.from('.floating-nav', {
