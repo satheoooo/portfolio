@@ -266,7 +266,7 @@ export function playIntro(root: HTMLElement, done: () => void) {
     draw(0)
     raf = requestAnimationFrame(tick)
     const options = { signal: events.signal, passive: true, capture: true }
-    for (const event of ['pointerdown', 'keydown', 'click', 'focusin', 'scroll', 'wheel', 'touchstart', 'hashchange', 'resize']) {
+    for (const event of ['keydown', 'click', 'focusin', 'hashchange', 'resize']) {
       window.addEventListener(event, finish, options)
     }
     reduced.addEventListener('change', finish, options)
