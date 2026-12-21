@@ -19,9 +19,9 @@ export function GlassPanel({ children, className = '' }: { children: ReactNode; 
 export function ThemeToggle() {
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
   const label = dark ? 'Switch to light mode' : 'Switch to dark mode'
+  const theme = dark ? 'light' : 'dark'
 
   function applyTheme() {
-    const theme = dark ? 'light' : 'dark'
     document.documentElement.classList.replace(dark ? 'dark' : 'light', theme)
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#ffffff' : '#0d0e11')
     setDark(!dark)
@@ -32,13 +32,19 @@ export function ThemeToggle() {
     }
   }
 
-  function toggleTheme(event: MouseEvent<HTMLButtonElement>) {
+  async function toggleTheme(event: MouseEvent<HTMLButtonElement>) {
     if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       applyTheme()
       return
     }
 
-    const { left, top, width, height } = event.currentTarget.getBoundingClientRect()
+    const button = event.currentTarget
+    // Prepare the new portrait before the browser captures the circular reveal.
+    const image = document.querySelector<HTMLImageElement>(`[data-theme-image="${theme}"]`)
+    if (image) await image.decode().catch(() => undefined)
+    if (!button.isConnected || document.documentElement.classList.contains(theme)) return
+
+    const { left, top, width, height } = button.getBoundingClientRect()
     const x = left + width / 2
     const y = top + height / 2
     const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
@@ -46,7 +52,7 @@ export function ThemeToggle() {
     transition.ready.then(() => {
       document.documentElement.animate(
         { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-        { duration: 520, easing: 'cubic-bezier(.4, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' },
+        { duration: 740, easing: 'cubic-bezier(.32, .18, .55, 1)', pseudoElement: '::view-transition-new(root)' },
       )
     }, () => {
       // A second toggle can skip the previous transition before it starts.

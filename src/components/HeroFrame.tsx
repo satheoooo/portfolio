@@ -115,7 +115,8 @@ export function HeroFrame() {
             <span className="component-label">❖ Portrait_Avatar</span>
             <span className="portrait-card">
               <span className="portrait-face portrait-face-front">
-                <img fetchPriority="high" src="/Satrio_Portrait_White_Lavender.svg" width="1122" height="1402" alt="Satrio Lehandika Putra" />
+                <img data-theme-image="dark" fetchPriority="high" src="/Foto Satrio Lehandika Putra.svg" width="302" height="382" alt="Satrio Lehandika Putra" />
+                <img data-theme-image="light" src="/Satrio_Portrait_White_Lavender.svg" width="1122" height="1402" alt="Satrio Lehandika Putra" />
                 <span className="fill-label" aria-hidden="true">4:5 · Fill</span>
                 <span className="portrait-flip-hint" aria-hidden="true">Flip card <FlipIcon /></span>
               </span>

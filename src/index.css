@@ -29,7 +29,7 @@
   font-synthesis: none;
 }
 
-.light, .portrait-frame {
+.light {
   color-scheme: light;
   --canvas: #fff;
   --surface: #fff;
@@ -603,6 +603,7 @@ a[href]:focus-visible {
 }
 
 .portrait-frame {
+  --portrait-badge: #191422ed;
   position: relative;
   z-index: 1;
   display: block;
@@ -611,7 +612,7 @@ a[href]:focus-visible {
   padding: 9px;
   border: 1.5px solid #9747ff;
   border-radius: 16px;
-  background: #f3efff;
+  background: #171326;
   color: var(--text);
   font: inherit;
   text-align: left;
@@ -619,6 +620,11 @@ a[href]:focus-visible {
   perspective: 1100px;
   touch-action: manipulation;
   transition: border-color 0.25s ease;
+}
+
+.light .portrait-frame {
+  --portrait-badge: #fffffff2;
+  background: #f3efff;
 }
 
 .portrait-frame:hover {
@@ -648,14 +654,23 @@ a[href]:focus-visible {
   display: block;
 }
 
+.dark [data-theme-image="light"],
+.light [data-theme-image="dark"] {
+  display: none;
+}
+
 .portrait-face-back {
   display: none;
   flex-direction: column;
   justify-content: center;
   gap: 13px;
   padding: 24px 22px 52px;
-  background: linear-gradient(145deg, var(--surface), #eee6ff);
+  background: #211b34;
   border: 1px solid #9747ff66;
+}
+
+.light .portrait-face-back {
+  background: linear-gradient(145deg, var(--surface), #eee6ff);
 }
 
 .portrait-face-back strong {
@@ -680,7 +695,7 @@ a[href]:focus-visible {
   padding: 7px 10px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: #fffffff2;
+  background: var(--portrait-badge);
   color: var(--text);
   font: 10px "JetBrains Mono", monospace;
 }
@@ -734,7 +749,7 @@ a[href]:focus-visible {
   top: 18px;
   padding: 6px 9px;
   border-radius: 999px;
-  background: #fffffff2;
+  background: var(--portrait-badge);
   border: 1px solid var(--line);
   font: 10px "JetBrains Mono", monospace;
 }
