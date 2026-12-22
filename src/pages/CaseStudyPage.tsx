@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
@@ -7,6 +7,8 @@ import type { WorkItem } from '../data/portfolio'
 import { journals, type Block, type FigureBlock } from '../data/journal'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
+
+const LensaHireDemo = lazy(() => import('../components/LensaHireDemo'))
 
 function LiveIcon() {
   return (
@@ -273,6 +275,24 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
           <h2>The product itself, not a mockup.</h2>
           <p>The live LensaHire site, explorable directly inside this journal.</p>
           <LiveSite url={work.url} />
+        </section>
+      )}
+
+      {work.slug === 'lensahire' && (
+        <section className="cs-chapter" aria-labelledby="walkthrough-title">
+          <span className="cs-chapter-num">07 / PROTOTYPE WALKTHROUGH</span>
+          <h2 id="walkthrough-title">From job search to candidate review.</h2>
+          <p>See how applicants, recruiters and admins use LensaHire in this 48-second walkthrough of the Figma prototype.</p>
+          <div className="cs-demo">
+            <Suspense fallback="Loading walkthrough…">
+              <LensaHireDemo />
+            </Suspense>
+          </div>
+          <details className="cs-demo-summary">
+            <summary>Walkthrough in text</summary>
+            <p>A designer searches for full-time roles in Jakarta, opens a UI/UX listing and applies with a saved résumé. A confirmation lets them know the application is awaiting review.</p>
+            <p>The recruiter opens the position and filters for applications waiting for review. An admin switches between direct and recommended applicants. Back in the applicant portal, the designer can check progress using the same status labels the recruiter sees.</p>
+          </details>
         </section>
       )}
 

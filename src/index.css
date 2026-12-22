@@ -1758,6 +1758,39 @@ a[href]:focus-visible {
   background: #fff;
 }
 
+.cs-demo {
+  max-width: max(480px, (100svh - 116px) * 16 / 9);
+  aspect-ratio: 16 / 9;
+  margin-inline: auto;
+  scroll-margin-top: 100px;
+}
+
+.cs-demo-summary {
+  margin-top: 16px;
+  max-width: var(--cs-measure);
+}
+
+.cs-demo-summary summary {
+  cursor: pointer;
+}
+
+.cs-demo-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: clamp(52px, 7vw, 90px);
+  aspect-ratio: 1;
+  height: fit-content;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #350421;
+  border: 2px solid white;
+  color: white;
+  font-size: clamp(20px, 3vw, 36px);
+  box-shadow: 0 4px 24px #16040f44;
+}
+
 /* Chapters */
 .cs-chapter {
   margin-top: var(--cs-space);
