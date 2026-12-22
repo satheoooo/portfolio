@@ -1,9 +1,8 @@
 import { useRef, useState } from 'react'
 import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 
-gsap.registerPlugin(ScrollTrigger, useGSAP)
+gsap.registerPlugin(useGSAP)
 
 const companyLogos = [
   { name: 'PT TOG Indonesia', src: '/logos/togi.webp', width: 139, height: 50 },
@@ -30,11 +29,6 @@ export function CompanyMarquee() {
         stagger: 0.1,
         ease: 'power2.out',
         clearProps: 'transform',
-        scrollTrigger: {
-          trigger: root.current,
-          start: 'top 86%',
-          once: true,
-        },
       })
     })
     return () => mm.revert()

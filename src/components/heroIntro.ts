@@ -119,7 +119,6 @@ export function playIntro(root: HTMLElement, done: () => void) {
   const title = get('.frame-name')
   const size = get('.frame-size')
   const corners = [get('.frame-index'), get('.frame-location')]
-  const companies = root.closest('.intro-canvas')!.querySelector<HTMLElement>('.companies-section')
   const outlines = root.querySelectorAll<HTMLElement>('.intro-outline')
   const cursors = [...root.querySelectorAll<HTMLElement>('.intro-actor')].map(node => ({
     arrow: node.querySelector('svg')!,
@@ -145,8 +144,6 @@ export function playIntro(root: HTMLElement, done: () => void) {
   function reset() {
     elements.headline.replaceChildren(...original)
     styled.forEach((el, i) => { el.style.cssText = initial[i] })
-    companies?.style.removeProperty('opacity')
-    companies?.style.removeProperty('pointer-events')
   }
 
   function measure() {
@@ -194,10 +191,6 @@ export function playIntro(root: HTMLElement, done: () => void) {
     if (size.textContent !== dimensions) size.textContent = dimensions
     for (const corner of corners) corner.style.opacity = String(fade(frame.cornerLabels))
 
-    if (companies) {
-      companies.style.opacity = '0'
-      companies.style.pointerEvents = 'none'
-    }
     for (const [key, at, duration, offset, startScale] of motion.pops) {
       const p = clamp((time - at) / duration)
       const { opacity, scale, y } = popAt(p, offset, startScale)
