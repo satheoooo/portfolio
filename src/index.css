@@ -1721,8 +1721,7 @@ a[href]:focus-visible {
 
 /* Live embed */
 .cs-live {
-  margin: 0 auto 40px;
-  max-width: 980px;
+  margin: 0 0 40px;
   border: 1px solid var(--line);
   border-radius: 12px;
   overflow: hidden;
@@ -1754,7 +1753,7 @@ a[href]:focus-visible {
 .cs-live iframe {
   display: block;
   width: 100%;
-  height: min(620px, 100%);
+  height: clamp(440px, 72svh, 760px);
   border: 0;
   background: #fff;
 }
@@ -2098,10 +2097,6 @@ a[href]:focus-visible {
 
   .cs-subtitle {
     font-size: 17px;
-  }
-
-  .cs-live iframe {
-    height: 440px;
   }
 
   .cs-stat-grid,
