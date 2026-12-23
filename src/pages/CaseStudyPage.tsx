@@ -282,7 +282,7 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
         <section className="cs-chapter" aria-labelledby="walkthrough-title">
           <span className="cs-chapter-num">07 / PROTOTYPE WALKTHROUGH</span>
           <h2 id="walkthrough-title">From job search to candidate review.</h2>
-          <p>See how applicants, recruiters and admins use LensaHire in this 48-second walkthrough of the Figma prototype.</p>
+          <p>Follow a job application through the LensaHire prototype in 32 seconds. The video includes English narration and captions.</p>
           <div className="cs-demo">
             <Suspense fallback="Loading walkthrough…">
               <LensaHireDemo />
