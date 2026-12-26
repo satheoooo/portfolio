@@ -1,18 +1,31 @@
-.brand-gallery { margin-top: 1.5rem; padding: clamp(16px, 4vw, 48px); color: var(--text); }
+.brand-gallery { margin-top: 1.5rem; color: var(--text); }
 .brand-gallery .filters { flex-wrap: wrap; }
-.brand-stage { --tile: 19%; position: relative; height: clamp(210px, 26vw, 330px); overflow: hidden; margin: 1rem 0; touch-action: pan-y pinch-zoom; }
-.brand-stage-short { --tile: 28%; }
-.brand-stage button { position: absolute; top: 50%; left: 50%; width: var(--tile); height: 70%; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); cursor: grab; user-select: none;
-  transform: translate(-50%, -50%) translateX(calc(var(--offset) * 105.5%)) perspective(580px) rotateY(var(--angle)) scaleY(calc(1 + var(--curve) * .23));
-  transition: opacity .2s; }
+.brand-stage {
+  --ratio: .8;
+  --art-height: min(64svh, 520px, calc(70vw / var(--ratio)));
+  position: relative;
+  width: 100vw;
+  height: calc(var(--art-height) * 1.32);
+  margin: 1rem calc(50% - 50vw);
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+}
+.brand-stage[data-format="Stories"] { --ratio: .5625; }
+.brand-stage[data-format="Thumbnails"] { --ratio: 1.777778; }
+.brand-stage button {
+  position: absolute; top: 50%; left: 50%;
+  height: var(--art-height); width: calc(var(--art-height) * var(--ratio));
+  padding: 0; border: 0; border-radius: 0; background: transparent;
+  cursor: grab; user-select: none;
+  transform: translate(-50%, -50%) translateX(calc(var(--offset) * 104%)) perspective(1800px) rotateY(var(--angle)) scaleY(calc(1 + var(--curve) * .12));
+  transition: opacity .2s;
+}
 .brand-stage button:active { cursor: grabbing; }
 .brand-stage button[inert] { opacity: 0; }
-.brand-stage img { width: 100%; height: 100%; object-fit: cover; transition: scale .25s; }
+.brand-stage img { width: 100%; height: 100%; display: block; object-fit: contain; transition: scale .25s; }
 .brand-stage button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-@media (hover:hover) { .brand-stage button:hover img { scale: 1.04; } }
-@media (max-width: 640px) { .brand-stage { --tile: 32%; } }
-.brand-nav { display: flex; align-items: center; justify-content: center; gap: 1rem; text-align: center; }
-.brand-nav button, .brand-gallery dialog button { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 1.5rem; min-width: 44px; min-height: 44px; cursor: pointer; }
+@media (hover:hover) { .brand-stage button:hover img { scale: 1.015; } }
+.brand-gallery dialog button { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 1.5rem; min-width: 44px; min-height: 44px; cursor: pointer; }
 .brand-gallery dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; border-top: 1px solid var(--line); padding-top: 1.5rem; margin-top: 1.5rem; }
 .brand-gallery dt { font-weight: 700; }
 .brand-gallery dd { margin: .4rem 0 0; color: var(--muted); }
@@ -20,5 +33,5 @@
 .brand-gallery dialog::backdrop { background: rgb(0 0 0 / .83); }
 .brand-gallery dialog button { display: block; margin: 0 0 .5rem auto; padding-inline: 1rem; }
 .brand-gallery dialog img { display: block; max-width: 100%; max-height: 68dvh; margin: auto; object-fit: contain; }
-@media (max-width: 640px) { .brand-gallery dl { grid-template-columns: 1fr; } .brand-nav span { flex: 1; } }
+@media (max-width: 640px) { .brand-gallery dl { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .brand-stage button, .brand-stage img { transition: none; } }

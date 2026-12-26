@@ -54,7 +54,17 @@ export function BrandGallery({ work, onBack }: { work: WorkItem; onBack: () => v
   const swiped = useRef(false)
   const { art, copy } = galleries[category]
   const index = wrap(Math.round(position), art.length)
-  const radius = Math.min(2, Math.floor((art.length - 1) / 2))
+  const [radius, setRadius] = useState(2)
+  useEffect(() => {
+    const strip = stage.current
+    if (!strip) return
+    const resize = new ResizeObserver(() => {
+      const width = strip.querySelector('button')?.offsetWidth
+      if (width) setRadius(Math.max(1, Math.ceil(strip.clientWidth / (2 * width))))
+    })
+    resize.observe(strip)
+    return () => resize.disconnect()
+  }, [category])
   const [slug, title] = art[index]
   const src = (id: string) => `/projects/dibimbing/${id}.webp`
   const move = (delta: number) => {
@@ -71,16 +81,24 @@ export function BrandGallery({ work, onBack }: { work: WorkItem; onBack: () => v
       <h1>{work.title}</h1>
       <p className="cs-subtitle">{work.description}</p>
     </header>
-    <section className="brand-gallery panel" aria-label="Artwork gallery">
+    <section className="brand-gallery" aria-label="Artwork gallery">
       <div className="filters">{(Object.keys(galleries) as Category[]).map(name =>
         <button key={name} aria-pressed={name === category} className={name === category ? 'active' : ''} onClick={() => { setCategory(name); setPlaying(false); target.current = null; cursor.current = 0; setPosition(0) }}>{name}</button>)}</div>
-      <div className={`brand-stage${radius === 1 ? ' brand-stage-short' : ''}`}
-        ref={stage}
+      <div className="brand-stage" data-format={category}
+        ref={stage} tabIndex={0} role="region" aria-roledescription="carousel"
+        aria-label={`${category} artwork. Use the left and right arrow keys to browse.`}
+        onKeyDown={e => {
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+            e.preventDefault()
+            stage.current?.focus({ preventScroll: true })
+            move(e.key === 'ArrowLeft' ? -1 : 1)
+          }
+        }}
         onPointerDown={e => {
           if (!e.isPrimary || e.button !== 0) return
           const tile = e.currentTarget.querySelector('button')
           if (!tile) return
-          drag.current = { x: e.clientX, start: cursor.current, pitch: tile.offsetWidth * 1.055 }
+          drag.current = { x: e.clientX, start: cursor.current, pitch: tile.offsetWidth * 1.04 }
           target.current = null
           swiped.current = false
         }}
@@ -118,8 +136,6 @@ export function BrandGallery({ work, onBack }: { work: WorkItem; onBack: () => v
           </button>
         })}
       </div>
-      <div className="brand-nav"><button aria-label="Previous artwork" onClick={() => move(-1)}>←</button><span aria-live="polite">{index + 1} / {art.length} · {title}</span><button aria-label="Next artwork" onClick={() => move(1)}>→</button>
-        <button aria-label={playing ? 'Pause gallery motion' : 'Play gallery motion'} onClick={() => setPlaying(!playing)}>{playing ? 'Ⅱ' : '▷'}</button></div>
       <dl>{['Overview', 'Objective', 'Purpose'].map((label, i) => <div key={label}><dt>{label}</dt><dd>{copy[i]}</dd></div>)}</dl>
       <dialog ref={dialog} aria-label={title} onClick={e => { if (e.target === dialog.current) dialog.current.close() }}>
         <button onClick={() => dialog.current?.close()}>Close ×</button><img src={src(slug)} loading="lazy" alt={title} /><p>{title}</p>
