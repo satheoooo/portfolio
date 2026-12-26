@@ -77,7 +77,7 @@ export function BrandGallery({ work, onBack }: { work: WorkItem; onBack: () => v
       <ThemeToggle />
     </div>
     <header className="cs-hero">
-      <p className="cs-kicker">{work.client}</p>
+      <p className="cs-kicker dibimbing-label">{work.client}</p>
       <h1>{work.title}</h1>
       <p className="cs-subtitle">{work.description}</p>
     </header>

@@ -1,3 +1,5 @@
+.cs-kicker.dibimbing-label { color: #01a1c5; }
+.light .dibimbing-label { color: #00768f; }
 .brand-gallery { margin-top: 1.5rem; color: var(--text); }
 .brand-gallery .filters { flex-wrap: wrap; }
 .brand-stage {
