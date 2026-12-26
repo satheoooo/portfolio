@@ -10,12 +10,29 @@ const galleries = {
     copy: ['Editorial covers, carousel slides and infographics explore business, careers and working life.', 'Introduce each topic on the cover and develop it across the following slides.', 'Introduce career topics and class announcements in the Dibimbing feed.'],
   },
   Stories: {
-    art: [['career-story', 'Explore new skills with three free classes'], ['data-story', 'Unlocking the Power of Data'], ['finance-story', 'Finance Series class schedule']],
+    art: [
+      ['career-story', 'Explore new skills with three free classes'],
+      ['audit-story', 'Finance Series audit class'],
+      ['data-story', 'Unlocking the Power of Data'],
+      ['research-story', 'Career Fest market research class'],
+      ['finance-story', 'Finance Series class schedule'],
+      ['registration-story', 'Finance Series registration reminder'],
+    ],
     copy: ['Vertical event posters bring the Career Fest, data and finance classes into a story format.', 'Make the topic and class details easy to scan on a phone.', 'Help viewers find the session and registration information.'],
   },
   Thumbnails: {
-    art: [['abigail', 'Abigail and Ilham on receiving a job offer'], ['tiara', 'Tiara and Ilham on moving from agribusiness to data analysis'], ['kurnia', 'Kurnia and Ilham on engineering and mentoring']],
-    copy: ['Podcast covers pair guest portraits with a headline drawn from each conversation.', 'Give viewers a reason to choose an episode at thumbnail size.', 'Distinguish individual stories while keeping the series recognizable on YouTube.'],
+    art: [
+      ['abigail', 'Abigail and Ilham on receiving a job offer'],
+      ['mekari-tax', 'Mekari on the latest tax rules'],
+      ['finance-classes', 'Finance Series class lineup'],
+      ['tiara', 'Tiara and Ilham on moving from agribusiness to data analysis'],
+      ['erajaya', 'Erajaya on adapting communication to meet targets'],
+      ['data-class', 'Unlocking the Power of Data: machine learning'],
+      ['kurnia', 'Kurnia and Ilham on engineering and mentoring'],
+      ['career-classes', 'Career Fest free class lineup'],
+      ['cloud-class', 'The role of a cloud engineer in building systems'],
+    ],
+    copy: ['Podcast, workshop and class covers pair speakers with the topic of each recording.', 'Make the subject easy to recognize at thumbnail size.', 'Help viewers choose between career conversations, partner workshops and educational sessions.'],
   },
 }
 type Category = keyof typeof galleries
