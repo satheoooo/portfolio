@@ -24,6 +24,8 @@ export interface WorkItem {
   figmaUrl?: string
 }
 
+export const brandGallerySlug = 'dibimbing'
+
 export const works: readonly WorkItem[] = [
   {
     slug: 'lensahire',
@@ -61,6 +63,17 @@ export const works: readonly WorkItem[] = [
     image: '/projects/kuncikarya-cover.webp',
     mockupUrl: 'https://kunci-karya.vercel.app/',
     figmaUrl: 'https://www.figma.com/design/6k0LiR5pNJDu29frdynJE7',
+  },
+  {
+    slug: brandGallerySlug,
+    type: 'Brand Design & Social Media',
+    client: 'Dibimbing',
+    title: 'Dibimbing',
+    metric: ['10 artworks', '4 formats'],
+    description: 'A selection of class announcements, editorial covers and podcast thumbnails designed for Dibimbing.',
+    footer: 'Social media · Print design',
+    preview: 'image',
+    image: '/projects/dibimbing/abigail.webp',
   },
 ]
 

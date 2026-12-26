@@ -10,7 +10,8 @@ import { ContactFrame } from './components/ContactFrame'
 import { CursorGlow } from './components/CursorGlow'
 import { DotGrid } from './components/DotGrid'
 import { CaseStudyPage } from './pages/CaseStudyPage'
-import { works } from './data/portfolio'
+import { BrandGallery } from './components/BrandGallery'
+import { brandGallerySlug, works } from './data/portfolio'
 
 function getSlugFromHash() {
   const match = window.location.hash.match(/^#case-study\/([a-z0-9-]+)$/i)
@@ -47,7 +48,9 @@ export default function App() {
       <CursorGlow />
       {activeWork ? (
         <main>
-          <CaseStudyPage work={activeWork} onBack={closeCaseStudy} />
+          {activeWork.slug === brandGallerySlug
+            ? <BrandGallery work={activeWork} onBack={closeCaseStudy} />
+            : <CaseStudyPage work={activeWork} onBack={closeCaseStudy} />}
         </main>
       ) : (
         <>

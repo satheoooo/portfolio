@@ -2,14 +2,12 @@ import { useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { works, type WorkItem } from '../data/portfolio'
+import { brandGallerySlug, works, type WorkItem } from '../data/portfolio'
 import { SectionHeading } from './Primitives'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
-import { BrandGallery, brandTitle } from './BrandGallery'
-
-const filters = ['All Works', ...new Set(works.map(work => work.type)), brandTitle]
+const filters = ['All Works', ...new Set(works.map(work => work.type))]
 
 function Preview({ work }: { work: WorkItem }) {
   const badge = (work.mockupUrl || work.url) ? (
@@ -152,10 +150,10 @@ export function SelectedWorks({ onOpenCaseStudy }: { onOpenCaseStudy?: (slug: st
                   <button
                     type="button"
                     className="work-journal-btn"
-                    aria-label={`Read journal for ${work.title}`}
+                    aria-label={work.slug === brandGallerySlug ? 'View Dibimbing gallery' : `Read journal for ${work.title}`}
                     onClick={() => onOpenCaseStudy(work.slug!)}
                   >
-                    Read Journal →
+                    {work.slug === brandGallerySlug ? 'View Gallery' : 'Read Journal'} →
                   </button>
                 )}
               </div>
@@ -163,7 +161,6 @@ export function SelectedWorks({ onOpenCaseStudy }: { onOpenCaseStudy?: (slug: st
           </article>
         ))}
       </div>
-      {(filter === 'All Works' || filter === brandTitle) && <BrandGallery />}
     </section>
   )
 }
