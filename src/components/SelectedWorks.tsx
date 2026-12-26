@@ -129,7 +129,7 @@ export function SelectedWorks({ onOpenCaseStudy }: { onOpenCaseStudy?: (slug: st
             key={work.title}
           >
             <Preview work={work} />
-            <p className="card-kicker">{work.client} / {work.type}</p>
+            <p className="card-kicker">{work.client}{work.type !== work.title && ` / ${work.type}`}</p>
             <h3>{work.title}</h3>
             <div className="metric-row">{work.metric.map(metric => <span key={metric}>{metric}</span>)}</div>
             <p className="work-description">{work.description}</p>
@@ -150,7 +150,7 @@ export function SelectedWorks({ onOpenCaseStudy }: { onOpenCaseStudy?: (slug: st
                   <button
                     type="button"
                     className="work-journal-btn"
-                    aria-label={work.slug === brandGallerySlug ? 'View Dibimbing gallery' : `Read journal for ${work.title}`}
+                    aria-label={work.slug === brandGallerySlug ? `View ${work.title} gallery` : `Read journal for ${work.title}`}
                     onClick={() => onOpenCaseStudy(work.slug!)}
                   >
                     {work.slug === brandGallerySlug ? 'View Gallery' : 'Read Journal'} →

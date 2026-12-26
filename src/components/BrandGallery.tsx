@@ -3,7 +3,7 @@ import { ThemeToggle } from './Primitives'
 import type { WorkItem } from '../data/portfolio'
 import './BrandGallery.css'
 
-const collection = {
+const galleries = {
   Feeds: {
     art: [['business-feed', 'Business analyst, intelligence and development roles'], ['supply-feed', 'Car manufacturing costs in China'], ['finance-feed', 'Finance Series free class schedule']],
     copy: ['Editorial covers introduce business roles, manufacturing costs and finance classes.', 'Give each post a clear starting question or headline.', 'Introduce career topics and class announcements in the Dibimbing feed.'],
@@ -16,25 +16,13 @@ const collection = {
     art: [['abigail', 'Abigail and Ilham on receiving a job offer'], ['tiara', 'Tiara and Ilham on moving from agribusiness to data analysis'], ['kurnia', 'Kurnia and Ilham on engineering and mentoring']],
     copy: ['Podcast covers pair guest portraits with a headline drawn from each conversation.', 'Give viewers a reason to choose an episode at thumbnail size.', 'Distinguish individual stories while keeping the series recognizable on YouTube.'],
   },
-  'Mockup Design': {
-    art: [['finance-feed', 'Finance Series ATM concept — feed layout'], ['finance-story', 'Finance Series ATM concept — story layout'], ['banner', 'Bootcamp standing banner — flat print layout']],
-    copy: ['The Finance Series uses an ATM screen to frame its schedule. A standing banner brings bootcamp information into a tall print layout.', 'Fit class details to each surface while keeping the next step visible.', 'Show how Dibimbing presents its course information across social and print formats.'],
-  },
-}
-const allArt = Object.values(collection).flatMap(group => group.art)
-const galleries = {
-  'All artwork': {
-    art: allArt.filter(([id], i) => allArt.findIndex(([other]) => other === id) === i),
-    copy: ['A selection of social and print artwork for Dibimbing.', 'Introduce class topics, speakers and alumni stories in a format suited to each channel.', 'Connect course announcements and career content through a consistent visual identity.'],
-  },
-  ...collection,
 }
 type Category = keyof typeof galleries
 const wrap = (position: number, count: number) => ((position % count) + count) % count
 
 export function BrandGallery({ work, onBack }: { work: WorkItem; onBack: () => void }) {
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }) }, [])
-  const [category, setCategory] = useState<Category>('All artwork')
+  const [category, setCategory] = useState<Category>('Feeds')
   const [position, setPosition] = useState(0)
   const dialog = useRef<HTMLDialogElement>(null)
   const stage = useRef<HTMLDivElement>(null)
@@ -80,7 +68,7 @@ export function BrandGallery({ work, onBack }: { work: WorkItem; onBack: () => v
     </div>
     <header className="cs-hero">
       <p className="cs-kicker">{work.client}</p>
-      <h1>{work.type}</h1>
+      <h1>{work.title}</h1>
       <p className="cs-subtitle">{work.description}</p>
     </header>
     <section className="brand-gallery panel" aria-label="Artwork gallery">
