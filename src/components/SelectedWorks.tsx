@@ -7,7 +7,9 @@ import { SectionHeading } from './Primitives'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
-const filters = ['All Works', ...new Set(works.map(work => work.type))]
+import { BrandGallery, brandTitle } from './BrandGallery'
+
+const filters = ['All Works', ...new Set(works.map(work => work.type)), brandTitle]
 
 function Preview({ work }: { work: WorkItem }) {
   const badge = (work.mockupUrl || work.url) ? (
@@ -161,6 +163,7 @@ export function SelectedWorks({ onOpenCaseStudy }: { onOpenCaseStudy?: (slug: st
           </article>
         ))}
       </div>
+      {(filter === 'All Works' || filter === brandTitle) && <BrandGallery />}
     </section>
   )
 }
