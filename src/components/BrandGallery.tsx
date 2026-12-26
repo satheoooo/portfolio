@@ -30,6 +30,7 @@ export function BrandGallery({ work, onBack }: { work: WorkItem; onBack: () => v
   const drag = useRef<{ x: number; start: number; pitch: number } | null>(null)
   const target = useRef<number | null>(null)
   const cursor = useRef(0)
+  const feedPosition = useRef(0)
   useEffect(() => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let frame = 0
@@ -83,7 +84,14 @@ export function BrandGallery({ work, onBack }: { work: WorkItem; onBack: () => v
     </header>
     <section className="brand-gallery" aria-label="Artwork gallery">
       <div className="filters">{(Object.keys(galleries) as Category[]).map(name =>
-        <button key={name} aria-pressed={name === category} className={name === category ? 'active' : ''} onClick={() => { setCategory(name); target.current = null; cursor.current = 0; setPosition(0) }}>{name}</button>)}</div>
+        <button key={name} aria-pressed={name === category} className={name === category ? 'active' : ''} onClick={() => {
+          if (name === category) return
+          if (category === 'Feeds') feedPosition.current = cursor.current
+          cursor.current = name === 'Feeds' ? feedPosition.current : 0
+          target.current = null
+          setPosition(cursor.current)
+          setCategory(name)
+        }}>{name}</button>)}</div>
       <div className="brand-stage" data-format={category}
         ref={stage} tabIndex={0} role="region" aria-roledescription="carousel"
         aria-label={`${category} artwork. Use the left and right arrow keys to browse.`}

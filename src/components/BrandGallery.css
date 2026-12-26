@@ -12,6 +12,7 @@
   overflow: clip;
   touch-action: pan-y pinch-zoom;
 }
+.brand-stage[data-format="Feeds"] { --art-height: min(55svh, clamp(170px, 23vw, 380px)); }
 .brand-stage[data-format="Stories"] { --ratio: .5625; }
 .brand-stage[data-format="Thumbnails"] { --ratio: 1.777778; }
 .brand-stage button {
