@@ -69,7 +69,7 @@ export const works: readonly WorkItem[] = [
     type: 'Brand Design & Social Media',
     client: 'Dibimbing',
     title: 'Brand Design & Social Media',
-    metric: ['101 feed designs', '3 formats'],
+    metric: ['47 feed designs', '3 formats'],
     description: 'A selection of class announcements, editorial covers and podcast thumbnails designed for Dibimbing.',
     footer: 'Feeds · Stories · Thumbnails',
     preview: 'image',
