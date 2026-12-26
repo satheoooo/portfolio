@@ -1136,6 +1136,13 @@ a[href]:focus-visible {
   background: var(--panel);
 }
 
+.work-cover-img.company-cover-logo {
+  object-fit: contain;
+  padding: 12% 22%;
+  filter: brightness(0) invert(1);
+}
+.light .work-cover-img.company-cover-logo { filter: brightness(0); }
+
 .work-cover-img {
   width: 100%;
   height: 100%;

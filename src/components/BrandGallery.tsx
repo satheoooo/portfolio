@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { ThemeToggle } from './Primitives'
 import type { WorkItem } from '../data/portfolio'
+import feeds from '../data/brandFeeds.json'
 import './BrandGallery.css'
 
 const galleries = {
   Feeds: {
-    art: [['business-feed', 'Business analyst, intelligence and development roles'], ['supply-feed', 'Car manufacturing costs in China'], ['finance-feed', 'Finance Series free class schedule']],
-    copy: ['Editorial covers introduce business roles, manufacturing costs and finance classes.', 'Give each post a clear starting question or headline.', 'Introduce career topics and class announcements in the Dibimbing feed.'],
+    art: feeds,
+    copy: ['Editorial covers, carousel slides and infographics explore business, careers and working life.', 'Introduce each topic on the cover and develop it across the following slides.', 'Introduce career topics and class announcements in the Dibimbing feed.'],
   },
   Stories: {
     art: [['career-story', 'Explore new skills with three free classes'], ['data-story', 'Unlocking the Power of Data'], ['finance-story', 'Finance Series class schedule']],
@@ -29,8 +30,8 @@ export function BrandGallery({ work, onBack }: { work: WorkItem; onBack: () => v
   const drag = useRef<{ x: number; start: number; pitch: number } | null>(null)
   const target = useRef<number | null>(null)
   const cursor = useRef(0)
-  const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let frame = 0
     let last = performance.now()
     const tick = (now: number) => {
@@ -38,11 +39,11 @@ export function BrandGallery({ work, onBack }: { work: WorkItem; onBack: () => v
       last = now
       if (target.current !== null) {
         const delta = target.current - cursor.current
-        if (Math.abs(delta) < .002 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (Math.abs(delta) < .002 || reducedMotion.matches) {
           cursor.current = target.current
           target.current = null
         } else cursor.current += delta * (1 - Math.exp(-dt / 100))
-      } else if (playing && !drag.current && !dialog.current?.open && !stage.current?.matches(':focus-within, :hover')) {
+      } else if (!reducedMotion.matches && !drag.current && !dialog.current?.open && !stage.current?.matches(':focus-within, :hover')) {
         cursor.current += dt / 4200
       }
       setPosition(cursor.current)
@@ -50,7 +51,7 @@ export function BrandGallery({ work, onBack }: { work: WorkItem; onBack: () => v
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [playing])
+  }, [])
   const swiped = useRef(false)
   const { art, copy } = galleries[category]
   const index = wrap(Math.round(position), art.length)
@@ -68,7 +69,6 @@ export function BrandGallery({ work, onBack }: { work: WorkItem; onBack: () => v
   const [slug, title] = art[index]
   const src = (id: string) => `/projects/dibimbing/${id}.webp`
   const move = (delta: number) => {
-    setPlaying(false)
     target.current = Math.round(target.current ?? cursor.current) + delta
   }
   return <article className="case-study-page">
@@ -83,7 +83,7 @@ export function BrandGallery({ work, onBack }: { work: WorkItem; onBack: () => v
     </header>
     <section className="brand-gallery" aria-label="Artwork gallery">
       <div className="filters">{(Object.keys(galleries) as Category[]).map(name =>
-        <button key={name} aria-pressed={name === category} className={name === category ? 'active' : ''} onClick={() => { setCategory(name); setPlaying(false); target.current = null; cursor.current = 0; setPosition(0) }}>{name}</button>)}</div>
+        <button key={name} aria-pressed={name === category} className={name === category ? 'active' : ''} onClick={() => { setCategory(name); target.current = null; cursor.current = 0; setPosition(0) }}>{name}</button>)}</div>
       <div className="brand-stage" data-format={category}
         ref={stage} tabIndex={0} role="region" aria-roledescription="carousel"
         aria-label={`${category} artwork. Use the left and right arrow keys to browse.`}
@@ -126,7 +126,6 @@ export function BrandGallery({ work, onBack }: { work: WorkItem; onBack: () => v
             style={{ '--offset': offset, '--curve': (offset / radius) ** 2, '--angle': `${-offset / radius * 22}deg` } as CSSProperties}
             aria-label={`Enlarge ${label}`} onClick={() => {
               if (swiped.current) return
-              setPlaying(false)
               target.current = null
               cursor.current = tilePosition
               setPosition(tilePosition)

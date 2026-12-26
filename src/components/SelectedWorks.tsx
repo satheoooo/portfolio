@@ -25,7 +25,7 @@ function Preview({ work }: { work: WorkItem }) {
     return (
       <div className="work-preview image-preview">
         {badge}
-        <img className="work-cover-img" width="1600" height="900" src={work.image} alt={`${work.title} preview`} loading="lazy" />
+        <img className={work.slug === brandGallerySlug ? 'work-cover-img company-cover-logo' : 'work-cover-img'} width="1600" height="900" src={work.image} alt={work.slug === brandGallerySlug ? `${work.client} logo` : `${work.title} preview`} loading="lazy" />
       </div>
     )
   }
