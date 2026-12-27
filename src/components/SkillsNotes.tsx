@@ -8,40 +8,31 @@ import { SectionHeading } from './Primitives'
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 function CoverArt({ color }: Pick<SkillBook, 'color'>) {
+  const logo = '/Logo Satrio · Vektor.svg'
+
   return (
     <svg className="cover-art" viewBox="0 0 240 180" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round">
       {color === 'purple' && <>
-        <path d="M59 128V104Q59 88 75 88H126V53Q126 35 144 35H190M126 88H174Q190 88 190 104V128" stroke="#e1ccff" strokeWidth="3" />
-        <circle cx="59" cy="128" r="24" fill="#c8a5ff" />
-        <path d="M51 128H67M60 121L67 128L60 135" stroke="#492188" strokeWidth="4" />
-        <rect x="97" y="59" width="58" height="58" rx="10" transform="rotate(45 126 88)" fill="#faf6ff" />
-        <path d="M112 88H119Q126 88 126 81Q126 77 131 77H140M119 88Q126 88 126 95Q126 99 131 99H140M135 72L140 77L135 82M135 94L140 99L135 104" stroke="#703eda" strokeWidth="3.5" />
-        <circle cx="190" cy="35" r="25" fill="#ffce7c" />
-        <path d="M180 35L187 42L201 28" stroke="#492188" strokeWidth="5" />
-        <circle cx="190" cy="128" r="10" fill="#713fbd" stroke="#e1ccff" strokeWidth="3" />
+        <path d="M58 139H161A26 26 0 0 0 161 87H93A26 26 0 0 1 93 35H185" stroke="var(--print)" strokeWidth="18" />
+        <circle cx="58" cy="139" r="23" fill="currentColor" />
+        <path d="M52 129L68 139L52 149Z" fill="var(--cover)" />
+        <circle cx="127" cy="87" r="12" fill="var(--cover)" stroke="currentColor" strokeWidth="5" />
+        <g transform="rotate(7 185 35)">
+          <path d="M161 8H209Q213 8 213 12V50Q213 63 200 63H161Q157 63 157 59V12Q157 8 161 8" fill="#ffcd29" />
+          <path d="M173 35L182 44L198 26" stroke="#321859" strokeWidth="6" />
+        </g>
       </>}
       {color === 'blue' && <>
-        <path d="M50 25H187V134H50Z" stroke="#b3dcff" strokeWidth="2" />
-        <rect x="65" y="40" width="107" height="56" rx="5" fill="#d6efff" />
-        <circle cx="147" cy="56" r="9" fill="#5297ff" />
-        <path d="M65 90L98 57L137 96H71Q65 96 65 90" fill="#67dbff" />
-        <path d="M109 96L141 67L172 90Q172 96 166 96Z" fill="#5297ff" />
-        <path d="M68 113H113M126 113H139" stroke="#d6efff" strokeWidth="6" />
-        <path d="M45 20H55V30H45ZM182 20H192V30H182ZM45 129H55V139H45ZM182 129H192V139H182Z" fill="white" />
-        <path d="M161 101L222 130L193 137L183 165Z" fill="white" stroke="#143887" strokeWidth="3" />
+        <path d="M63 18H183V148H63Z" fill="#143887" stroke="#78ccff" strokeWidth="2" />
+        <image href={logo} x="73" y="29" width="100" height="108" />
+        <path d="M58 13H68V23H58ZM178 13H188V23H178ZM58 143H68V153H58ZM178 143H188V153H178Z" fill="currentColor" />
+        <path d="M2.2 1.8L16.2 9.4L9.4 11.4L6.4 17.8Z" transform="translate(158 102) scale(3.7)" fill="#ac73ff" stroke="white" strokeWidth="1.2" />
       </>}
       {color === 'green' && <>
-        <rect x="40" y="22" width="158" height="116" rx="12" fill="#073834" stroke="#89ebc9" strokeWidth="2" />
-        <g fill="#89ebc9">
-          <circle cx="56" cy="37" r="3" /><circle cx="67" cy="37" r="3" /><circle cx="78" cy="37" r="3" />
-        </g>
-        <g strokeWidth="6">
-          <path d="M59 62H81M59 113H70" stroke="#d5f87e" />
-          <path d="M94 62H129M77 96H97" stroke="#69dfbe" />
-          <path d="M77 79H109M122 79H157M110 96H123" stroke="#e1fff3" />
-        </g>
-        <rect x="133" y="93" width="83" height="60" rx="10" fill="#93f3cc" />
-        <path d="M158 114L148 123L158 132M191 114L201 123L191 132M179 109L170 137" stroke="#06483e" strokeWidth="5" />
+        <path d="M42 29H78M95 29H146M42 147H57M74 147H103" stroke="var(--print)" strokeWidth="7" opacity=".55" />
+        <path d="M69 63L40 88L69 113M189 63L218 88L189 113" stroke="var(--print)" strokeWidth="12" />
+        <image href={logo} x="86" y="57" width="57" height="62" />
+        <path d="M173 53L152 123" stroke="#c8f135" strokeWidth="11" />
       </>}
     </svg>
   )
