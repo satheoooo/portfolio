@@ -1,3 +1,5 @@
 node_modules/
 dist/
 *.tsbuildinfo
+PROMPT.md
+Satrio_Hero_Codex/

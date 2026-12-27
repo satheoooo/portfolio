@@ -2940,10 +2940,9 @@ a[href]:focus-visible {
   position: absolute;
   inset: 0 3% 1.5% 0;
   overflow: hidden;
-  background: linear-gradient(155deg,
-    color-mix(in srgb, var(--cover) 87%, var(--print)),
-    var(--cover) 48%,
-    color-mix(in srgb, var(--cover) 78%, #0a0c24));
+  background: linear-gradient(165deg,
+    color-mix(in srgb, var(--cover) 46%, #090729),
+    var(--cover) 36%, var(--print) 66%);
   color: var(--ink);
   border-radius: inherit;
   text-align: left;
@@ -2959,12 +2958,14 @@ a[href]:focus-visible {
 }
 
 .book-title {
+  position: relative;
+  z-index: 1;
   display: block;
-  padding: 14% 5% 0 15%;
-  font-size: 14.5cqi;
+  padding: 12% 4% 0 14%;
+  font-size: 16cqi;
   font-weight: 650;
-  letter-spacing: -.035em;
-  line-height: 1.06;
+  letter-spacing: -.04em;
+  line-height: 1;
   text-wrap: balance;
 }
 
@@ -2977,9 +2978,9 @@ a[href]:focus-visible {
 
 .cover-art {
   position: absolute;
+  inset: 0;
   width: 100%;
-  bottom: 2%;
-  left: 0;
+  height: 100%;
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

@@ -8,31 +8,47 @@ import { SectionHeading } from './Primitives'
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 function CoverArt({ color }: Pick<SkillBook, 'color'>) {
-  const logo = '/Logo Satrio · Vektor.svg'
-
   return (
-    <svg className="cover-art" viewBox="0 0 240 180" aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round">
+    <svg className="cover-art" viewBox="0 0 240 325" preserveAspectRatio="none" aria-hidden="true">
       {color === 'purple' && <>
-        <path d="M58 139H161A26 26 0 0 0 161 87H93A26 26 0 0 1 93 35H185" stroke="var(--print)" strokeWidth="18" />
-        <circle cx="58" cy="139" r="23" fill="currentColor" />
-        <path d="M52 129L68 139L52 149Z" fill="var(--cover)" />
-        <circle cx="127" cy="87" r="12" fill="var(--cover)" stroke="currentColor" strokeWidth="5" />
-        <g transform="rotate(7 185 35)">
-          <path d="M161 8H209Q213 8 213 12V50Q213 63 200 63H161Q157 63 157 59V12Q157 8 161 8" fill="#ffcd29" />
-          <path d="M173 35L182 44L198 26" stroke="#321859" strokeWidth="6" />
-        </g>
+        <circle cx="172" cy="170" r="43" fill="#ffcc91" />
+        <path d="M0 196L97 155L195 196L240 177V325H0Z" fill="#8350d3" />
+        <path d="M0 145L150 207V325H0Z" fill="#4c279e" />
+        <path d="M104 228L240 172V325H104Z" fill="#9360e5" />
+        <path d="M206 182L184 191L30 331H122V291C122 247 174 226 174 270V331H206Z" fill="#301560" />
+        {Array.from({ length: 9 }, (_, step) => (
+          <g key={step} transform={`translate(${160 - step * 22} ${163 + step * 20})`}>
+            <path d="M0 0L46 19L24 28L-22 9Z" fill="#f4dbff" />
+            <path d="M-22 9L24 28V39L-22 20Z" fill="#ac78f5" />
+          </g>
+        ))}
+        <path d="M241 256L73 326H241Z" fill="#1d0f45" />
       </>}
       {color === 'blue' && <>
-        <path d="M63 18H183V148H63Z" fill="#143887" stroke="#78ccff" strokeWidth="2" />
-        <image href={logo} x="73" y="29" width="100" height="108" />
-        <path d="M58 13H68V23H58ZM178 13H188V23H178ZM58 143H68V153H58ZM178 143H188V153H178Z" fill="currentColor" />
-        <path d="M2.2 1.8L16.2 9.4L9.4 11.4L6.4 17.8Z" transform="translate(158 102) scale(3.7)" fill="#ac73ff" stroke="white" strokeWidth="1.2" />
+        <circle cx="79" cy="176" r="43" fill="#dcf7ff" />
+        <path d="M0 149C75 252 178 208 240 126V325H0Z" fill="#258cf8" />
+        <path d="M0 218C110 145 134 285 240 183V325H0Z" fill="#143cbc" />
+        <path d="M0 262C130 262 110 157 240 157V325H0Z" fill="#67e2ff" />
+        <path d="M0 293C167 293 105 177 240 157C175 185 183 318 0 325Z" fill="#2098fc" />
+        <path d="M0 325C164 309 149 180 240 157V325Z" fill="#122482" />
+        <path d="M0 325C132 325 149 252 240 263V325Z" fill="#0b1652" />
+        <g stroke="currentColor" strokeWidth="2" fill="currentColor">
+          <path d="M0 262C130 262 110 157 240 157M54 272.5L186 146.5" fill="none" />
+          <circle cx="54" cy="272.5" r="4" /><circle cx="186" cy="146.5" r="4" />
+          <rect x="114" y="203.5" width="12" height="12" fill="#1653d7" />
+        </g>
       </>}
       {color === 'green' && <>
-        <path d="M42 29H78M95 29H146M42 147H57M74 147H103" stroke="var(--print)" strokeWidth="7" opacity=".55" />
-        <path d="M69 63L40 88L69 113M189 63L218 88L189 113" stroke="var(--print)" strokeWidth="12" />
-        <image href={logo} x="86" y="57" width="57" height="62" />
-        <path d="M173 53L152 123" stroke="#c8f135" strokeWidth="11" />
+        <circle cx="155" cy="142" r="43" fill="#d4fa7b" />
+        <path d="M0 234L98 136L150 188L240 94V325H0Z" fill="#2bbf94" />
+        <path d="M98 136L150 188L12 326H-10Z" fill="#118470" />
+        <path d="M240 94L86 248L164 326H240Z" fill="#0a564e" />
+        <path d="M240 94L165 248L240 325Z" fill="#08373c" />
+        <path d="M0 122L126 248L48 326H0Z" fill="#88f4bf" />
+        <path d="M0 122L62 248L0 310Z" fill="#185e55" />
+        <path d="M0 310L62 248H126L48 326H0Z" fill="#052f35" />
+        <path d="M240 181L96 325H161L240 246Z" fill="#63e7ac" />
+        <path d="M240 246L161 325H240Z" fill="#06252e" />
       </>}
     </svg>
   )
