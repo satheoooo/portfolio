@@ -8,6 +8,7 @@ import { journals, type Block, type FigureBlock } from '../data/journal'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
+const KunciKaryaDemo = lazy(() => import('../components/KunciKaryaDemo'))
 const LensaHireDemo = lazy(() => import('../components/LensaHireDemo'))
 
 function LiveIcon() {
@@ -292,6 +293,24 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
             <summary>Walkthrough in text</summary>
             <p>A designer searches for full-time roles in Jakarta, opens a UI/UX listing and applies with a saved résumé. A confirmation lets them know the application is awaiting review.</p>
             <p>The recruiter opens the position and filters for applications waiting for review. An admin switches between direct and recommended applicants. Back in the applicant portal, the designer can check progress using the same status labels the recruiter sees.</p>
+          </details>
+        </section>
+      )}
+
+      {work.slug === 'kunci-karya' && (
+        <section className="cs-chapter" aria-labelledby="walkthrough-title">
+          <span className="cs-chapter-num">06 / PROTOTYPE WALKTHROUGH</span>
+          <h2 id="walkthrough-title">One link, from preview to download.</h2>
+          <p>Follow a photo through a simulated client handoff in 30 seconds, with English narration and captions.</p>
+          <div className="cs-demo kk-demo">
+            <Suspense fallback="Loading walkthrough…">
+              <KunciKaryaDemo />
+            </Suspense>
+          </div>
+          <details className="cs-demo-summary">
+            <summary>Walkthrough in text</summary>
+            <p>A freelancer uploads a photo, enables the watermark and sets the balance to Rp2.500.000. The client opens a single link to review the photo without an account and can leave a revision note.</p>
+            <p>After approval, the client chooses QRIS or a virtual account. The prototype simulates payment confirmation and unlocks the original photo at the same link.</p>
           </details>
         </section>
       )}

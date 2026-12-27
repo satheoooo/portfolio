@@ -1,4 +1,4 @@
-import { Player } from '@remotion/player'
+import DemoPlayer from './DemoPlayer'
 import { AbsoluteFill, Easing, Html5Audio, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion'
 import './LensaHireDemo.css'
 
@@ -242,17 +242,5 @@ export function Walkthrough() {
 }
 
 export default function LensaHireDemo() {
-  return (
-    <Player
-      component={Walkthrough}
-      durationInFrames={duration * 30}
-      compositionWidth={1440}
-      compositionHeight={810}
-      fps={30}
-      controls
-      showPosterWhenUnplayed
-      renderPoster={() => <span className="cs-demo-play" aria-hidden="true">▶</span>}
-      style={{ width: '100%', borderRadius: 12, overflow: 'hidden' }}
-    />
-  )
+  return <DemoPlayer film={Walkthrough} duration={duration} />
 }

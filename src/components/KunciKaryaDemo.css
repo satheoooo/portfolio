@@ -1,0 +1,61 @@
+.kk-demo .cs-demo-play { background: #c8f135; color: #101210; border-color: #101210; }
+.kk-film {
+  overflow: hidden;
+  color: #101210;
+  font: 650 42px/1.15 Inter, sans-serif;
+  letter-spacing: -.04em;
+}
+
+.kk-stage {
+  position: absolute;
+  inset: 0 0 100px;
+  display: grid;
+  place-items: center;
+}
+
+.kk-title {
+  color: white;
+  text-align: center;
+  font-size: 148px;
+  font-weight: 850;
+  letter-spacing: -.075em;
+}
+
+.kk-title span {
+  display: block;
+  color: #c8f135;
+  font-size: 76px;
+  letter-spacing: -.055em;
+}
+
+.kk-panel, .kk-preview {
+  position: relative;
+  background: white;
+  border-radius: 40px;
+  box-shadow: 0 26px 84px #1924091a;
+}
+
+.kk-preview { width: 812px; height: 540px; overflow: hidden; }
+.kk-methods { position: relative; overflow: hidden; height: 152px; margin: 28px 0; }
+.kk-selection { position: absolute; inset: 3px 397px 5px 5px; border: 7px solid #c8f135; border-radius: 35px; }
+.kk-panel { width: 910px; padding: 60px; }
+.kk-row { display: flex; justify-content: space-between; align-items: center; margin-top: 45px; }
+.kk-drop { border: 4px dashed #cbd0c4; border-radius: 24px; padding: 84px 0; text-align: center; }
+.kk-toggle { position: relative; width: 112px; height: 63px; border-radius: 45px; }
+.kk-toggle span { position: absolute; top: 6px; width: 51px; height: 51px; background: black; border-radius: 50%; }
+.kk-file { position: absolute; padding: 42px 24px; background: #c8f135; border-radius: 16px; rotate: -9deg; }
+.kk-input { margin: 25px 0 42px; padding: 26px; height: 120px; background: #f6f7f2; border-radius: 24px; font-size: 56px; }
+.kk-action { background: #101210; color: white; text-align: center; padding: 26px 44px; border-radius: 60px; }
+.kk-paid { font-size: 64px; background: #c8f135; padding: 22px; border-radius: 20px; }
+.kk-brand { position: absolute; top: 32px; left: 44px; font-size: 34px; letter-spacing: -.06em; }
+.kk-caption {
+  position: absolute;
+  top: 648px;
+  align-self: center;
+  background: #101210;
+  color: white;
+  padding: 12px 26px;
+  border-radius: 16px;
+  font-size: 48px;
+  letter-spacing: -.03em;
+}
