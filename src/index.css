@@ -1130,18 +1130,30 @@ a[href]:focus-visible {
   color: #78ccff;
 }
 
-.work-preview.image-preview {
+.work-preview.image-preview,
+.work-preview.feed-preview {
   aspect-ratio: 16 / 9;
   height: auto;
   background: var(--panel);
 }
 
-.work-cover-img.company-cover-logo {
-  object-fit: contain;
-  padding: 12% 22%;
-  filter: brightness(0) invert(1);
+.work-preview.feed-preview {
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--highlight);
 }
-.light .work-cover-img.company-cover-logo { filter: brightness(0); }
+
+.feed-preview img {
+  width: 31%;
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+}
+
+.feed-preview img:first-child { transform: rotate(-8deg) translate(6%, 4%); }
+.feed-preview img:nth-child(2) { z-index: 1; transform: translateY(-5%); }
+.feed-preview img:last-child { transform: rotate(8deg) translate(-6%, 4%); }
 
 .work-cover-img {
   width: 100%;

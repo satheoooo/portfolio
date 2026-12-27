@@ -10,6 +10,15 @@ gsap.registerPlugin(ScrollTrigger, useGSAP)
 const filters = ['All Works', ...new Set(works.map(work => work.type))]
 
 function Preview({ work }: { work: WorkItem }) {
+  if (work.slug === brandGallerySlug) {
+    return (
+      <div className="work-preview feed-preview" role="img" aria-label="Dibimbing feed covers about business roles, food waste and green businesses">
+        {['business-feed', 'feeds/onigiri-stickers-cover', 'feeds/green-business-cover-2'].map(cover => (
+          <img key={cover} src={`/projects/dibimbing/${cover}.webp`} width="1080" height="1350" loading="lazy" alt="" />
+        ))}
+      </div>
+    )
+  }
   const badge = (work.mockupUrl || work.url) ? (
     <a
       className="preview-arrow preview-link"
@@ -25,7 +34,7 @@ function Preview({ work }: { work: WorkItem }) {
     return (
       <div className="work-preview image-preview">
         {badge}
-        <img className={work.slug === brandGallerySlug ? 'work-cover-img company-cover-logo' : 'work-cover-img'} width="1600" height="900" src={work.image} alt={work.slug === brandGallerySlug ? `${work.client} logo` : `${work.title} preview`} loading="lazy" />
+        <img className="work-cover-img" width="1600" height="900" src={work.image} alt={`${work.title} preview`} loading="lazy" />
       </div>
     )
   }
