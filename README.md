@@ -4,6 +4,10 @@ A responsive, design-led portfolio built with React and TypeScript. It brings to
 
 **[Live portfolio ↗](https://portofolio.satriolehandika.workers.dev/)** · [LinkedIn](https://www.linkedin.com/in/satrio-lehandika-putra-727a70313/) · [GitHub profile](https://github.com/satheoooo)
 
+![Live portfolio homepage — dark theme](docs/screenshots/portfolio-home.jpg)
+
+*Current live portfolio homepage, captured from the public site.*
+
 ## Selected work
 
 | Project | Focus | Explore |
