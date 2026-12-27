@@ -116,7 +116,13 @@ export const skillBooks: SkillBook[] = [
     title: 'Front-end',
     color: 'green',
     description: 'I build interactive prototypes to test how a design works in the browser. For KunciKarya, I built a client portal that takes a photo from preview to download.',
-    skills: ['AI-assisted design & prototyping'],
+    skills: [
+      'Responsive layouts',
+      'Reusable React components',
+      'UI state management',
+      'Animations & microinteractions',
+      'AI-assisted design & prototyping',
+    ],
     tools: ['React', 'TypeScript', 'Tailwind CSS', 'HTML', 'CSS', 'JavaScript', 'Git', 'GitHub'],
   },
 ]
