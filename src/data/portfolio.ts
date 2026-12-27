@@ -87,8 +87,35 @@ export const experience = [
   ['ICT Department Intern', 'PT Indonesia AirAsia', 'APR – JUL 2023', '30+ workstation reimaging and deployment tasks plus cross-department ICT support.', 'green'],
 ] as const
 
-export const skillCards = [
-  ['Product & delivery', 'User research · Product discovery\nRoadmaps · Stakeholder management\nRequirement gathering · Agile fundamentals', 'purple'],
-  ['UI/UX & systems', 'User flows · Wireframing\nPrototyping · Information architecture\nUsability testing · Figma · FigJam', 'blue'],
-  ['Front-end', 'React · TypeScript · Tailwind CSS\nHTML · CSS · JavaScript · Git & GitHub\nAI-assisted design & prototyping', 'green'],
-] as const
+export interface SkillBook {
+  title: string
+  color: 'purple' | 'blue' | 'green'
+  description: string
+  skills: string[]
+  softSkills?: string[]
+  tools?: string[]
+}
+
+export const skillBooks: SkillBook[] = [
+  {
+    title: 'Product & Delivery',
+    color: 'purple',
+    description: 'I turn research into a plan the team can follow. At Satu Cakrawala, I broke down four campus services into a backlog for a team of 12.',
+    skills: ['User research', 'Product discovery', 'Roadmaps', 'Requirement gathering', 'Agile fundamentals'],
+    softSkills: ['Stakeholder management'],
+  },
+  {
+    title: 'UI/UX & Systems',
+    color: 'blue',
+    description: 'I map how people move through a product, then test the flow with prototypes. At Seeds Finance, I used reusable components to keep 30+ mobile screens consistent.',
+    skills: ['User flows', 'Wireframing', 'Prototyping', 'Information architecture', 'Usability testing'],
+    tools: ['Figma', 'FigJam'],
+  },
+  {
+    title: 'Front-end',
+    color: 'green',
+    description: 'I build interactive prototypes to test how a design works in the browser. For KunciKarya, I built a client portal that takes a photo from preview to download.',
+    skills: ['AI-assisted design & prototyping'],
+    tools: ['React', 'TypeScript', 'Tailwind CSS', 'HTML', 'CSS', 'JavaScript', 'Git', 'GitHub'],
+  },
+]
