@@ -1,64 +1,74 @@
-# Portfolio · Satrio Lehandika Putra
+# Satrio Lehandika Putra — Portfolio
 
-Portfolio satu halaman React 19 + TypeScript, dibangun dengan Vite 7 dan Tailwind CSS v4. Implementasi mengikuti frame Figma `Satrio Lehandika Putra · Portfolio 2026` (node `2:2`): floating navigation, hero editor-frame, company marquee, tiga studi kasus, design-system lab, experience, skills, contact.
+A responsive, design-led portfolio built with React and TypeScript. It brings together UI/UX case studies, frontend prototypes, product management work, and an interactive design-system playground.
 
-## Jalankan lokal
+**[Live portfolio ↗](https://portofolio.satriolehandika.workers.dev/)** · [LinkedIn](https://www.linkedin.com/in/satrio-lehandika-putra-727a70313/) · [GitHub profile](https://github.com/satheoooo)
 
-Butuh Node.js 20.19+ atau 22.12+.
+## Selected work
 
-```sh
+| Project | Focus | Explore |
+| --- | --- | --- |
+| **LensaHire** | Role-based recruitment workflows, web/mobile UI and reusable design system | [Case study ↗](https://portofolio.satriolehandika.workers.dev/#case-study/lensahire) |
+| **Satu Cakrawala** | Cross-functional product planning and campus service coordination | [Case study ↗](https://portofolio.satriolehandika.workers.dev/#case-study/satu-cakrawala) |
+| **KunciKarya** | React frontend prototype for creative freelancers; simulated payment and file delivery | [Case study ↗](https://portofolio.satriolehandika.workers.dev/#case-study/kunci-karya) · [Source](https://github.com/satheoooo/kunci-karya) |
+| **Dibimbing** | Brand design, editorial feeds, social stories and thumbnails | [Selected work ↗](https://portofolio.satriolehandika.workers.dev/#case-study/dibimbing) |
+
+| LensaHire | KunciKarya |
+| :---: | :---: |
+| ![LensaHire project cover](public/projects/lensahire-cover.png) | ![KunciKarya project cover](public/projects/kuncikarya-cover.webp) |
+
+## Engineering highlights
+
+- Responsive layout with light and dark themes, floating navigation, an editor-inspired hero, and keyboard-friendly controls.
+- Hash-based case-study navigation, a category-filtered selected-work gallery, and a media gallery for brand work.
+- Interactive design-system lab with button variants, copyable color tokens, and motion exploration.
+- GSAP and Remotion for interaction and product walkthroughs; reduced-motion preferences are respected by the hero/reveal animations.
+- Structured content and case studies stored separately from reusable UI components.
+
+## Stack
+
+| Area | Technology |
+| --- | --- |
+| UI | React 19, TypeScript |
+| Styling | Tailwind CSS v4, CSS design tokens |
+| Motion | GSAP, Remotion Player |
+| Build | Vite 7, TypeScript compiler |
+
+## Run locally
+
+Use Node.js 20.19+ or 22.12+ and npm.
+
+```bash
+git clone https://github.com/satheoooo/portfolio.git
+cd portfolio
 npm install
 npm run dev
 ```
 
-Vite menampilkan URL lokal, biasanya `http://localhost:5173`.
+Open the local URL shown by Vite (usually `http://localhost:5173`).
 
-## Build dan preview production
-
-```sh
-npm run build
-npm run preview
+```bash
+npm run build   # TypeScript check and production bundle to dist/
+npm run preview # Preview the production build
 ```
 
-Build menghasilkan situs statis di `dist/`. `npm run build` menjalankan pemeriksaan TypeScript (`tsc -b`) sebelum Vite membangun aset.
-
-## Struktur source
+## Project structure
 
 ```text
 src/
-  App.tsx                      komposisi halaman dan GSAP scroll reveals
-  index.css                    token visual, layout responsif, reduced motion
-  data/portfolio.ts            konten portofolio, pengalaman, skills, URL sosial
-  data/journal.ts              konten detail studi kasus
-  pages/CaseStudyPage.tsx      halaman detail studi kasus
-  components/
-    FloatingNav.tsx             navigasi jangkar
-    HeroFrame.tsx               hero, foto profil, tombol CV
-    CompanyMarquee.tsx          daftar organisasi dengan kontrol pause
-    SelectedWorks.tsx           kartu studi kasus dan filter kategori
-    DesignSystemLab.tsx         eksplorasi state, warna, kurva motion
-    ExperienceGrid.tsx          pengalaman dan pendidikan
-    SkillsNotes.tsx              kelompok kemampuan dan catatan
-    ContactFrame.tsx             email, LinkedIn, Behance, GitHub
-    CursorGlow.tsx               efek pointer
-    DotGrid.tsx                  latar titik interaktif
+  App.tsx                 Page composition and case-study routing
+  components/             Reusable UI, navigation, gallery and motion
+  data/portfolio.ts       Profile, work, experience and skills
+  data/journal.ts          Case-study content
+  pages/CaseStudyPage.tsx Case-study layout
+  index.css               Design tokens, responsive layout, reduced motion
 public/
-  Foto Satrio Lehandika Putra.svg
-  Logo Satrio · Vektor.svg
-  SATRIO_LEHANDIKA_PUTRA_CV_2026_NEW.pdf
+  projects/               Case-study media and project assets
+  logos/                  Organisation logos
 ```
 
-## Konten & aset
+Update profile and work entries in `src/data/portfolio.ts` and case-study details in `src/data/journal.ts`. The profile photo, logo and downloadable CV are local assets in `public/`.
 
-Perbarui tautan profil dan ringkasan studi kasus di `src/data/portfolio.ts`; detail studi kasus ada di `src/data/journal.ts`. Foto/logo adalah SVG lokal di `public/`; CV lokal tersedia untuk unduhan. Gambar proyek tersimpan di `public/projects/`.
+## Accessibility and responsive design
 
-## Aksesibilitas
-
-- Navigasi berbasis tautan jangkar dan filter menggunakan tombol keyboard-native.
-- Marquee memiliki tombol pause/play serta berhenti saat `prefers-reduced-motion: reduce`.
-- Animasi GSAP hero/reveal dilewati untuk reduced motion.
-- Uji responsif di lebar desktop, tablet, dan ponsel sebelum deployment.
-
-## Catatan implementasi
-
-Ukuran Figma 1440px menjadi acuan komposisi desktop; CSS mengubah tata letak pada breakpoint 900px dan 560px. Konten tetap mengalir, tinggi halaman tidak dikunci. Logo organisasi sebagian besar memakai aset di `public/logos/`; Satu Cakrawala ditampilkan sebagai teks.
+The desktop composition is based on a 1440px Figma frame, with responsive CSS adapting layout at smaller widths. Native links and buttons support keyboard navigation, the marquee includes a pause/play control, and GSAP respects `prefers-reduced-motion`. Verify desktop, tablet and mobile layouts before publishing a design change.
