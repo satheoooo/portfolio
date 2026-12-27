@@ -9,52 +9,53 @@ gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 function BookArt({ color }: Pick<SkillBook, 'color'>) {
   return (
-    <svg className="book-art" viewBox="0 0 240 180" aria-hidden="true" fill="currentColor">
-      {color === 'purple' && <>
-        <circle cx="65" cy="44" r="33" fill="#ffba86" />
-        {Array.from({ length: 11 }, (_, i) => (
-          <path key={i} transform={`translate(${-26 + i * 9} ${135 - i * 12})`}
-            d="M0 40 84 0 168 40 84 80Z" fill={i === 10 ? 'currentColor' : 'var(--cover)'} stroke="currentColor" strokeWidth="1.8" />
-        ))}
-      </>}
-      {color === 'blue' && <g transform="translate(0 20)">
-        <path d="M0 80A80 80 0 0 1 80 0V80H160A80 80 0 0 1 80 160H0Z" />
-        <circle cx="120" cy="40" r="40" fill="var(--ink)" />
-        <path d="M160 0A80 80 0 0 1 240 80H160ZM160 160A80 80 0 0 1 240 80V160Z" fill="#68d8ff" />
-        <path d="M80 80A80 80 0 0 1 0 160V80ZM100 40Q120 40 120 20Q120 40 140 40Q120 40 120 60Q120 40 100 40" fill="var(--cover)" />
-        {Array.from({ length: 7 }, (_, i) => (
-          <circle key={i} cx="240" cy="160" r={10 + i * 10} fill="none" stroke="var(--cover)" strokeWidth="2" />
-        ))}
+    <svg className="book-art" viewBox="0 0 240 180" aria-hidden="true" fill="none" strokeLinejoin="round">
+      {color === 'purple' && <g stroke="currentColor" strokeWidth="2">
+        <path d="M0 137H46Q57 137 57 126V59Q57 47 69 47H116M125 91H181Q193 91 193 103V125Q193 137 205 137H240" strokeDasharray="5 4" />
+        <path d="M57 112V92H127V47H169" strokeWidth="4" />
+        <rect x="34" y="109" width="46" height="46" rx="10" fill="#422079" />
+        <rect x="34" y="104" width="46" height="46" rx="10" fill="#c39aff" stroke="#361969" />
+        <path d="M49 116L68 127L49 138Z" fill="#391b70" stroke="none" />
+        <g transform="rotate(-7 126 92)" stroke="#331967">
+          <rect x="79" y="60" width="94" height="71" rx="9" fill="#351769" />
+          <rect x="79" y="54" width="94" height="71" rx="9" fill="#f4ebff" />
+          <path d="M79 72H173" />
+          <path strokeWidth="5" strokeLinecap="round" d="M110 88H156M110 107H141" />
+          <path stroke="#8347e9" strokeWidth="3" d="M90 87L94 91L102 83M90 106L94 110L102 102" />
+        </g>
+        <circle cx="183" cy="44" r="26" fill="#38136e" stroke="none" />
+        <circle cx="183" cy="39" r="26" fill="#ffcb64" stroke="#331967" />
+        <path d="M171 39L179 47L195 30" stroke="#331967" strokeWidth="6" />
       </g>}
-      {color === 'green' && <>
-        <circle cx="76" cy="52" r="35" fill="#deef78" />
-        {Array.from({ length: 22 }, (_, i) => (
-          <path key={i} transform={`translate(0 ${i * 6})`}
-            d={`M-8 68 C62 ${-40 + i * 7} 100 ${174 - i * 6} 164 64 S236 18 262 44 V220 H-8Z`}
-            fill="var(--cover)" stroke="currentColor" strokeWidth="1.6" />
-        ))}
+      {color === 'blue' && <>
+        <path d="M0 34H240M0 135H240M50 0V180M189 0V180" stroke="currentColor" strokeDasharray="4 4" opacity=".55" />
+        <rect x="50" y="34" width="139" height="101" fill="#10388f" stroke="currentColor" strokeWidth="2" />
+        <path d="M50 115C107 115 110 49 189 49V135H50Z" fill="#50dcff" />
+        <path d="M50 115C107 115 110 49 189 49M50 115H107M189 49H110" stroke="white" strokeWidth="2" />
+        <g fill="white" stroke="#1044a5" strokeWidth="1.5">
+          <circle cx="107" cy="115" r="5" /><circle cx="110" cy="49" r="5" />
+          <path d="M44 28H56V40H44ZM183 28H195V40H183ZM44 129H56V141H44ZM183 129H195V141H183Z" />
+        </g>
+        <path d="M149 87L210 116L180 123L168 153Z" fill="#112563" stroke="#112563" strokeWidth="5" />
+        <path d="M145 81L206 110L176 117L164 147Z" fill="#fff" stroke="#112563" strokeWidth="3" />
       </>}
+      {color === 'green' && <g strokeWidth="2">
+        <path d="M0 58H240M0 119H240M83 0V180M172 0V180" stroke="currentColor" strokeDasharray="4 4" opacity=".55" />
+        <g transform="rotate(-7 120 91)" stroke="#052d27">
+          <rect x="47" y="36" width="155" height="112" rx="10" fill="#26c792" />
+          <rect x="40" y="28" width="155" height="112" rx="10" fill="#0a3735" stroke="#a2f6ce" />
+          <path d="M40 53H195" stroke="#a2f6ce" />
+          <g fill="#a2f6ce" stroke="none">
+            <circle cx="55" cy="41" r="3.5" /><circle cx="67" cy="41" r="3.5" /><circle cx="79" cy="41" r="3.5" />
+          </g>
+          <path d="M91 78L70 94L91 110M138 78L159 94L138 110" stroke="#e4fff3" strokeWidth="9" />
+          <path d="M123 69L106 119" stroke="#71efbf" strokeWidth="9" />
+        </g>
+        <rect x="146" y="112" width="70" height="43" rx="7" fill="#dafa6e" stroke="#052d27" />
+        <path d="M158 124L170 134L158 144M179 144H201" stroke="#052d27" strokeWidth="4" />
+      </g>}
     </svg>
   )
-}
-
-function ToolMark({ name }: { name: string }) {
-  if (name === 'Figma') return (
-    <svg width="16" height="20" viewBox="0 0 20 30" aria-hidden="true">
-      <path fill="#f24e1e" d="M5 0h5v10H5A5 5 0 0 1 5 0" />
-      <path fill="#ff7262" d="M10 0h5a5 5 0 0 1 0 10h-5Z" />
-      <path fill="#a259ff" d="M5 10h5v10H5a5 5 0 0 1 0-10" />
-      <circle fill="#1abcfe" cx="15" cy="15" r="5" />
-      <path fill="#0acf83" d="M5 20h5v5a5 5 0 1 1-5-5" />
-    </svg>
-  )
-  if (name === 'React') return (
-    <svg width="20" height="20" viewBox="-12 -12 24 24" fill="none" stroke="var(--blue)" aria-hidden="true">
-      <circle r="1.6" fill="var(--blue)" />
-      {[0, 60, 120].map(angle => <ellipse key={angle} rx="11" ry="4" transform={`rotate(${angle})`} />)}
-    </svg>
-  )
-  return null
 }
 
 function Book({ book }: { book: SkillBook }) {
@@ -94,10 +95,15 @@ function Book({ book }: { book: SkillBook }) {
               <h4>Soft Skills</h4>
               <ul>{softSkills.map(skill => <li key={skill}>{skill}</li>)}</ul>
             </>}
-            {tools && <>
-              <h4>Tools &amp; Tech Stack</h4>
-              <ul className="book-tools">{tools.map(tool => <li key={tool}><ToolMark name={tool} />{tool}</li>)}</ul>
-            </>}
+            <h4>Tools &amp; Tech Stack</h4>
+            <ul className="book-tools">
+              {tools.map(tool => (
+                <li key={tool}>
+                  <img src={`/logos/tools/${tool.toLowerCase().replaceAll(' ', '-')}.svg`} width="20" height="20" alt="" />
+                  {tool}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </dialog>

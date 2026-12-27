@@ -2972,11 +2972,13 @@ a[href]:focus-visible {
   display: block;
   width: 100%;
   color: var(--print);
+  background: radial-gradient(circle, color-mix(in srgb, currentColor 36%, transparent) 1px, transparent 1.2px) center / 6.25% 8.333%;
 }
 
 .book-cover .book-art {
   position: absolute;
   bottom: 0;
+  mask-image: linear-gradient(transparent, black 8%);
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -3068,11 +3070,9 @@ html:has(.book-dialog[open][data-gutter]) { scrollbar-gutter: stable; }
 .book-intro p { margin-bottom: 20px; text-wrap: pretty; color: var(--body); }
 
 .book-intro .book-art {
-  --cover: var(--paper);
-  --ink: var(--text);
   color: inherit;
   width: min(100%, 270px);
-  margin: auto auto 0;
+  margin: auto auto 24px;
 }
 
 .book-intro::after {
@@ -3085,7 +3085,7 @@ html:has(.book-dialog[open][data-gutter]) { scrollbar-gutter: stable; }
 }
 
 .book-details {
-  padding: 68px 10% 48px;
+  padding: 56px 9% 32px;
   color: var(--body);
   border-radius: 5% 4px 4px 3%;
 }
@@ -3098,20 +3098,32 @@ html:has(.book-dialog[open][data-gutter]) { scrollbar-gutter: stable; }
   margin-bottom: 12px;
 }
 
-.book-details ul + h4 { margin-top: 32px; }
+.book-details ul + h4 { margin-top: 22px; }
 
 .book-details li {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 0;
+  padding: 7px 0;
   border-bottom: 1px solid var(--line);
 }
 
 .book-tools {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 16px;
+}
+
+.book-tools li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+.book-tools img {
+  flex: none;
+  height: 20px;
+  object-fit: contain;
+}
+
+.dark .book-tools img:is([src$="/framer.svg"], [src$="/github.svg"], [src$="/maze.svg"]) {
+  filter: invert(1);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -3129,6 +3141,10 @@ html:has(.book-dialog[open][data-gutter]) { scrollbar-gutter: stable; }
   .book-intro .book-art { width: min(100%, 168px); }
   .book-intro::after { display: none; }
   .book-details { padding: 28px 24px; border-top: 1px solid var(--line); border-radius: 0; }
+}
+
+@media (max-width: 360px) {
+  .book-tools { column-gap: 8px; font-size: 14px; }
 }
 
 .working-note {

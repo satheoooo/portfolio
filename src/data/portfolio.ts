@@ -93,7 +93,7 @@ export interface SkillBook {
   description: string
   skills: string[]
   softSkills?: string[]
-  tools?: string[]
+  tools: string[]
 }
 
 export const skillBooks: SkillBook[] = [
@@ -103,13 +103,14 @@ export const skillBooks: SkillBook[] = [
     description: 'I turn research into a plan the team can follow. At Satu Cakrawala, I broke down four campus services into a backlog for a team of 12.',
     skills: ['User research', 'Product discovery', 'Roadmaps', 'Requirement gathering', 'Agile fundamentals'],
     softSkills: ['Stakeholder management'],
+    tools: ['Trello', 'Jira', 'Google Workspace'],
   },
   {
     title: 'UI/UX & Systems',
     color: 'blue',
     description: 'I map how people move through a product, then test the flow with prototypes. At Seeds Finance, I used reusable components to keep 30+ mobile screens consistent.',
     skills: ['User flows', 'Wireframing', 'Prototyping', 'Information architecture', 'Usability testing'],
-    tools: ['Figma', 'FigJam'],
+    tools: ['Figma', 'FigJam', 'Notion', 'Framer', 'Maze'],
   },
   {
     title: 'Front-end',
