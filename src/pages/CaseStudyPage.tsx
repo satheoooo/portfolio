@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { ThemeToggle } from '../components/Primitives'
+import { ActionArrow, ThemeToggle } from '../components/Primitives'
 import type { WorkItem } from '../data/portfolio'
 import { journals, type Block, type FigureBlock } from '../data/journal'
 
@@ -48,7 +48,7 @@ function LiveSite({ url }: { url: string }) {
       <div className="cs-live-bar">
         <span>{url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
         <a href={url} target="_blank" rel="noreferrer">
-          Buka di tab baru ↗
+          Buka di tab baru <ActionArrow />
         </a>
       </div>
       <iframe src={url} title={`Live site ${url}`} loading="lazy" referrerPolicy="no-referrer" />
@@ -191,7 +191,7 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
       <article className="case-study-page">
         <div className="cs-topbar">
           <button type="button" className="cs-back-btn" onClick={onBack}>
-            ← Back to Selected Works
+            <ActionArrow direction="left" /> Back to Selected Works
           </button>
           <ThemeToggle />
         </div>
@@ -223,7 +223,7 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
     >
       <div className="cs-topbar">
         <button type="button" className="cs-back-btn" onClick={onBack}>
-          ← Back to Selected Works
+          <ActionArrow direction="left" /> Back to Selected Works
         </button>
         <ThemeToggle />
         <div className="cs-topbar-actions">
@@ -231,14 +231,14 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
             <a className="cs-icon-btn live" href={work.mockupUrl ?? work.url} target="_blank" rel="noreferrer">
               <LiveIcon />
               <span>{work.mockupUrl ? 'Open Mockup' : 'Live Product'}</span>
-              <span aria-hidden="true">↗</span>
+              <ActionArrow />
             </a>
           )}
           {work.figmaUrl && (
             <a className="cs-icon-btn figma" href={work.figmaUrl} target="_blank" rel="noreferrer" aria-label="Open the Figma file">
               <FigmaIcon />
               <span>Figma</span>
-              <span aria-hidden="true">↗</span>
+              <ActionArrow />
             </a>
           )}
         </div>
@@ -322,17 +322,17 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
           {(work.mockupUrl || work.url) && (
             <a className="primary-button cs-action-btn" href={work.mockupUrl ?? work.url} target="_blank" rel="noreferrer">
               <LiveIcon />
-              <span>{work.mockupUrl ? 'Open Mockup' : 'Live Product'} ↗</span>
+              <span>{work.mockupUrl ? 'Open Mockup' : 'Live Product'} <ActionArrow /></span>
             </a>
           )}
           {work.figmaUrl && (
             <a className="secondary-button cs-action-btn" href={work.figmaUrl} target="_blank" rel="noreferrer">
               <FigmaIcon size={11} />
-              <span>Figma Design ↗</span>
+              <span>Figma Design <ActionArrow /></span>
             </a>
           )}
           <button type="button" className="secondary-button" onClick={onBack}>
-            ← Back to Portfolio
+            <ActionArrow direction="left" /> Back to Portfolio
           </button>
         </div>
       </footer>

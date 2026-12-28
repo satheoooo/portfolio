@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { SectionHeading } from './Primitives'
+import { ActionArrow, SectionHeading } from './Primitives'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
@@ -59,7 +59,7 @@ export function DesignSystemLab() {
       <div className="component-sheet">
         <header>
           <span>Portfolio / UI kit</span>
-          <a href="https://styles.refero.design/style/5fd3b3b4-02ab-456a-87aa-e4395636b671" target="_blank" rel="noreferrer">Figma style reference ↗</a>
+          <a href="https://styles.refero.design/style/5fd3b3b4-02ab-456a-87aa-e4395636b671" target="_blank" rel="noreferrer">Figma style reference <ActionArrow /></a>
         </header>
         <div className="lab-grid">
           <article className="lab-card">
@@ -75,7 +75,7 @@ export function DesignSystemLab() {
                   aria-pressed={state === 'default'}
                   onClick={() => setState('default')}
                 >
-                  Continue ↗
+                  Continue <ActionArrow />
                 </button>
                 <span className="state-name">Default</span>
               </div>
@@ -87,7 +87,7 @@ export function DesignSystemLab() {
                   aria-pressed={state === 'hover'}
                   onClick={() => setState('hover')}
                 >
-                  Continue ↗
+                  Continue <ActionArrow />
                 </button>
                 <span className="state-name">Hover</span>
               </div>
@@ -99,7 +99,7 @@ export function DesignSystemLab() {
                   aria-pressed={state === 'disabled'}
                   onClick={() => setState('disabled')}
                 >
-                  Continue ↗
+                  Continue <ActionArrow />
                 </button>
                 <span className="state-name">Disabled</span>
               </div>
@@ -136,7 +136,7 @@ export function DesignSystemLab() {
               <button type="button" className="depth-toggle" aria-controls="depth-demo" aria-pressed={exploded} onClick={() => setExploded(value => !value)}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" /></svg>
                 {exploded ? 'Assemble component' : 'Explore layers'}
-                <span aria-hidden="true">{exploded ? '↙' : '↗'}</span>
+                <span aria-hidden="true"><ActionArrow direction={exploded ? 'down-left' : 'up-right'} /></span>
               </button>
             </div>
             <div id="depth-demo" className={`depth-stage${exploded ? ' is-exploded' : ''}`}>
@@ -146,9 +146,9 @@ export function DesignSystemLab() {
                 <div className="depth-layer depth-foundation"><span>01 / FOUNDATION</span></div>
                 <div className="depth-layer depth-surface"><span>02 / SURFACE</span></div>
                 <div className="depth-layer depth-content">
-                  <div className="depth-mini-header"><i /> Workspace <span>↗</span></div>
+                  <div className="depth-mini-header"><i /> Workspace <span><ActionArrow /></span></div>
                   <div className="depth-mini-body"><i /><div><b /><b /><b /></div></div>
-                  <div className="depth-mini-footer"><span>Ready to build</span><i>→</i></div>
+                  <div className="depth-mini-footer"><span>Ready to build</span><i><ActionArrow /></i></div>
                 </div>
               </div>
               <dl className="depth-legend">

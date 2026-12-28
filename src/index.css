@@ -157,9 +157,16 @@ a[href]:focus-visible {
   backdrop-filter: blur(12px);
 }
 
+.action-arrow {
+  display: inline-block;
+  vertical-align: -0.125em;
+  flex: none;
+}
+
 .primary-button,
 .secondary-button {
   display: inline-flex;
+  gap: 4px;
   min-height: 44px;
   align-items: center;
   justify-content: center;
@@ -1418,6 +1425,7 @@ a[href]:focus-visible {
   position: relative;
   z-index: 1;
   display: inline-flex;
+  gap: 4px;
   align-items: center;
   min-height: 36px;
   color: var(--blue);
@@ -1453,6 +1461,10 @@ a[href]:focus-visible {
 }
 
 .work-journal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
   border: 1px solid #0d99ff55;
   background: #0d99ff1f;
   color: var(--blue);
@@ -2522,7 +2534,7 @@ a[href]:focus-visible {
   inline-size: min(100%, 232px);
   transition: background-color 180ms ease, border-color 180ms ease;
 }
-.depth-toggle svg { width: 18px; height: 18px; flex: none; }
+.depth-toggle > svg { width: 18px; height: 18px; flex: none; }
 .depth-toggle > span { margin-left: auto; }
 @media (max-width: 960px) {
   .depth-card {
@@ -3126,6 +3138,7 @@ html:has(.book-dialog[open][data-gutter]) { scrollbar-gutter: stable; }
   object-fit: contain;
 }
 
+.dark .contact-actions img,
 .dark .book-tools img:is([src$="/framer.svg"], [src$="/github.svg"], [src$="/maze.svg"]) {
   filter: invert(1);
 }
@@ -3236,9 +3249,16 @@ html:has(.book-dialog[open][data-gutter]) { scrollbar-gutter: stable; }
   margin-top: 22px;
 }
 
+.contact-actions > a > :first-child {
+  flex: none;
+  margin-right: 3px;
+}
+
 .contact-actions > a:not(.primary-button) {
   display: inline-flex;
+  gap: 4px;
   align-items: center;
+  justify-content: center;
   min-height: 44px;
   padding: 0 16px;
   border-radius: 999px;
@@ -3474,6 +3494,17 @@ html:has(.book-dialog[open][data-gutter]) { scrollbar-gutter: stable; }
 
   .contact-panel {
     padding: 24px;
+  }
+}
+
+@media (max-width: 680px) {
+  .contact-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-panel .contact-actions > a {
+    padding-inline: 6px;
   }
 }
 

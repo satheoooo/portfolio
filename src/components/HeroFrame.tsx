@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import { ActionArrow } from './Primitives'
 import { profile } from '../data/portfolio'
 import { motion } from '../data/heroMotion'
 import { playIntro } from './heroIntro'
@@ -76,8 +77,8 @@ export function HeroFrame() {
           <h1>Bridging Product Strategy, Scalable UI/UX, and Front-End <em>Execution.</em></h1>
           <p className="hero-bio">Hi, I'm <strong>Satrio Lehandika Putra</strong>, {shortBio}</p>
           <div className="hero-actions">
-            <a className="primary-button" href="#works">Explore Selected Works ↘</a>
-            <a className="secondary-button" href={profile.cv} download="SATRIO_LEHANDIKA_PUTRA_CV_2026_NEW.pdf">Download CV (PDF) ↓</a>
+            <a className="primary-button" href="#works">Explore Selected Works <ActionArrow direction="down-right" /></a>
+            <a className="secondary-button" href={profile.cv} download="SATRIO_LEHANDIKA_PUTRA_CV_2026_NEW.pdf">Download CV (PDF) <ActionArrow direction="down" /></a>
             {!playing && <a className="collaborator stakeholder" href="#works">
               <svg className="cursor-arrow" width="17" height="19" viewBox="0 0 18 20" fill="none" aria-hidden="true">
                 <path d="M2.2 1.8L16.2 9.4L9.4 11.4L6.4 17.8L2.2 1.8Z" fill="#0ae448" stroke="#ffffff" strokeWidth="1.5" strokeLinejoin="round" />

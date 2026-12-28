@@ -3,7 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { brandGallerySlug, works, type WorkItem } from '../data/portfolio'
-import { SectionHeading } from './Primitives'
+import { ActionArrow, SectionHeading } from './Primitives'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
@@ -27,7 +27,7 @@ function Preview({ work }: { work: WorkItem }) {
       rel="noreferrer"
       aria-label={`Open ${work.title}`}
     >
-      {work.mockupUrl ? 'Mockup' : 'Live'} ↗
+      {work.mockupUrl ? 'Mockup' : 'Live'} <ActionArrow />
     </a>
   ) : null
   if (work.preview === 'image' && work.image) {
@@ -147,12 +147,12 @@ export function SelectedWorks({ onOpenCaseStudy }: { onOpenCaseStudy?: (slug: st
               <div className="work-footer-links">
                 {(work.mockupUrl || work.url) && (
                   <a className="work-live-link" href={work.mockupUrl ?? work.url} target="_blank" rel="noreferrer">
-                    {work.mockupUrl ? 'Mockup' : 'Live'} ↗
+                    {work.mockupUrl ? 'Mockup' : 'Live'} <ActionArrow />
                   </a>
                 )}
                 {work.figmaUrl && (
                   <a className="work-live-link figma" href={work.figmaUrl} target="_blank" rel="noreferrer">
-                    Figma ↗
+                    Figma <ActionArrow />
                   </a>
                 )}
                 {work.slug && onOpenCaseStudy && (
@@ -162,7 +162,7 @@ export function SelectedWorks({ onOpenCaseStudy }: { onOpenCaseStudy?: (slug: st
                     aria-label={work.slug === brandGallerySlug ? `View ${work.title} gallery` : `Read journal for ${work.title}`}
                     onClick={() => onOpenCaseStudy(work.slug!)}
                   >
-                    {work.slug === brandGallerySlug ? 'View Gallery' : 'Read Journal'} →
+                    {work.slug === brandGallerySlug ? 'View Gallery' : 'Read Journal'} <ActionArrow />
                   </button>
                 )}
               </div>

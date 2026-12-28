@@ -1,6 +1,16 @@
 import { useState, type MouseEvent, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
 
+const arrowAngles = { 'up-right': 0, 'down-right': 90, down: 135, 'down-left': 180, left: 225 }
+
+export function ActionArrow({ direction = 'up-right' }: { direction?: keyof typeof arrowAngles }) {
+  return (
+    <svg className="action-arrow" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+      <path transform={`rotate(${arrowAngles[direction]} 8 8)`} d="M3.5 12.5l9-9m-9 0h9v9" />
+    </svg>
+  )
+}
+
 export function SectionHeading({ index, label, title, description, meta }: { index: string; label: string; title: string; description?: string; meta?: string }) {
   return <header className="section-heading">
     <div>

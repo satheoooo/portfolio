@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { ThemeToggle } from './Primitives'
+import { ActionArrow, ThemeToggle } from './Primitives'
 import type { WorkItem } from '../data/portfolio'
 import feeds from '../data/brandFeeds.json'
 import './BrandGallery.css'
@@ -91,7 +91,7 @@ export function BrandGallery({ work, onBack }: { work: WorkItem; onBack: () => v
   }
   return <article className="case-study-page">
     <div className="cs-topbar">
-      <button className="cs-back-btn" onClick={onBack}>← Back to Selected Works</button>
+      <button className="cs-back-btn" onClick={onBack}><ActionArrow direction="left" /> Back to Selected Works</button>
       <ThemeToggle />
     </div>
     <header className="cs-hero">
