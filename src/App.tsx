@@ -1,4 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
+import Lenis from 'lenis'
+import 'lenis/dist/lenis.css'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { FloatingNav } from './components/FloatingNav'
 import { HeroFrame } from './components/HeroFrame'
 import { CompanyMarquee } from './components/CompanyMarquee'
@@ -27,6 +31,21 @@ export default function App() {
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
+
+  useEffect(() => {
+    const media = gsap.matchMedia()
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      const lenis = new Lenis({ anchors: { duration: 0.85 }, autoRaf: false })
+      const tick = (seconds: number) => lenis.raf(seconds * 1000)
+      lenis.on('scroll', ScrollTrigger.update)
+      gsap.ticker.add(tick)
+      return () => {
+        gsap.ticker.remove(tick)
+        lenis.destroy()
+      }
+    })
+    return () => media.revert()
+  }, [activeSlug])
 
   const activeWork = activeSlug ? works.find(w => w.slug === activeSlug) : undefined
 

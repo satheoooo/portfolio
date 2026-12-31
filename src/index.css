@@ -1083,6 +1083,7 @@ a[href]:focus-visible {
 
 .work-card {
   display: flex;
+  perspective: 1100px;
   flex-direction: column;
   min-width: 0;
   min-height: 440px;
@@ -1107,7 +1108,7 @@ a[href]:focus-visible {
   border-radius: 14px;
   margin-bottom: 16px;
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   flex: none;
 }
 
@@ -1401,6 +1402,20 @@ a[href]:focus-visible {
   padding: 5px 9px;
 }
 
+.work-description,
+.cs-subtitle,
+.cs-chapter > p,
+.cs-demo-summary p,
+.cs-stat-card p,
+.cs-roles p,
+.cs-spec-list dd,
+.cs-steps span,
+.brand-gallery dd {
+  text-align: justify;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
 .work-description {
   font-size: 15px;
   line-height: 1.55;
@@ -1456,6 +1471,7 @@ a[href]:focus-visible {
 
 .work-footer-links {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 10px;
 }
@@ -1481,7 +1497,6 @@ a[href]:focus-visible {
 
 /* Case Study Journal Page */
 .case-study-page {
-  --cs-measure: 68ch;
   --cs-rule: var(--tint);
   --cs-text: var(--body);
   --cs-dim: var(--muted);
@@ -1525,7 +1540,6 @@ a[href]:focus-visible {
 
 .case-study-page p {
   margin: 0 0 1.25em;
-  max-width: var(--cs-measure);
 }
 
 .case-study-page h1,
@@ -1583,6 +1597,7 @@ a[href]:focus-visible {
 
 .cs-topbar-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
@@ -1684,6 +1699,7 @@ a[href]:focus-visible {
 }
 
 .cs-hero .cs-figure {
+  perspective: 1400px;
   max-width: 1120px;
 }
 
@@ -1799,7 +1815,6 @@ a[href]:focus-visible {
 
 .cs-demo-summary {
   margin-top: 16px;
-  max-width: var(--cs-measure);
 }
 
 .cs-demo-summary summary {
@@ -1851,7 +1866,6 @@ a[href]:focus-visible {
   line-height: 1.75;
   color: var(--cs-text);
   margin: 0 0 var(--cs-gap-xl);
-  max-width: var(--cs-measure);
 }
 
 /* Data groups */
@@ -1999,7 +2013,6 @@ a[href]:focus-visible {
   font-size: 14px;
   line-height: 1.65;
   color: var(--cs-text);
-  max-width: 46ch;
 }
 
 /* Palette + specs */
@@ -2170,15 +2183,24 @@ a[href]:focus-visible {
     font-size: 17px;
   }
 
+  .cs-palette-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
   .cs-stat-grid,
   .cs-roles,
-  .cs-spec-list,
-  .cs-steps {
+  .cs-spec-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .cs-palette-row {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  :is(.cs-stat-grid, .cs-roles, .cs-spec-list) > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .cs-steps {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -3551,6 +3573,69 @@ html:has(.book-dialog[open][data-gutter]) { scrollbar-gutter: stable; }
 
   .contact-panel {
     padding: 20px;
+  }
+}
+
+/* Keep scroll translation separate from the existing hover, flip and reveal transforms. */
+@keyframes parallax {
+  from { translate: 0 var(--from-y); }
+  to { translate: 0 var(--to-y); }
+}
+
+@keyframes cover-parallax {
+  from { translate: 0 -5%; scale: 1.1; }
+  50% { translate: 0 0; scale: 1; }
+  to { translate: 0 5%; scale: 1.1; }
+}
+
+@supports (animation-timeline: view()) and (animation-range: exit-crossing) {
+  @media (prefers-reduced-motion: no-preference) {
+    .intro-canvas {
+      overflow: clip;
+      view-timeline: --intro-scroll block;
+    }
+
+    .dot-grid,
+    .portrait-column {
+      --from-y: 0px;
+      --to-y: 18%;
+      animation: parallax linear both;
+      animation-timeline: --intro-scroll;
+      animation-range: exit-crossing 0% exit-crossing 100%;
+    }
+
+    .portrait-column { --to-y: 56px; }
+
+    .work-cover-img {
+      animation: cover-parallax linear both;
+      animation-timeline: view();
+    }
+
+    .feed-preview img,
+    .depth-stage-grid,
+    .working-note {
+      --from-y: -12%;
+      --to-y: 12%;
+      animation: parallax linear both;
+      animation-timeline: view();
+    }
+
+    .feed-preview img:nth-child(2) {
+      --from-y: 8%;
+      --to-y: -8%;
+    }
+
+    .depth-stage { overflow: clip; }
+    .depth-stage-grid {
+      inset-block: -32px;
+      --from-y: -32px;
+      --to-y: 32px;
+    }
+
+    @media (max-width: 900px) {
+      .portrait-column { --to-y: 18px; }
+      .working-note { --from-y: -8px; --to-y: 8px; }
+    }
   }
 }
 

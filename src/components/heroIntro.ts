@@ -266,6 +266,7 @@ export function playIntro(root: HTMLElement, done: () => void) {
     for (const event of ['keydown', 'click', 'focusin', 'hashchange', 'resize']) {
       window.addEventListener(event, finish, options)
     }
+    window.addEventListener('scroll', finish, { passive: true, signal: events.signal })
     reduced.addEventListener('change', finish, options)
     document.fonts.addEventListener('loadingdone', () => { dirty = true }, options)
   } catch (error) {

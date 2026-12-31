@@ -27,7 +27,7 @@ function Preview({ work }: { work: WorkItem }) {
       rel="noreferrer"
       aria-label={`Open ${work.title}`}
     >
-      {work.mockupUrl ? 'Mockup' : 'Live'} <ActionArrow />
+      {work.mockupUrl ? 'Prototype' : 'Live'} <ActionArrow />
     </a>
   ) : null
   if (work.preview === 'image' && work.image) {
@@ -73,6 +73,20 @@ export function SelectedWorks({ onOpenCaseStudy }: { onOpenCaseStudy?: (slug: st
     ScrollTrigger.refresh()
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.utils.toArray<HTMLElement>('.work-card').forEach((card, index) => {
+        gsap.from(card.querySelector('.work-preview'), {
+          rotationX: -24,
+          rotationY: index % 2 ? -8 : 8,
+          scale: 0.9,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top bottom',
+            end: 'top 52%',
+            scrub: true,
+          },
+        })
+      })
       gsap.from('.works-grid', {
         y: 10, opacity: 0.5, duration: 0.28, ease: 'power2.out', clearProps: 'transform,opacity',
       })
@@ -147,7 +161,12 @@ export function SelectedWorks({ onOpenCaseStudy }: { onOpenCaseStudy?: (slug: st
               <div className="work-footer-links">
                 {(work.mockupUrl || work.url) && (
                   <a className="work-live-link" href={work.mockupUrl ?? work.url} target="_blank" rel="noreferrer">
-                    {work.mockupUrl ? 'Mockup' : 'Live'} <ActionArrow />
+                    {work.mockupUrl ? 'Prototype' : 'Live'} <ActionArrow />
+                  </a>
+                )}
+                {work.sourceUrl && (
+                  <a className="work-live-link" href={work.sourceUrl} target="_blank" rel="noreferrer">
+                    GitHub <ActionArrow />
                   </a>
                 )}
                 {work.figmaUrl && (
@@ -159,10 +178,10 @@ export function SelectedWorks({ onOpenCaseStudy }: { onOpenCaseStudy?: (slug: st
                   <button
                     type="button"
                     className="work-journal-btn"
-                    aria-label={work.slug === brandGallerySlug ? `View ${work.title} gallery` : `Read journal for ${work.title}`}
+                    aria-label={work.slug === brandGallerySlug ? `View ${work.title} gallery` : `Read case study for ${work.title}`}
                     onClick={() => onOpenCaseStudy(work.slug!)}
                   >
-                    {work.slug === brandGallerySlug ? 'View Gallery' : 'Read Journal'} <ActionArrow />
+                    {work.slug === brandGallerySlug ? 'View Gallery' : 'Case study'} <ActionArrow />
                   </button>
                 )}
               </div>

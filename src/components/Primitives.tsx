@@ -1,5 +1,6 @@
 import { useState, type MouseEvent, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
+import { profile, type WorkItem } from '../data/portfolio'
 
 const arrowAngles = { 'up-right': 0, 'down-right': 90, down: 135, 'down-left': 180, left: 225 }
 
@@ -20,6 +21,23 @@ export function SectionHeading({ index, label, title, description, meta }: { ind
     </div>
     {meta && <p className="section-meta">{meta}</p>}
   </header>
+}
+
+export function ProjectFooter({ work, onBack, children }: { work: WorkItem; onBack: () => void; children?: ReactNode }) {
+  return (
+    <footer className="cs-footer">
+      <h3>{work.invitation}</h3>
+      <div className="cs-cta-row">
+        <a className="primary-button" href={`mailto:${profile.email}`}>
+          Discuss a project <ActionArrow />
+        </a>
+        {children}
+        <button type="button" className="secondary-button" onClick={onBack}>
+          <ActionArrow direction="left" /> Back to Selected Works
+        </button>
+      </div>
+    </footer>
+  )
 }
 
 export function GlassPanel({ children, className = '' }: { children: ReactNode; className?: string }) {

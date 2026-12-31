@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
-import { ActionArrow, ThemeToggle } from '../components/Primitives'
+import { ActionArrow, ProjectFooter, ThemeToggle } from '../components/Primitives'
 import type { WorkItem } from '../data/portfolio'
 import { journals, type Block, type FigureBlock } from '../data/journal'
 
@@ -48,7 +48,7 @@ function LiveSite({ url }: { url: string }) {
       <div className="cs-live-bar">
         <span>{url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
         <a href={url} target="_blank" rel="noreferrer">
-          Buka di tab baru <ActionArrow />
+          Open in a new tab <ActionArrow />
         </a>
       </div>
       <iframe src={url} title={`Live site ${url}`} loading="lazy" referrerPolicy="no-referrer" />
@@ -172,6 +172,12 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.from('.cs-hero > *', { y: 18, autoAlpha: 0, duration: 0.5, stagger: 0.07, ease: 'power2.out', clearProps: 'all' })
+      if (journal?.cover) {
+        gsap.from('.cs-hero .cs-figure img', {
+          rotationX: -16, scale: 0.94,
+          duration: 0.85, delay: 0.18, ease: 'power3.out', clearProps: 'transform',
+        })
+      }
       gsap.utils.toArray<HTMLElement>('.cs-chapter').forEach(section => {
         gsap.from(section, {
           y: 22,
@@ -196,7 +202,7 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
           <ThemeToggle />
         </div>
         <header className="cs-hero">
-          <p className="cs-kicker">CASE STUDY JOURNAL / {work.client.toUpperCase()}</p>
+          <p className="cs-kicker">CASE STUDY / {work.client.toUpperCase()}</p>
           <h1>{work.title}</h1>
           <p className="cs-subtitle">{work.description}</p>
           {work.url && <LiveSite url={work.url} />}
@@ -230,7 +236,7 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
           {(work.mockupUrl || work.url) && (
             <a className="cs-icon-btn live" href={work.mockupUrl ?? work.url} target="_blank" rel="noreferrer">
               <LiveIcon />
-              <span>{work.mockupUrl ? 'Open Mockup' : 'Live Product'}</span>
+              <span>{work.mockupUrl ? 'Try prototype' : 'Visit site'}</span>
               <ActionArrow />
             </a>
           )}
@@ -246,7 +252,7 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
 
       <header className="cs-hero">
         <p className="cs-kicker">
-          CASE STUDY JOURNAL / {work.client.toUpperCase()} · {work.type.toUpperCase()}
+          CASE STUDY / {work.client.toUpperCase()} · {work.type.toUpperCase()}
         </p>
         <h1 id="cs-title">{journal.title}</h1>
         <p className="cs-subtitle">{journal.subtitle}</p>
@@ -273,8 +279,8 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
       {work.url && (
         <section className="cs-chapter">
           <span className="cs-chapter-num">06 / LIVE PRODUCT</span>
-          <h2>The product itself, not a mockup.</h2>
-          <p>The live LensaHire site, explorable directly inside this journal.</p>
+          <h2>Explore the live job board</h2>
+          <p>Open a listing to see how LensaHire presents the role, location and requirements before you apply.</p>
           <LiveSite url={work.url} />
         </section>
       )}
@@ -282,7 +288,7 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
       {work.slug === 'lensahire' && (
         <section className="cs-chapter" aria-labelledby="walkthrough-title">
           <span className="cs-chapter-num">07 / PROTOTYPE WALKTHROUGH</span>
-          <h2 id="walkthrough-title">From job search to candidate review.</h2>
+          <h2 id="walkthrough-title">From job search to candidate review</h2>
           <p>Follow a job application through the LensaHire prototype in 32 seconds. The video includes English narration and captions.</p>
           <div className="cs-demo">
             <Suspense fallback="Loading walkthrough…">
@@ -300,8 +306,8 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
       {work.slug === 'kunci-karya' && (
         <section className="cs-chapter" aria-labelledby="walkthrough-title">
           <span className="cs-chapter-num">06 / PROTOTYPE WALKTHROUGH</span>
-          <h2 id="walkthrough-title">One link, from preview to download.</h2>
-          <p>Follow a photo through a simulated client handoff in 30 seconds, with English narration and captions.</p>
+          <h2 id="walkthrough-title">From a watermarked photo to the original</h2>
+          <p>Watch a 30-second handoff with English narration and captions. To try it yourself, use sample files in the prototype. Checkout and file delivery are simulated.</p>
           <div className="cs-demo kk-demo">
             <Suspense fallback="Loading walkthrough…">
               <KunciKaryaDemo />
@@ -315,27 +321,25 @@ export function CaseStudyPage({ work, onBack }: { work: WorkItem; onBack: () => 
         </section>
       )}
 
-      <footer className="cs-footer">
-        <p className="cs-kicker">{work.mockupUrl ? 'EXPLORE THE MOCKUP' : 'EXPLORE THE PRODUCT'}</p>
-        <h3>{work.mockupUrl ? 'Explore the frontend mockup or open the design file.' : 'See the shipped product or open the design file.'}</h3>
-        <div className="cs-cta-row">
-          {(work.mockupUrl || work.url) && (
-            <a className="primary-button cs-action-btn" href={work.mockupUrl ?? work.url} target="_blank" rel="noreferrer">
-              <LiveIcon />
-              <span>{work.mockupUrl ? 'Open Mockup' : 'Live Product'} <ActionArrow /></span>
-            </a>
-          )}
-          {work.figmaUrl && (
-            <a className="secondary-button cs-action-btn" href={work.figmaUrl} target="_blank" rel="noreferrer">
-              <FigmaIcon size={11} />
-              <span>Figma Design <ActionArrow /></span>
-            </a>
-          )}
-          <button type="button" className="secondary-button" onClick={onBack}>
-            <ActionArrow direction="left" /> Back to Portfolio
-          </button>
-        </div>
-      </footer>
+      <ProjectFooter work={work} onBack={onBack}>
+        {(work.mockupUrl || work.url) && (
+          <a className="secondary-button cs-action-btn" href={work.mockupUrl ?? work.url} target="_blank" rel="noreferrer">
+            <LiveIcon />
+            <span>{work.mockupUrl ? 'Try prototype' : 'Visit site'} <ActionArrow /></span>
+          </a>
+        )}
+        {work.figmaUrl && (
+          <a className="secondary-button cs-action-btn" href={work.figmaUrl} target="_blank" rel="noreferrer">
+            <FigmaIcon size={11} />
+            <span>View in Figma <ActionArrow /></span>
+          </a>
+        )}
+        {work.sourceUrl && (
+          <a className="secondary-button cs-action-btn" href={work.sourceUrl} target="_blank" rel="noreferrer">
+            <span>View on GitHub <ActionArrow /></span>
+          </a>
+        )}
+      </ProjectFooter>
     </article>
   )
 }

@@ -124,7 +124,7 @@ function Book({ book }: { book: SkillBook }) {
           <CoverArt color={color} />
         </span>
       </button>
-      <dialog ref={dialog} className="book-dialog" aria-labelledby={`book-${color}`}
+      <dialog data-lenis-prevent="" ref={dialog} className="book-dialog" aria-labelledby={`book-${color}`}
         onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close() }}>
         <button className="book-close" type="button" onClick={() => dialog.current?.close()}>
           Close <span aria-hidden="true">×</span>

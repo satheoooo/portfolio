@@ -86,7 +86,7 @@ export function DotGrid() {
 
     const onMove = (event: PointerEvent) => {
       if (!interactive.matches) return
-      const bounds = intro.getBoundingClientRect()
+      const bounds = canvas.getBoundingClientRect()
       mouseX = event.clientX - bounds.left
       mouseY = event.clientY - bounds.top
       if (!rafId) rafId = requestAnimationFrame(render)

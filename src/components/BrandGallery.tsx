@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { ActionArrow, ThemeToggle } from './Primitives'
+import { ActionArrow, ProjectFooter, ThemeToggle } from './Primitives'
 import type { WorkItem } from '../data/portfolio'
 import feeds from '../data/brandFeeds.json'
 import './BrandGallery.css'
@@ -7,7 +7,11 @@ import './BrandGallery.css'
 const galleries = {
   Feeds: {
     art: feeds,
-    copy: ['Editorial covers, carousel slides and infographics explore business, careers and working life.', 'Introduce each topic on the cover and develop it across the following slides.', 'Introduce career topics and class announcements in the Dibimbing feed.'],
+    copy: [
+      'Career topics can feel abstract. I used familiar examples like onigiri stickers to introduce how businesses deal with food waste.',
+      'I gave the cover one question or topic, then used the next slides to walk readers through the example.',
+      'Open the onigiri series and compare the cover with the illustrations and explanations inside.',
+    ],
   },
   Stories: {
     art: [
@@ -18,7 +22,11 @@ const galleries = {
       ['finance-story', 'Finance Series class schedule'],
       ['registration-story', 'Finance Series registration reminder'],
     ],
-    copy: ['Vertical event posters bring the Career Fest, data and finance classes into a story format.', 'Make the topic and class details easy to scan on a phone.', 'Help viewers find the session and registration information.'],
+    copy: [
+      'Students choosing between free classes need to find the subject, date and registration details on a phone.',
+      'I adapted the Finance Series artwork for vertical screens. The class poster introduces the topic, the schedule compares sessions and the reminder focuses on registration.',
+      'Compare the audit class poster with the Finance Series schedule and the registration reminder.',
+    ],
   },
   Thumbnails: {
     art: [
@@ -32,7 +40,11 @@ const galleries = {
       ['career-classes', 'Career Fest free class lineup'],
       ['cloud-class', 'The role of a cloud engineer in building systems'],
     ],
-    copy: ['Podcast, workshop and class covers pair speakers with the topic of each recording.', 'Make the subject easy to recognize at thumbnail size.', 'Help viewers choose between career conversations, partner workshops and educational sessions.'],
+    copy: [
+      'A viewer browsing career interviews needs to recognize the guest and understand what the conversation covers at a small size.',
+      'I paired each portrait with a specific moment in the guest’s career. For Tiara, it was her move from agribusiness into data analysis.',
+      'Compare the interview covers with the partner workshops. The tax session leads with the topic, while the career interviews put the guests first.',
+    ],
   },
 }
 type Category = keyof typeof galleries
@@ -96,8 +108,8 @@ export function BrandGallery({ work, onBack }: { work: WorkItem; onBack: () => v
     </div>
     <header className="cs-hero">
       <p className="cs-kicker dibimbing-label">{work.client}</p>
-      <h1>{work.title}</h1>
-      <p className="cs-subtitle">{work.description}</p>
+      <h1>Helping students choose their next class at Dibimbing</h1>
+      <p className="cs-subtitle">As a graphic design intern, I turned course schedules and career interviews into artwork for different screens. Choose a format below and select any of the 62 designs for a closer look.</p>
     </header>
     <section className="brand-gallery" aria-label="Artwork gallery">
       <div className="filters">{(Object.keys(galleries) as Category[]).map(name =>
@@ -160,10 +172,11 @@ export function BrandGallery({ work, onBack }: { work: WorkItem; onBack: () => v
           </button>
         })}
       </div>
-      <dl>{['Overview', 'Objective', 'Purpose'].map((label, i) => <div key={label}><dt>{label}</dt><dd>{copy[i]}</dd></div>)}</dl>
-      <dialog ref={dialog} aria-label={title} onClick={e => { if (e.target === dialog.current) dialog.current.close() }}>
+      <dl>{['The brief', 'My approach', 'What to look for'].map((label, i) => <div key={label}><dt>{label}</dt><dd>{copy[i]}</dd></div>)}</dl>
+      <dialog data-lenis-prevent="" ref={dialog} aria-label={title} onClick={e => { if (e.target === dialog.current) dialog.current.close() }}>
         <button onClick={() => dialog.current?.close()}>Close ×</button><img src={src(slug)} loading="lazy" alt={title} /><p>{title}</p>
       </dialog>
     </section>
+    <ProjectFooter work={work} onBack={onBack} />
   </article>
 }

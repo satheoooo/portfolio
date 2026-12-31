@@ -26,7 +26,7 @@
 
 ## Overview
 
-This portfolio is a personal showcase of **Satrio Lehandika Putra's** work across UI/UX design, product management, frontend development and brand design. Its visual direction combines a design-workspace canvas with restrained glass surfaces, a floating navigation bar, and interactive motion.
+This portfolio is a personal showcase of **Satrio Lehandika Putra's** work across UI/UX design, product management, frontend development, desktop development and brand design. Its visual direction combines a design-workspace canvas with restrained glass surfaces, a floating navigation bar, and interactive motion.
 
 The website itself is a React application; the work featured within it spans different disciplines. The case studies identify the contribution and scope of each project.
 
@@ -34,11 +34,11 @@ The website itself is a React application; the work featured within it spans dif
 
 | Experience | What to explore |
 | --- | --- |
-| **Interactive introduction** | Editor-inspired hero with animated collaboration cursors and navigation shortcuts |
+| **Interactive introduction** | Editor-inspired hero with animated collaboration cursors, a portrait that flips to reveal a short bio and navigation shortcuts |
 | **Selected works** | Category filters and dedicated case studies with shareable hash-based routes |
 | **Brand gallery** | Feeds, stories and thumbnails grouped for easier browsing |
 | **Design playground** | Button state explorer, copyable color tokens and component anatomy |
-| **Motion** | GSAP transitions and Remotion-powered product walkthroughs |
+| **Motion** | Lenis smooths wheel scrolling, GSAP animates project covers and Remotion plays product walkthroughs |
 | **Responsive interface** | Light and dark themes, mobile navigation and reduced-motion handling |
 
 ## Selected work
@@ -48,6 +48,7 @@ The website itself is a React application; the work featured within it spans dif
 | **LensaHire · PT TOG Indonesia** | UI/UX design and design system: recruitment workflows and reusable Figma components (design, not application development) | [Case study ↗](https://portofolio.satriolehandika.workers.dev/#case-study/lensahire) |
 | **Satu Cakrawala** | Product management: cross-functional coordination, requirements and sprint planning | [Case study ↗](https://portofolio.satriolehandika.workers.dev/#case-study/satu-cakrawala) |
 | **KunciKarya** | Frontend development: React prototype with simulated payment and file delivery | [Case study ↗](https://portofolio.satriolehandika.workers.dev/#case-study/kunci-karya) · [Source](https://github.com/satheoooo/kunci-karya) |
+| **Calio** | Desktop companion for GNOME, Windows and macOS with media controls, a focus timer and system monitoring | [Case study ↗](https://portofolio.satriolehandika.workers.dev/#case-study/calio) · [Source](https://github.com/satheoooo/calio) |
 | **Dibimbing** | Brand design: editorial feeds, social stories and thumbnails | [Gallery ↗](https://portofolio.satriolehandika.workers.dev/#case-study/dibimbing) |
 
 | LensaHire | KunciKarya |
@@ -62,7 +63,7 @@ Images are existing portfolio assets; the homepage screenshot represents the sit
 | --- | --- |
 | User interface | React 19, TypeScript |
 | Styling | Tailwind CSS 4, CSS design tokens |
-| Motion | GSAP, Remotion Player |
+| Motion | GSAP ScrollTrigger, Lenis, CSS 3D, Remotion Player |
 | Tooling | Vite 7, npm, TypeScript compiler |
 
 ---

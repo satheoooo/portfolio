@@ -17,10 +17,12 @@ export interface WorkItem {
   metric: readonly string[]
   description: string
   footer: string
+  invitation: string
   preview: 'image' | 'dashboard' | 'assistant' | 'code' | 'posters'
   image?: string
   mockupUrl?: string
   url?: string
+  sourceUrl?: string
   figmaUrl?: string
 }
 
@@ -32,8 +34,9 @@ export const works: readonly WorkItem[] = [
     type: 'UI/UX & Design System',
     client: 'PT TOG Indonesia',
     title: 'LensaHire',
-    metric: ['3 user roles', 'Web & mobile', 'Goal of 80% less screening time'],
-    description: 'Recruiters had to piece together applications from several channels. I designed a shared hiring workflow so teams could review candidates in one place.',
+    metric: ['3 user roles', 'Web & mobile', '15+ components'],
+    description: 'Recruiters used to piece together applications from several channels. I designed a review queue that shows who needs a decision and gives applicants a way to track their progress.',
+    invitation: 'Need a clearer way to review applications or manage approvals?',
     footer: 'User research · Prototyping · Design system',
     preview: 'image',
     image: '/projects/lensahire-cover.png',
@@ -45,8 +48,9 @@ export const works: readonly WorkItem[] = [
     type: 'Product Management',
     client: 'Satu Cakrawala',
     title: 'Satu Cakrawala',
-    metric: ['Team of 12', '8 weeks', '100 active users'],
-    description: 'I led the team that brought campus services into one student account. Students could book rooms online and ask a WhatsApp assistant about assignments and academic policies.',
+    metric: ['Team of 12', '8 weeks', '100 initial users'],
+    description: 'I led a team of 12 that brought four campus services into one student account in eight weeks. Students can book a room online and ask for an assignment reminder over WhatsApp.',
+    invitation: 'Planning a first release with several teams and a tight deadline?',
     footer: 'Product requirements · Sprint planning',
     preview: 'image',
     image: '/projects/satu-cakrawala-cover.png',
@@ -57,7 +61,8 @@ export const works: readonly WorkItem[] = [
     client: 'University Project',
     title: 'KunciKarya',
     metric: ['SaaS prototype', 'React', 'TypeScript'],
-    description: 'I built a client portal prototype for creative professionals in Indonesia. They can share a watermarked preview and release the original files after the client pays.',
+    description: 'A photographer can share a watermarked preview and keep the original until payment. I built a React prototype that takes clients from revision notes to a simulated checkout, all through the same link.',
+    invitation: 'Want to test a client workflow before building the backend?',
     footer: 'Frontend prototype · Simulated payments',
     preview: 'image',
     image: '/projects/kuncikarya-cover.webp',
@@ -65,13 +70,27 @@ export const works: readonly WorkItem[] = [
     figmaUrl: 'https://www.figma.com/design/6k0LiR5pNJDu29frdynJE7',
   },
   {
+    slug: 'calio',
+    type: 'Desktop Development',
+    client: 'Personal Project',
+    title: 'Calio',
+    metric: ['GNOME', 'Windows', 'macOS'],
+    description: 'Change the music, check memory use or start a focus session while your work stays on screen. I built Calio around a small mascot that opens a desktop panel when you need it.',
+    invitation: 'Have an idea for a tool that belongs on the desktop?',
+    footer: 'GJS · Tauri · Rust · React',
+    preview: 'image',
+    image: '/projects/calio-cover.png',
+    sourceUrl: 'https://github.com/satheoooo/calio',
+  },
+  {
     slug: brandGallerySlug,
     type: 'Brand Design & Social Media',
     client: 'Dibimbing',
     title: 'Brand Design & Social Media',
-    metric: ['47 feed designs', '3 formats'],
-    description: 'A selection of class announcements, editorial covers and podcast thumbnails designed for Dibimbing.',
-    footer: 'Feeds · Stories · Thumbnails',
+    metric: ['47 feed designs', '6 stories', '9 thumbnails'],
+    description: 'For Dibimbing’s career programs, I turned class schedules into mobile stories and used guest portraits to help viewers pick a career interview.',
+    invitation: 'Launching a class or a new series for your audience?',
+    footer: 'Editorial design · Campaign artwork',
     preview: 'image',
     image: '/logos/dibimbing.webp',
   },

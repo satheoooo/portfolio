@@ -27,27 +27,26 @@ export type Journal = {
 
 export const journals: Record<string, Journal> = {
   lensahire: {
-    title: 'LensaHire: Integrated Outsourcing & Job Portal.',
-    subtitle:
-      'One recruitment ecosystem, three connected experiences — unifying the Admin Control Center, Company Portal, and Applicant Hub inside a single design system.',
-    meta: '3 user roles · Web + Mobile · Design system & live product',
+    title: 'LensaHire shows recruiters who’s waiting for review',
+    subtitle: 'I designed both sides of a job application. A job seeker in Jakarta can send a saved résumé from a phone and track the application. A recruiter can filter the queue by status and open the next résumé.',
+    meta: 'UI/UX · Web and mobile · 100+ pages of wireframes and mockups',
     cover: {
       src: '/projects/lensahire-cover.png',
       alt: 'LensaHire deck cover: Integrated Outsourcing & Job Portal',
-      caption: 'Project deck cover — three roles, one recruitment ecosystem.',
+      caption: 'LensaHire connects job seekers, hiring teams and the administrators at PT TOG Indonesia.',
     },
     chapters: [
       {
         num: '01 / THE CHALLENGE',
-        title: 'When a manual process becomes the bottleneck.',
-        lede: 'Applicant data spread across too many channels and a long screening process slowed every company down on the way to the right candidate. PT TOG Indonesia needed a single integrated control center.',
+        title: 'Give both sides a clear status',
+        lede: 'Recruiters had to collect applications from several channels before they could start screening. I used a shared status to confirm receipt for the applicant and flag a new résumé for the recruiter.',
         blocks: [
           {
             kind: 'stats',
             items: [
-              { label: 'MANUAL RECRUITMENT', value: '75%', bar: 75, text: 'Recruitment delays caused by manual flows that were never integrated.' },
-              { label: 'CANDIDATE SCREENING', value: '60%', bar: 60, text: 'Time spent on first-pass screening before a candidate reaches interview.' },
-              { label: 'OPPORTUNITY', value: '1', text: 'One control center connecting the internal team, partner companies, and applicants.' },
+              { label: 'USER ROLES', value: '3', text: 'Applicants, employers and administrators each have a different decision to make about the same job.' },
+              { label: 'DESIGN SCOPE', value: '100+', text: 'Pages of wireframes and detailed mockups cover job search, sign-in and candidate review.' },
+              { label: 'SHARED COMPONENTS', value: '15+', text: 'Reusable fields, controls and their interaction states keep the portals consistent.' },
             ],
           },
           {
@@ -56,7 +55,7 @@ export const journals: Record<string, Journal> = {
               {
                 src: '/projects/lensahire-live-jobs.png',
                 alt: 'Recommended job listings on LensaHire',
-                caption: 'Jobs page — cards with location, work type, and posting date.',
+                caption: 'Applicants can compare location, work type and posting date before opening a listing.',
               },
             ],
           },
@@ -64,23 +63,23 @@ export const journals: Record<string, Journal> = {
       },
       {
         num: '02 / SOLUTION ARCHITECTURE',
-        title: 'Three roles. One recruitment flow.',
-        lede: 'Instead of splitting into separate apps, the information architecture was designed so data flows cleanly between the internal operations team, partner companies, and job seekers.',
+        title: 'Follow a vacancy from approval to application',
+        lede: 'I mapped the work around a single vacancy. An administrator checks the company, a hiring team publishes the opening and a candidate applies. Each person sees the next action for their role.',
         blocks: [
           {
             kind: 'roles',
             items: [
-              { badge: 'ROLE 01 · INTERNAL', title: 'Admin Control', text: 'Where PT TOG Indonesia manages partners, company verification, job posts, and applicant data.' },
-              { badge: 'ROLE 02 · B2B', title: 'Company Portal', text: 'Where partner companies publish jobs, track applicant stats, and review candidates.' },
-              { badge: 'ROLE 03 · TALENT', title: 'Applicant Hub', text: 'Where candidates find 10,000+ verified jobs and apply fast from desktop or mobile.' },
+              { badge: 'ROLE 01 · INTERNAL', title: 'Admin Control', text: 'Administrators verify partner companies and review direct and recommended applicants.' },
+              { badge: 'ROLE 02 · B2B', title: 'Company Portal', text: 'Hiring teams post vacancies and filter the queue to find candidates awaiting review.' },
+              { badge: 'ROLE 03 · TALENT', title: 'Applicant Hub', text: 'Applicants search by role, apply with a saved résumé and return to check their status.' },
             ],
           },
         ],
       },
       {
         num: '03 / VISUAL FOUNDATION',
-        title: 'Consistency from foundation to interaction.',
-        lede: 'The visual identity was built on a decisive magenta palette, clean Poppins typography across desktop and mobile, a 4/8px spacing rhythm, and standardised component states.',
+        title: 'Make a familiar action easy to recognize',
+        lede: 'I built a shared Figma library for web and mobile. A missing field gets the same visual cue on a company profile as it does on an applicant’s sign-in form.',
         blocks: [
           {
             kind: 'palette',
@@ -105,8 +104,8 @@ export const journals: Record<string, Journal> = {
       },
       {
         num: '04 / KEY PRODUCT FLOWS',
-        title: 'Complex data simplified, onboarding without friction.',
-        lede: 'The Admin Control Center consolidates search and role-based navigation, while the company flow is reduced to three clear steps.',
+        title: 'Give each visitor the right starting point',
+        lede: 'A new partner needs to set up a company profile before posting a vacancy. A returning applicant wants to get back to a job. Separate sign-in screens make those paths clear from the first click.',
         blocks: [
           { kind: 'steps', items: ['Sign In by Role', 'Complete Partner Profile', 'Post & Manage Jobs'] },
           {
@@ -115,38 +114,111 @@ export const journals: Record<string, Journal> = {
               {
                 src: '/projects/lensahire-live-company.png',
                 alt: 'Company sign-in page on LensaHire',
-                caption: 'Company sign-in — the entry point to the Company Portal.',
+                caption: 'Partners start here to complete their profile and manage open roles.',
               },
               {
                 src: '/projects/lensahire-live-login.png',
                 alt: 'Applicant sign-in page on LensaHire',
-                caption: 'Applicant sign-in — email, password, and Google SSO.',
+                caption: 'Applicants can sign in with email and password or use Google.',
               },
             ],
           },
         ],
       },
       {
-        num: '05 / PROJECTED IMPACT & METRICS',
-        title: 'Designed for measurable impact.',
-        lede: 'Efficiency targets, recommendation accuracy, and applicant-data scale became the design constraints for the LensaHire ecosystem at PT TOG Indonesia.',
+        num: '05 / DESIGN TARGETS',
+        title: 'How I would measure a better review queue',
+        lede: 'I would compare the time recruiters spend on a first review with the previous manual process. I would also check how often recruiters agree with a suggested match. These figures describe the goals and scale in the design brief.',
         blocks: [
           {
             kind: 'impact',
             items: [
-              { label: 'SCREENING TIME SAVED', value: '80%', bar: 80, text: 'Target reduction in manual processing so recruiters can focus on candidate decisions.' },
-              { label: 'MATCH ACCURACY', value: '95%', bar: 95, text: 'Target precision for structured-criteria candidate matching.' },
-              { label: 'ACTIVE APPLICANT DATA', value: '5,000+', text: 'Scale of applicant records managed from one integrated control center.' },
+              { label: 'SCREENING TIME TARGET', value: '80%', bar: 80, text: 'Target reduction in manual processing so recruiters can focus on candidate decisions.' },
+              { label: 'MATCH ACCURACY TARGET', value: '95%', bar: 95, text: 'The team aimed for 95% agreement between suggested matches and the hiring criteria.' },
+              { label: 'APPLICANT RECORDS', value: '5,000+', text: 'The design brief called for a central queue that could handle more than 5,000 applicant records.' },
             ],
           },
         ],
       },
     ],
   },
+  calio: {
+    title: 'Calio keeps your work in view',
+    subtitle: 'Halfway through a focus session, your laptop slows down. Open Calio above your document to check memory use. The music controls and time left in your session are right there, too.',
+    role: 'Desktop Developer',
+    meta: 'GNOME Shell 50 · Windows · macOS · Pre-release',
+    cover: {
+      src: '/projects/calio-cover.png',
+      alt: 'Calio open at the top of the GNOME desktop above a blue wallpaper with a headphone-wearing mascot',
+      caption: 'Calio on GNOME Shell 50 with the Cozy Desktop wallpaper and sample media data.',
+    },
+    chapters: [
+      {
+        num: '01 / DESKTOP INTERACTION',
+        title: 'A mascot that doubles as a control',
+        lede: 'On GNOME, the mascot sits beside the current track in the top bar. Hover over it to see the player, recent notifications and calendar. I added a pin so you can keep the panel open while comparing dates or checking a song.',
+      },
+      {
+        num: '02 / FOCUS',
+        title: 'Change the song and keep the countdown',
+        lede: 'I kept the countdown separate from the tab that displays it. Start a 25-minute session, switch to the music player and come back to see the time left. You can pause for a call or set a custom interval for a longer task.',
+        blocks: [
+          {
+            kind: 'figures',
+            items: [{
+              src: '/projects/calio-focus.png',
+              alt: 'The focus timer shows 24:59 remaining and a five-minute break coming up',
+            }],
+          },
+        ],
+      },
+      {
+        num: '03 / SYSTEM MONITORING',
+        title: 'Check CPU and memory use before closing a window',
+        lede: 'The home panel shows CPU and memory use at a glance. On GNOME, open System to compare recent activity with the load on each logical CPU. I limited the history behind the graphs and added a power-saving mode that turns off blur.',
+        blocks: [{
+          kind: 'figures',
+          items: [{
+            src: '/projects/calio-system.png',
+            alt: 'GNOME system panel showing CPU activity and memory readings',
+            caption: 'Live readings from the development computer in a separate GNOME session.',
+          }],
+        }],
+      },
+      {
+        num: '04 / DEVELOPMENT',
+        title: 'One panel, two ways to build it',
+        lede: 'On Linux, I wrote a GNOME Shell extension in GJS. It talks to compatible music players over MPRIS. For Windows and macOS, I built the interface in React and TypeScript. Tauri connects it to native controls written in Rust.',
+        blocks: [
+          {
+            kind: 'figures',
+            items: [{
+              src: '/projects/calio-desktop.png',
+              alt: 'Calio home panel with music controls, system readings, notifications and a calendar',
+              caption: 'Preview of the Windows and macOS interface using sample data.',
+            }],
+          },
+        ],
+      },
+      {
+        num: '05 / TESTING',
+        title: 'Opening and closing the panel 50 times',
+        lede: 'A desktop panel gets opened and closed all day. I automated that routine in a virtual GNOME session and checked that the timer kept running across tabs. The Windows and macOS packages are available for early testing. Daily use on those systems still needs verification.',
+        blocks: [{
+          kind: 'specs',
+          items: [
+            { label: '40 unit tests', value: 'The GNOME suite checks calculations and how components start and stop.' },
+            { label: '10 tabs', value: 'I checked each tab at widths of 320 and 840 pixels, including the timer and system charts.' },
+            { label: '50 open and close cycles', value: 'The GNOME checks also covered three panel recovery cycles and keyboard input.' },
+          ],
+        }],
+      },
+    ],
+  },
   'kunci-karya': {
-    title: 'KunciKarya lets clients review the work before they pay',
-    subtitle: 'KunciKarya helps creative professionals in Indonesia share work with clients. Clients can review a watermarked preview, request changes, and pay through one link. They get the original files once payment clears.',
-    meta: 'Information Systems midterm · Group 2 · November 2026',
+    title: 'KunciKarya lets clients review work before they pay',
+    subtitle: 'A client can review a photo today and collect the original from the same link after payment. I built a React prototype for independent creatives in Indonesia to try that handoff with a sample project.',
+    meta: 'React and TypeScript · Simulated payments · Information Systems group project · November 2026',
     role: 'Frontend Developer',
     theme: { accent: '#c8f135', accentDeep: '#8fae1f', green: '#141a07', greenSoft: '#1b2309' },
     cover: {
@@ -156,13 +228,13 @@ export const journals: Record<string, Journal> = {
     chapters: [
       {
         num: '01 / THE PROBLEM',
-        title: 'Clients need to review the work before they pay',
-        lede: 'A client might need to check the lettering on a poster or the colours in an illustration before signing off. Sharing the original file at that point gives the client the finished work while the invoice is still open. The freelancer then has to chase payment and check the transfer against their bank statement.',
+        title: 'How much of the work should a client see?',
+        lede: 'A photographer needs to show enough detail for a client to approve a shot while the invoice is still open. I designed the portal around two states. The client sees a watermarked proof during review. Once the demo payment goes through, the same page offers the original.',
       },
       {
         num: '02 / FREELANCER VIEW',
-        title: 'Share a preview and keep the originals private',
-        lede: 'The freelancer uploads the originals, sets the balance due, and shares a link through WhatsApp or email. The proposed portal stores the originals privately and generates a watermarked preview. From the dashboard, freelancers can track project status, see incoming payments, and request a withdrawal.',
+        title: 'Send a proof with the balance attached',
+        lede: 'The freelancer selects a photo, sets the outstanding balance and turns on the watermark. The browser generates the preview. Freelancers can send the link by WhatsApp or email. The dashboard shows which jobs still need payment.',
         blocks: [{
           kind: 'figures',
           items: [
@@ -173,11 +245,12 @@ export const journals: Record<string, Journal> = {
       },
       {
         num: '03 / CLIENT VIEW',
-        title: 'The same link becomes the download page',
-        lede: 'Clients open the link without an account. They can leave revision notes or approve the preview and pay by QRIS or virtual account. Once the payment provider confirms the transfer, the portal unlocks the originals and the paid invoice. A failed payment leaves the files locked and lets the client try again.',
+        title: 'One link for revisions, checkout and delivery',
+        lede: 'Clients open the preview directly and can leave a revision note or approve the work. I built a simulated checkout with QRIS and virtual account options. Completing the demo updates the project status and reveals the invoice and download screen.',
         blocks: [{
           kind: 'figures',
           items: [
+            { src: '/projects/kk-portal.png', alt: 'Client portal showing a watermarked project preview.', caption: 'The client reviews the image and can ask for a change before approving it.' },
             { src: '/projects/kk-checkout.png', alt: 'Checkout showing two payment options and an order summary.', caption: 'The order summary shows the work and the remaining balance together.' },
             { src: '/projects/kk-success.png', alt: 'Payment confirmation with a list of available files.', caption: 'The React prototype simulates the confirmation a client sees when the original files become available.' },
           ],
@@ -185,88 +258,87 @@ export const journals: Record<string, Journal> = {
       },
       {
         num: '04 / SYSTEM DESIGN',
-        title: 'What happens between approval and download?',
-        lede: 'Our BPMN model follows the handoff from upload to delivery. The use case and activity diagrams divide responsibility among the freelancer, client, portal, and payment gateway. The sequence diagram shows where the process can repeat or fail.',
+        title: 'What would release a real file?',
+        lede: 'My frontend stores demo data in the browser. For a production version, our group mapped the payment and delivery steps in a process diagram. The key decision was to wait for the payment provider to confirm the transfer before releasing the file.',
         blocks: [{
           kind: 'steps',
           items: [
-            'The system stores the original in Cloudflare R2. Each time the client requests a revision, the freelancer uploads an updated file and the portal generates a new watermarked preview.',
-            'After approval, the client chooses QRIS or a virtual account. The portal creates an invoice and initiates payment through the gateway.',
-            'The gateway sends a webhook. The system validates the payment status before releasing the HD download and paid invoice, then notifies the freelancer and credits their balance. If payment fails, the file stays locked and the client can retry.',
+            'Store the original privately in Cloudflare R2 and create a new proof after each revision.',
+            'On approval, issue an invoice and send the client’s chosen payment method to the gateway.',
+            'Verify the payment callback before releasing the original and paid invoice. Keep the download locked if the payment fails.',
           ],
         }],
       },
       {
         num: '05 / BUSINESS MODEL',
-        title: 'When does the Pro plan pay for itself?',
-        lede: 'At about Rp2.6 million in monthly transactions, the Starter fee reaches the price of Pro. The group used that crossover to price a plan for freelancers who deliver work regularly.',
+        title: 'When would a subscription cost less?',
+        lede: 'Our group compared a fee per delivery with a monthly subscription. At Rp2,580,000 in monthly transactions, a 5% fee equals the proposed Rp129,000 subscription. A freelancer who delivers work regularly can use that threshold to compare plans.',
         blocks: [{
           kind: 'specs',
           items: [
             { label: 'Starter', value: 'Free · 5 GB · 5% per transaction, including QRIS or virtual account fees' },
             { label: 'Pro', value: 'Rp129,000 per month · 100 GB · no platform fee, with payment processing fees paid by the client' },
-            { label: 'Monthly simulation', value: 'With 150 Pro and 200 Starter users, the report projects Rp31.35 million in revenue. After Rp2.5 million for servers, R2 storage, and the WhatsApp API, the projected profit is Rp28.85 million.' },
+            { label: 'Revenue scenario', value: 'Our model assumes 150 Pro and 200 Starter users. It projects Rp31.35 million in monthly revenue and Rp2.5 million in infrastructure and messaging costs.' },
           ],
         }],
       },
     ],
   },
   'satu-cakrawala': {
-    title: 'One campus platform, one identity, one PRD.',
-    subtitle:
-      'As Project Manager I led a 12-person cross-functional team to ship a campus AI platform on Cloudflare Workers — four independent services (auth, tasks, room booking, student success) behind a single gateway, plus a WhatsApp assistant that answers from the academic handbook — in eight weeks, without scope creep.',
-    meta: '12-person team · 8 weeks · 4 microservices · 100 active users',
+    title: 'Satu Cakrawala brings campus services into one account',
+    subtitle: 'Students can book a room online and ask for a reminder in WhatsApp before class. I led a team of 12 through four sprints. We launched with 100 students and staff.',
+    meta: 'Product planning · 8 weeks · Limited campus release',
     role: 'Project Manager',
     theme: { accent: '#f1b300', accentDeep: '#c98f00', green: '#0b4049', greenSoft: '#123f47' },
     cover: {
       src: '/projects/satu-cakrawala-cover.png',
       alt: 'Satu Cakrawala cover: four Cloudflare Workers services behind one API gateway, with the WhatsApp AI channel on the student side.',
-      caption: 'Release-one architecture — one gateway, four independent Workers, one conversational channel for students.',
+      caption: 'Four campus services share a sign-in. Students can also reach the assistant through WhatsApp.',
     },
     chapters: [
       {
         num: '01 / THE BRIEF',
-        title: 'Eight weeks, twelve people, one PRD.',
-        lede: 'Satu Cakrawala arrived with a familiar campus problem: class schedules, room bookings, academic progress, and student tasks lived in separate channels with no shared identity. As Project Manager I wrote the PRD as the single source of truth — scope, personas, non-goals, and definition of done — then decomposed it into an executable backlog for a 12-person cross-functional team: 5 engineers, 3 designers, 2 QA, 1 data engineer, and 1 academic product owner.',
+        title: 'Decide what students should be able to do by week eight',
+        lede: 'Students had to check different channels for tasks, bookings and academic progress. I turned the interviews into a product requirements document with a test for each feature. Could a student complete the task independently, from sign-in to confirmation?',
         blocks: [
           {
             kind: 'stats',
             items: [
-              { label: 'CROSS-FUNCTIONAL TEAM', value: '12', text: 'Distributed and part-time across three time zones, with one academic product owner.' },
-              { label: 'DELIVERY WINDOW', value: '8 weeks', text: 'Kickoff to limited release, including a two-week hardening pass before launch.' },
-              { label: 'FIRST-WAVE USERS', value: '100', text: 'Students and staff, onboarded faculty by faculty with no manual handholding.' },
+              { label: 'CROSS-FUNCTIONAL TEAM', value: '12', text: 'Five engineers, three designers, two testers, a data engineer and an academic product owner worked across three time zones.' },
+              { label: 'DELIVERY WINDOW', value: '8 weeks', text: 'I reserved the final two weeks for access checks, accessibility fixes and release testing.' },
+              { label: 'FIRST-WAVE USERS', value: '100', text: 'We introduced the service one faculty at a time during the first week of the rollout.' },
             ],
           },
         ],
       },
       {
         num: '02 / PRODUCT REQUIREMENTS',
-        title: 'The PRD decided what we would not build.',
-        lede: 'The classic campus failure mode is trying to ship everything. My PRD scoped release one to the four job stories that surfaced most often in interviews: sign in once across every service, manage daily tasks, book a room without double-booking, and track academic milestones. Everything else went to the "Next" backlog and was explicitly out of the definition of done.',
+        title: 'Put the most frequent requests first',
+        lede: 'Task lists came up most often in student interviews. Room bookings posed a different risk. Two students could choose the same room at the same time. I made conflict checking part of the acceptance criteria for the first release.',
         blocks: [
           {
             kind: 'roles',
             items: [
-              { badge: 'EPIC 01 · IDENTITY', title: 'One account, every service', text: 'Registration, login, seven-day sessions, and per-service scopes so a student account only opens the features it is entitled to.' },
-              { badge: 'EPIC 02 · DAILY WORK', title: 'Tasks & lists', text: 'List and task CRUD scoped to the owner — the single most requested capability in student interviews.' },
-              { badge: 'EPIC 03 · FACILITIES', title: 'Conflict-free booking', text: 'Overlap detection enforced server-side, not in the UI, so two simultaneous bookings cannot slip through.' },
-              { badge: 'EPIC 04 · PROGRESS', title: 'Academic milestones', text: 'Staff create milestones, students update their own progress — one dataset for academic advisors.' },
+              { badge: 'EPIC 01 · IDENTITY', title: 'One account, every service', text: 'A seven-day session lets students move between services. Each service checks what their account can access.' },
+              { badge: 'EPIC 02 · DAILY WORK', title: 'Tasks & lists', text: 'Students can create private lists and add, edit or remove their own tasks.' },
+              { badge: 'EPIC 03 · FACILITIES', title: 'Conflict-free booking', text: 'The server checks the requested time against existing bookings before it confirms the room.' },
+              { badge: 'EPIC 04 · PROGRESS', title: 'Academic milestones', text: 'Staff set milestones. Students record their own progress so advisors can follow up.' },
             ],
           },
           {
             kind: 'specs',
             items: [
-              { label: 'NON-GOALS', value: 'Grades, payments, SIAKAD integration' },
-              { label: 'DEFINITION OF DONE', value: 'Tests green, API contracts frozen, scopes enforced' },
-              { label: 'ACCEPTANCE', value: 'Four job stories completable without admin help' },
+              { label: 'DEFERRED FEATURES', value: 'Grades, payments, SIAKAD integration' },
+              { label: 'DEFINITION OF DONE', value: 'Tests pass, service interfaces agree and each account has the right access' },
+              { label: 'ACCEPTANCE', value: 'Students can finish all four tasks independently' },
             ],
           },
         ],
       },
       {
         num: '03 / ARCHITECTURE DECISION',
-        title: 'Microservices for ownership, not for the trend.',
-        lede: "The first architectural call happened in week one: four separate Workers, each with its own D1 database, with the frontend acting as the API gateway. The driver was not scale — 100 users — but ownership. With hard service boundaries, twelve people worked in parallel without waiting on each other's migrations, and each squad deployed on its own without touching another team's code.",
+        title: 'Let teams work in parallel',
+        lede: 'The biggest dependency was sign-in. We agreed on how each service would validate an account before splitting the work. Each Cloudflare Worker had its own D1 database, so a change to room bookings could ship independently of the task list.',
         blocks: [
           {
             kind: 'specs',
@@ -279,32 +351,32 @@ export const journals: Record<string, Journal> = {
           {
             kind: 'steps',
             items: [
-              'Integration first — every service depends on token validation',
-              'Domain services in parallel once the auth contract froze',
-              'Frontend gateway last, after contracts stabilised',
+              'Agree on how each service checks a student’s identity.',
+              'Build tasks, room bookings and milestones in parallel.',
+              'Connect the services through the gateway and test a complete student journey.',
             ],
           },
         ],
       },
       {
         num: '04 / AGILE DELIVERY',
-        title: 'Four sprints, a demo every two weeks.',
-        lede: 'Delivery ran as four two-week sprints with rituals I protected: refinement on day two, demo on the last day, and a retro that always produced at most two process changes. The board had five columns and a work-in-progress limit of three per person. Every sprint had one demoable goal, not a list of tickets.',
+        title: 'Make every sprint end with a student task',
+        lede: 'I planned four two-week sprints. Each demo had to show something a student could do. On our five-column board, I limited each person to three tasks in progress so unfinished work stayed visible.',
         blocks: [
           {
             kind: 'impact',
             items: [
-              { label: 'Sprint 1–2 · Foundation', value: 'S1', text: 'Auth, sessions, scopes, and the base design system. Demo: sign in once, move between services without re-authenticating.' },
-              { label: 'Sprint 3 · Features', value: 'S3', text: 'Tasks, conflict-checked room booking, and milestones. Demo: the full student journey from login to stored academic progress.' },
-              { label: 'Sprint 4 · Hardening', value: 'S4', text: 'Load smoke tests, scope audit, accessibility fixes, then release to the first 100 users.' },
+              { label: 'Sprints 1–2 · Foundation', value: '1–2', text: 'Demonstrate one sign-in and move between services while keeping the same session.' },
+              { label: 'Sprint 3 · Features', value: '3', text: 'Book a room, test a conflicting request and save progress against an academic milestone.' },
+              { label: 'Sprint 4 · Release', value: '4', text: 'Check load, permissions and accessibility before inviting students and staff.' },
             ],
           },
         ],
       },
       {
         num: '05 / WHAT SHIPPED',
-        title: 'What actually ran at the end of week eight.',
-        lede: 'Four live services on isolated databases, one frontend gateway, and 100 first-wave users onboarded without manual support. Every endpoint returns the same envelope, every service validates tokens through the single integration service, and admins manage all access scopes from one screen. The channel students reached for most, though, was not the dashboard — it was WhatsApp.',
+        title: 'A reminder in the same chat as the assignment',
+        lede: 'By week eight, students and staff could use all four services through one account. WhatsApp gave students another way in. They could ask what was due and set a reminder. For questions about exam rules, the assistant cited the academic handbook.',
         blocks: [
           {
             kind: 'figures',
@@ -313,26 +385,18 @@ export const journals: Record<string, Journal> = {
               {
                 src: '/projects/satu-cakrawala-wa-task.jpg',
                 alt: "WhatsApp chat with the campus AI assistant: the student asks for today's tasks and then requests a 15-minute reminder.",
-                caption: 'Field test 01 — reminders created from plain language, no forms.',
+                caption: 'A student asks about today’s tasks and requests a reminder in 15 minutes.',
               },
               {
                 src: '/projects/satu-cakrawala-wa-akademik.jpg',
                 alt: 'The assistant explains the block A and block B exam structure with a citation to the academic handbook.',
-                caption: 'Field test 02 — every academic answer cites its source document.',
+                caption: 'The assistant cites the handbook when explaining the two exam blocks.',
               },
               {
                 src: '/projects/satu-cakrawala-wa-sejarah.jpg',
                 alt: 'The assistant answers open questions about campus history and locations from the same knowledge base.',
-                caption: 'Field test 03 — open questions answered from the same knowledge base.',
+                caption: 'A follow-up question brings up campus history and locations.',
               },
-            ],
-          },
-          {
-            kind: 'stats',
-            items: [
-              { label: 'SERVICES LIVE', value: '4', text: 'Integration, todo, room management, and student success — each with its own deploy pipeline.' },
-              { label: 'FIRST WAVE', value: '100', text: 'Students and staff, onboarded faculty by faculty over a single week.' },
-              { label: 'TIME TO RELEASE', value: '8 weeks', text: 'Weeks from kickoff to release, with no timeline extension and no cut from the promised scope.' },
             ],
           },
         ],
